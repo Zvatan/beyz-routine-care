@@ -17,7 +17,7 @@
 
 - [ ] Claude Code'u bu klasörde yeniden başlat; `playwright` ve `context7` MCP sunucularını onayla.
 - [ ] `/mcp` → context7 → OAuth girişi.
-- [ ] GitHub hesabı: repo oluşturma ve `git push` için oturum (Faz 0, F0-02).
+- [x] GitHub hesabı: `gh` kuruldu, `Zvatan` hesabıyla oturum açıldı (`repo` + `workflow` izinleri).
 - [ ] Cihaz testleri için iPhone (iOS 26) erişimi.
 
 ## Hazırlık — tamamlandı
@@ -37,8 +37,8 @@
 
 **Depo ve dağıtım**
 - [x] F0-01 Git deposunu başlat; `.gitignore` kontrolü (`dist`, `.npmrc`, `.claude/settings.local.json`, `.playwright-mcp`); ilk commit.
-- [ ] F0-02 GitHub'da public `beyz-routine-care` reposu; remote + push (kullanıcı onayıyla). **Onay bekliyor.**
-- [~] F0-03 `.github/workflows/deploy.yml`: Node 24, `npm ci`, lint, typecheck, test, `BASE_PATH=/beyz-routine-care/` build, Pages dağıtımı; Pages kaynağı "GitHub Actions". Eylem sürümleri güncel ana sürümlerle. *(Dosya yazıldı: checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5; ilk GitHub çalıştırması F0-02'den sonra.)*
+- [x] F0-02 GitHub'da public `beyz-routine-care` reposu; remote + push (kullanıcı onayıyla). → https://github.com/Zvatan/beyz-routine-care
+- [x] F0-03 `.github/workflows/deploy.yml`: Node 24, `npm ci`, lint, typecheck, test, `BASE_PATH=/beyz-routine-care/` build, Pages dağıtımı; Pages kaynağı "GitHub Actions". Eylem sürümleri güncel ana sürümlerle. *(Dosya yazıldı: checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5; ilk çalıştırma yeşil: build 35 sn, deploy 21 sn. Yayın: https://zvatan.github.io/beyz-routine-care/)*
 
 **Bağımlılıklar ve araçlar**
 - [x] F0-04 Çekirdek bağımlılıklar (sabit sürüm): `tailwindcss`, `@tailwindcss/vite`, `dexie`, `dexie-react-hooks`, `zustand`, `react-router`, `i18next`, `react-i18next`, `motion`, `lucide-react`, `date-fns`, `@fontsource-variable/nunito`, `@fontsource-variable/literata`. Kurulum yönergeleri Context7 ile doğrulanır.
@@ -73,7 +73,7 @@
 | Konu | Beklenen | Sonuç | Karar |
 |---|---|---|---|
 | Ana ekrana ekleme → standalone açılış | `navigator.standalone === true` | — | — |
-| Uçak modunda açılış | Çevrimdışı tam açılış | — | — |
+| Uçak modunda açılış | Çevrimdışı tam açılış | Playwright WebKit (yayındaki site, çevrimdışı): ✅ Bugün/Profil/Veri açıldı. iPhone: — | — |
 | Güvenli alanlar (çentik / Dynamic Island, ana çubuk) | Çakışma yok | — | — |
 | `ui-rounded` / `ui-serif` | SF Pro Rounded / New York görünür | — | — |
 | `font: -apple-system-body` ile metin ölçeği | iOS metin boyutu değişince ölçek değişir | — | — |
@@ -186,4 +186,5 @@
 |---|---|---|
 | 2026-12-17 | Hazırlık | Geliştirme ortamı kuruldu: skill'ler, MCP'ler, Vite + PWA iskeleti, Git. |
 | 2026-12-17 | Planlama | Gereksinimler 12 soruyla kesinleşti ve onaylandı; 7 planlama dokümanı yazıldı. Sıradaki: Faz 0. |
+| 2026-12-17 | Faz 0 | Repo oluşturuldu, push edildi, Pages kaynağı GitHub Actions yapıldı; CI (lint, typecheck, test + kapsam, kontrast, build, deploy) yeşil. Yayındaki sitede SW kaydı, 34 dosya önbellek, manifest/ikon/CSP ve çevrimdışı açılış Playwright ile doğrulandı; konsol hatası 0. Kalan: F0-20 iPhone doğrulamaları, F0-21 faz kapısı. |
 | 2026-12-17 | Faz 0 | F0-01, F0-04…F0-19 tamam. 92 test yeşil (alan kapsamı %98), lint + yapı kuralları + typecheck + kontrast (84 çift) temiz, build 207,7 KB gzip. Playwright (iPhone 15, WebKit) duman testi: kurulum kapısı, sekmeler, modül bağımlılığı, alt panel (odak/geri hareketi/inert), yedek oluşturma (~1 sn), tümünü sil, güncelleme istemi; açık/koyu tema; konsol hatası 0. Duman testinde bulunan iki hata düzeltildi (paneli ilk çizimde inert kalması, eski parça 404 yarışı). Bekleyen: F0-02 push onayı, F0-20 cihaz doğrulamaları, F0-21 faz kapısı. |
