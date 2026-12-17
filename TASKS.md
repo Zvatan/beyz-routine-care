@@ -1,0 +1,167 @@
+# Beyz Routine&Care — Görevler ve İlerleme
+
+| | |
+|---|---|
+| Güncelleme | 17 Aralık 2026 |
+| Aktif faz | **Faz 0 — Temel** (başlamadı) |
+| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ⬜ · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
+
+**Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
+
+> Kural: Bir görev bitince burada işaretlenir. Faz, [ROADMAP.md](ROADMAP.md) §5'teki faz kapısı geçilip kullanıcı onay
+> verene kadar kapanmaz. Sonraki fazın görevleri, o faz başlarken ayrıntılandırılır.
+
+---
+
+## Kullanıcıdan beklenenler (Faz 0'dan önce)
+
+- [ ] Claude Code'u bu klasörde yeniden başlat; `playwright` ve `context7` MCP sunucularını onayla.
+- [ ] `/mcp` → context7 → OAuth girişi.
+- [ ] GitHub hesabı: repo oluşturma ve `git push` için oturum (Faz 0, F0-02).
+- [ ] Cihaz testleri için iPhone (iOS 26) erişimi.
+
+## Hazırlık — tamamlandı
+
+- [x] Git for Windows kuruldu (winget).
+- [x] Skill'ler (proje kapsamı): frontend-design, vercel-react-best-practices, web-design-guidelines, context7-mcp.
+- [x] ui-ux-pro-max eklentisi (proje kapsamı).
+- [x] MCP: Playwright (iPhone 15 + WebKit, headless, izole) ve Context7 (`.mcp.json`) yapılandırıldı.
+- [x] Vite 8 + React 19 + TypeScript iskeleti, vite-plugin-pwa ve ikon üretici; GitHub Pages `BASE_PATH` derlemesi doğrulandı.
+- [x] Windows `&` yol sorunu için yerel `.npmrc` geçici çözümü.
+- [x] Ürün planlaması: gereksinimler soru-cevapla kesinleşti.
+- [x] Dokümanlar: CLAUDE.md, PRD.md, DESIGN_SYSTEM.md, ARCHITECTURE.md, DATABASE.md, ROADMAP.md, TASKS.md.
+
+---
+
+## Faz 0 — Temel (v0.1.0)
+
+**Depo ve dağıtım**
+- [ ] F0-01 Git deposunu başlat; `.gitignore` kontrolü (`dist`, `.npmrc`, `.claude/settings.local.json`, `.playwright-mcp`); ilk commit.
+- [ ] F0-02 GitHub'da public `beyz-routine-care` reposu; remote + push (kullanıcı onayıyla).
+- [ ] F0-03 `.github/workflows/deploy.yml`: Node 24, `npm ci`, lint, typecheck, test, `BASE_PATH=/beyz-routine-care/` build, Pages dağıtımı; Pages kaynağı "GitHub Actions". Eylem sürümleri güncel ana sürümlerle.
+
+**Bağımlılıklar ve araçlar**
+- [ ] F0-04 Çekirdek bağımlılıklar (sabit sürüm): `tailwindcss`, `@tailwindcss/vite`, `dexie`, `dexie-react-hooks`, `zustand`, `react-router`, `i18next`, `react-i18next`, `motion`, `lucide-react`, `date-fns`, `@fontsource-variable/nunito`, `@fontsource-variable/literata`. Kurulum yönergeleri Context7 ile doğrulanır.
+- [ ] F0-05 Test araçları: `vitest`, `fake-indexeddb`, `@testing-library/react`, `jsdom`; Vitest projeleri (node + jsdom), `TZ=Europe/Istanbul`.
+- [ ] F0-06 npm betikleri: `typecheck`, `test`, `test:watch`, `check:contrast`, `lint` (+ yapı kuralları betiği).
+- [ ] F0-07 Vite şablon demo içeriğini kaldır (sayaç, örnek görseller, kullanılmayan SVG'ler).
+
+**PWA ve kabuk**
+- [ ] F0-08 Manifest ve HTML: `name: Beyz Routine&Care`, `short_name` ve `apple-mobile-web-app-title: Beyz Care`; `registerType: 'prompt'` + "Yeni sürüm hazır" bildirimi; `public/theme-init.js`; üretimde CSP meta.
+- [ ] F0-09 Tasarım token'ları (`src/design/tokens.css`, `@theme inline`, koyu tema varyantı), yazı tipi yığınları, dinamik metin ölçeği ölçümü, `check:contrast` betiği (DESIGN_SYSTEM §2.5 çiftleri). **Skill:** frontend-design.
+- [ ] F0-10 Temel bileşenler: Button, IconButton, ListGroup/ListRow, Sheet (konumlar, sürükleyerek kapatma, odak tuzağı, geçmiş entegrasyonu, klavye), Toast (geri al), SegmentedControl, Toggle (`switch`), ProgressRing, EmptyState, Skeleton, LargeTitleHeader, TabBar + Hızlı Ekle düğmesi. **Skill:** vercel-react-best-practices, ui-ux-pro-max (UX kuralları).
+- [ ] F0-11 Uygulama kabuğu: hash yönlendirme, 5 sekme yer tutucu ekranları, Profil alt sayfaları iskeleti, sayfa geçişleri, geri düğmesi, hata sınırları, güvenli alanlar.
+
+**Çekirdek**
+- [ ] F0-12 `core/time`: `toDayKey`, gün aralıkları, gün başlangıcı (04:00), hafta anahtarı + testler (gece yarısı, sınır, saat dilimi).
+- [ ] F0-13 `core/db`: Dexie şema v1 (tüm tablolar), `BaseRecord` kancaları (`createdAt`, `updatedAt`, `rev`), yumuşak silme ve 30 günlük temizlik + testler.
+- [ ] F0-14 `core/i18n`: i18next, tipli anahtarlar, tr çekirdek metinleri, biçim yardımcıları, `trLower` / `normalizeForSearch` + testler.
+- [ ] F0-15 `core/modules`: tipler, 16 modülün meta verisi, etkin modüller, `dependsOn`; Profil → Modüller anahtarları.
+- [ ] F0-16 `core/pwa`: standalone algılama, kurulum rehberi (`#/install`), `storage.persist()` + `estimate()`.
+
+**Veri güvencesi**
+- [ ] F0-17 `core/backup`: gzip + PBKDF2 (600.000) + AES-GCM şifreli dışa aktarma; paylaşım/indirme; içe aktarma (parola → önizleme → tümünü değiştir); tümünü sil (`SİL` onayı). Yedek → sil → geri yükle otomatik testi.
+- [ ] F0-18 Profil → Veri ekranı: yedek al, geri yükle, depolama kullanımı, tümünü sil.
+
+**Kalite**
+- [ ] F0-19 Yapı kuralları: modüller arası doğrudan içe aktarma yasağı, bileşenlerde ham hex / px font yasağı, kodda düz Türkçe metin kontrolü (betik tabanlı, CI'da çalışır).
+- [ ] F0-20 Cihaz doğrulamaları (aşağıdaki tabloyu doldur).
+- [ ] F0-21 **Faz kapısı** (ROADMAP §5) → v0.1.0.
+
+### Faz 0 cihaz doğrulama sonuçları
+
+| Konu | Beklenen | Sonuç | Karar |
+|---|---|---|---|
+| Ana ekrana ekleme → standalone açılış | `navigator.standalone === true` | — | — |
+| Uçak modunda açılış | Çevrimdışı tam açılış | — | — |
+| Güvenli alanlar (çentik / Dynamic Island, ana çubuk) | Çakışma yok | — | — |
+| `ui-rounded` / `ui-serif` | SF Pro Rounded / New York görünür | — | — |
+| `font: -apple-system-body` ile metin ölçeği | iOS metin boyutu değişince ölçek değişir | — | — |
+| `<input type="checkbox" switch>` | Native anahtar | — | — |
+| Paylaşım → Dosyalara Kaydet (yedek) | iCloud Drive'a kaydedilir | — | — |
+| Yedek dosyasını geri yükleme (dosya seçici) | Dosya seçilip açılır | — | — |
+| `navigator.storage.persist()` | Sonuç kaydedilir (iOS'ta garanti değil) | — | — |
+| `CompressionStream('gzip')` | Destekleniyor | — | — |
+
+---
+
+## Faz 1 — Günlük döngü (v0.2.0)
+
+- [ ] F1-01 `recharts` ve `@dnd-kit/react` (sabit sürüm) + sarmalayıcılar (`design/charts`, `Sortable*`).
+- [ ] F1-02 Onboarding (M01): adımlar, modül seçimi hazır setleri, atlanabilir alanlar, Profil'den düzenleme.
+- [ ] F1-03 Su alan mantığı: `computeWaterGoal` + kaynak dökümü + hedef geçmişi + testler.
+- [ ] F1-04 Su modülü (M07): kayıt, bardaklar, modül ekranı, grafik, widget'lar, hızlı eylemler, NLP eşleştiricileri, hatırlatma sağlayıcısı.
+- [ ] F1-05 Uyku alan mantığı: süre, uyanış gününe atama, uyanıklık, çakışma, dairesel düzen, sosyal jetlag + testler.
+- [ ] F1-06 Uyku modülü (M08): elle kayıt, Uyuyorum/Uyandım, ekran, grafik, widget, NLP.
+- [ ] F1-07 Ruh hali ve enerji (M10): ölçek seçici, duygular/bağlamlar, ekran, haftalık grafik, widget, NLP.
+- [ ] F1-08 Kafein alan mantığı: kalan miktar, son kahve saati + testler; içecek kütüphanesi değerlerini USDA FoodData Central ve Türk kahvesi literatürüyle kesinleştir (PRD R15 güncellenir).
+- [ ] F1-09 Kafein modülü (M13 + X05): kayıt, içecek yönetimi, eğri grafiği, widget, NLP.
+- [ ] F1-10 Ritim Kadranı: geometri, saat işaretleri, şimdi ibresi, uyku ve kafein katmanları, su merkezi (dokun / uzun bas), erişilebilir özet, ilk açılış animasyonu, azaltılmış hareket. **Skill:** frontend-design.
+- [ ] F1-11 Bugün ekranı (M02): başlık, öne çıkan kart (X04 temel), widget ızgarası S/M/L, düzenleme modu, düzen kalıcılığı.
+- [ ] F1-12 Hızlı Ekle paneli: doğal dil alanı, çip önizlemesi, hızlı eylemler, son kullanılanlar, geri al.
+- [ ] F1-13 `core/nlp`: normalleştirme, Türkçe ek ayırma, tarih/saat ifadeleri, eşleştirici çerçevesi + ≥40 cümlelik test seti.
+- [ ] F1-14 Zaman çizelgesi (X03): sağlayıcı birleştirme, kaydırarak sil + geri al, düzenleme, süzme.
+- [ ] F1-15 Check-in (X01): sabah ve akşam akışı, yarıda kalma / devam.
+- [ ] F1-16 Hatırlatma motoru: oluşumlar, zamanı gelen / kaçırılan, üst bant, sessiz saatler, içeriği gizle; su ve check-in sağlayıcıları.
+- [ ] F1-17 Temel grafikler (M20): su/kafein çubuk, uyku süresi, ruh hali haftası, dönem seçici, tablo alternatifi.
+- [ ] F1-18 Profil: bilgileri düzenle, görünüm, gün başlangıcı, Kaynaklar sayfası (R1–R21).
+- [ ] F1-19 **Faz kapısı** → v0.2.0 (iPhone'da bir günlük gerçek kullanım dahil).
+
+## Faz 2 — Planlama (v0.3.0) · başlarken ayrıntılandırılacak
+
+- [ ] Görevler (M04): alanlar, listeler, alt görevler, tekrar motoru (`core/time/recurrence`) + uç durum testleri, kaydırma eylemleri.
+- [ ] Rutinler (M05): adımlar, modül eylemleri, çalıştırma modu.
+- [ ] Alışkanlıklar (M06 + X10): türler, sıklıklar, bağlı metrikler, esnek seri, zor gün modu.
+- [ ] Planlayıcı (M03): gün ızgarası, görev tepsisi, sürükle-bırak, hafta görünümü.
+- [ ] Takvim (M19): ay/hafta/gün, katmanlar, gün ayrıntısı.
+- [ ] Kadran görev/rutin işaretleri, hatırlatma sağlayıcıları, doğal dilde tarihli görevler.
+- [ ] Faz kapısı → v0.3.0.
+
+## Faz 3 — Döngü (v0.4.0)
+
+- [ ] `predictCycle` + 6 senaryo testi; kayıtlar (regl, kanama, semptom); onboarding döngü adımı.
+- [ ] Döngü takvimi (renk dili), yıllık harita, istatistikler, kadran döngü bandı, faz farkındalığı (X07).
+- [ ] Uyarı metinleri, hormonal yöntem ve gebelik davranışı, nazik yönlendirme kuralı.
+- [ ] Faz kapısı → v0.4.0.
+
+## Faz 4 — Bakım ve beden (v0.5.0 — MVP)
+
+- [ ] İlaç/vitamin (M12 + X08): programlar, uyum, stok, kadran işaretleri, kaçırılanlar akışı.
+- [ ] Kilo ve ölçüler (M11 + X06): eğilim, sayıları gizle, BMI ve bel/boy bilgisi.
+- [ ] Egzersiz (M14): kayıt, haftalık hedef, su hedefi eki.
+- [ ] Beslenme (M15): öğün kaydı, fotoğraf sıkıştırma, depolama göstergesi; yedekte fotoğraf seçeneği.
+- [ ] Faz kapısı + **MVP kabulü** (1 haftalık gerçek kullanım) → v0.5.0.
+
+## Faz 5 — Yansıma ve odak (v0.6.0)
+
+- [ ] Günlük ve notlar (M16): Türkçe arama, fotoğraflar, istemler, akşam check-in bağlantısı.
+- [ ] Hedefler (M17): türler, otomatik ilerleme.
+- [ ] Pomodoro (M18 + X13): zaman damgalı sayaç, Wake Lock, göreve bağlama, odak sesleri.
+- [ ] Haftalık yansıma (X11).
+- [ ] Faz kapısı → v0.6.0.
+
+## Faz 6 — Analiz ve öneri (v0.7.0)
+
+- [ ] İstatistik kütüphanesi + referans testleri; analiz worker'ı; H1–H8; `insightsCache`.
+- [ ] Tam grafikler (M20), yıllık ısı haritaları (X12).
+- [ ] Öneri motoru (M21) + "Bu öneri neden?" (X14) + yasak dil taraması testi.
+- [ ] Doktor görüşmesi özeti (X09).
+- [ ] Faz kapısı → v0.7.0.
+
+## Faz 7 — Bildirim ve cila (v1.0.0)
+
+- [ ] Bildirim yönetimi (M22) ekranları.
+- [ ] Yedekleme tamamlama (M23): hatırlatma, şifresiz JSON/CSV dışa aktarma, geri yükleme önizlemesi.
+- [ ] `web-design-guidelines` ile tam arayüz ve erişilebilirlik denetimi; bulguların giderilmesi.
+- [ ] Performans denetimi.
+- [ ] Web Push tasarım notu (+ kullanıcı onaylarsa prototip).
+- [ ] Son cihaz testleri, doküman güncellemesi → v1.0.0.
+
+---
+
+## İlerleme günlüğü
+
+| Tarih | Faz | Not |
+|---|---|---|
+| 2026-12-17 | Hazırlık | Geliştirme ortamı kuruldu: skill'ler, MCP'ler, Vite + PWA iskeleti, Git. |
+| 2026-12-17 | Planlama | Gereksinimler 12 soruyla kesinleşti ve onaylandı; 7 planlama dokümanı yazıldı. Sıradaki: Faz 0. |

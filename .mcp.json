@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp/oauth"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "@playwright/mcp@latest",
+        "--device",
+        "iPhone 15",
+        "--browser",
+        "webkit",
+        "--isolated",
+        "--headless"
+      ],
+      "env": {}
+    }
+  }
+}
