@@ -1,19 +1,67 @@
-import { Bell, BookOpen, Database, Info, LayoutGrid, SunMoon } from 'lucide-react'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { Bell, BookOpen, Database, Info, LayoutGrid, SunMoon, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { db } from '../../core/db/db'
+import { getMeta } from '../../core/db/repo'
+import { formatDateTime } from '../../core/i18n/format'
+import { trUpper } from '../../core/i18n/text'
+import { getEnabledModuleIds } from '../../core/modules/repo'
 import { ListGroup, ListRow } from '../../design/components/ListGroup'
 import { Page } from '../../design/components/Page'
+import { ICON_SIZE, ICON_STROKE } from '../../design/icon'
 
 export function ProfileScreen() {
   const { t } = useTranslation()
+  const data = useLiveQuery(async () => {
+    const [profile, enabled, lastBackupAt] = await Promise.all([
+      db.profile.get('profile'),
+      getEnabledModuleIds(db),
+      getMeta(db, 'lastBackupAt'),
+    ])
+    return { name: profile?.displayName?.trim(), modules: enabled.size, lastBackupAt }
+  }, [])
+
+  const initial = data?.name ? trUpper(data.name.charAt(0)) : null
+
   return (
     <Page title={t('profile.title')}>
+      <section className="flex items-center gap-4 rounded-lg bg-surface p-4">
+        <span
+          aria-hidden
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-lavender-fill font-rounded text-title-1 text-lavender-ink"
+        >
+          {initial ?? <UserRound size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} />}
+        </span>
+        <div className="flex min-w-0 flex-col">
+          <h2 className="truncate text-title-3 text-ink">{data?.name ?? t('profile.guest')}</h2>
+          {!data?.name && <p className="text-footnote text-ink-3">{t('profile.guestHint')}</p>}
+        </div>
+      </section>
+
+
       <ListGroup header={t('profile.sections.app')}>
-        <ListRow to="/profile/modules" icon={LayoutGrid} family="lavender" title={t('profile.items.modules')} />
+        <ListRow
+          to="/profile/modules"
+          icon={LayoutGrid}
+          family="lavender"
+          title={t('profile.items.modules')}
+          subtitle={data?.modules ? t('profile.modulesOn', { count: data.modules }) : t('profile.modulesNone')}
+        />
         <ListRow to="/profile/appearance" icon={SunMoon} family="sand" title={t('profile.items.appearance')} />
         <ListRow to="/profile/reminders" icon={Bell} family="sage" title={t('profile.items.reminders')} />
       </ListGroup>
       <ListGroup header={t('profile.sections.data')}>
-        <ListRow to="/profile/data" icon={Database} family="sky" title={t('profile.items.data')} />
+        <ListRow
+          to="/profile/data"
+          icon={Database}
+          family="sky"
+          title={t('profile.items.data')}
+          subtitle={
+            typeof data?.lastBackupAt === 'number'
+              ? t('profile.backupAt', { date: formatDateTime(data.lastBackupAt) })
+              : t('profile.backupNever')
+          }
+        />
       </ListGroup>
       <ListGroup header={t('profile.sections.info')}>
         <ListRow to="/profile/sources" icon={BookOpen} family="neutral" title={t('profile.items.sources')} />

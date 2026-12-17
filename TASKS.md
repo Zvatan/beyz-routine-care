@@ -102,6 +102,11 @@
 - ≥ 900 px kenar navigasyonu (DESIGN_SYSTEM §4.4) ertelendi `[-]` → Faz 7 cila; şimdilik içerik 600 px ortalı.
 - Lucide 1.94'te yüz ikonlarının adları değişti; DESIGN_SYSTEM §11 güncellendi.
 - Koyu temada vurgu zeminleri açık ton olduğu için vurgu üstü metin `on-accent` token'ı (koyuda `#14121B`) eklendi.
+- **Kullanıcı kararı (17 Ara):** "UI/UX berbat, en güzel ve pratik hâle getir." Yer tutucu ekranlar yeniden tasarlandı:
+  Bugün'de canlı Ritim Kadranı iskeleti (saat işaretleri, günün geçen kısmı, şimdi ibresi — F1-10'un veri katmanları
+  hariç geometri kısmı öne çekildi) + "Başlarken" adım listesi + açık modüller; Takvim'de gerçek ay ızgarası; Analiz'de
+  haftalık şerit; Hızlı Ekle'de örnek cümleler; Profil'de kimlik başlığı ve satırlarda durum; Modüller'de açıklamalar.
+  İlk sayfa JS 213,2 KB gzip.
 - Uygulama ikonu: marka lavantasında basit kadran motifi (`public/favicon.svg`), gerçek logo gelene kadar.
 
 ---
@@ -186,5 +191,6 @@
 |---|---|---|
 | 2026-12-17 | Hazırlık | Geliştirme ortamı kuruldu: skill'ler, MCP'ler, Vite + PWA iskeleti, Git. |
 | 2026-12-17 | Planlama | Gereksinimler 12 soruyla kesinleşti ve onaylandı; 7 planlama dokümanı yazıldı. Sıradaki: Faz 0. |
+| 2026-12-17 | Faz 0 | Arayüz yeniden tasarımı (kullanıcı isteği): kadran, Başlarken, ay ızgarası, haftalık şerit, Hızlı Ekle örnekleri, profil başlığı. 95 test, lint/typecheck/kontrast temiz; açık/koyu ekran görüntüleri incelendi. |
 | 2026-12-17 | Faz 0 | Repo oluşturuldu, push edildi, Pages kaynağı GitHub Actions yapıldı; CI (lint, typecheck, test + kapsam, kontrast, build, deploy) yeşil. Yayındaki sitede SW kaydı, 34 dosya önbellek, manifest/ikon/CSP ve çevrimdışı açılış Playwright ile doğrulandı; konsol hatası 0. Kalan: F0-20 iPhone doğrulamaları, F0-21 faz kapısı. |
 | 2026-12-17 | Faz 0 | F0-01, F0-04…F0-19 tamam. 92 test yeşil (alan kapsamı %98), lint + yapı kuralları + typecheck + kontrast (84 çift) temiz, build 207,7 KB gzip. Playwright (iPhone 15, WebKit) duman testi: kurulum kapısı, sekmeler, modül bağımlılığı, alt panel (odak/geri hareketi/inert), yedek oluşturma (~1 sn), tümünü sil, güncelleme istemi; açık/koyu tema; konsol hatası 0. Duman testinde bulunan iki hata düzeltildi (paneli ilk çizimde inert kalması, eski parça 404 yarışı). Bekleyen: F0-02 push onayı, F0-20 cihaz doğrulamaları, F0-21 faz kapısı. |

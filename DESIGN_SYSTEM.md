@@ -249,6 +249,10 @@ Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da ay
 | 0,22 D–0,46 D | **Şimdi ibresi** | — | 2 px `ink` çizgi, yuvarlak uçlu, dış ucunda 4 px nokta. Dakikada bir güncellenir, animasyonsuz. |
 | 0–0,20 D | **Merkez: su kabı** | M07 | Daire içinde `sky-fill` → `sky-mid` su seviyesi = hedef yüzdesi (görselde en fazla %100, aşınca "+" rozeti). Ortada `num-display-m` "1,2 L", altında `text-footnote` "/ 2,1 L". |
 
+- **Günün geçen kısmı:** saat işareti yarıçapında, gün başlangıcından (04:00) şimdiye kadar 14 px `lavender-fill` iz;
+  geçen saatlerin işaretleri `ink-2`, kalanlar `hairline`. Kapanan halka değil, açık bir yaydır (Faz 0 kararı).
+- Merkez (su modülü gelene kadar): saat `num-display-m` + selamlama (`text-footnote`); kadranın altında
+  "Gün bitimine X sa Y dk".
 - Kapalı modülün katmanı çizilmez; boşluk yeniden dağıtılmaz (kadran tutarlı kalır).
 - Su modülü kapalıysa merkezde tarih ve sıradaki tek öğe yazar. Tüm modüller kapalıysa kadran yerine sade tarih başlığı.
 

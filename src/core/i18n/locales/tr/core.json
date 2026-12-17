@@ -29,22 +29,62 @@
   },
   "today": {
     "title": "Bugün",
-    "emptyTitle": "Günün burada şekillenecek",
-    "emptyBody": "Ritim kadranı, widget'lar ve check-in bir sonraki aşamada bu ekrana gelir.",
-    "openModules": "Modülleri seç"
+    "greeting": {
+      "night": "İyi geceler",
+      "morning": "Günaydın",
+      "day": "İyi günler",
+      "evening": "İyi akşamlar"
+    },
+    "dialLabel": "Ritim kadranı. Saat {{time}}. Günün {{percent}} kadarı geride kaldı.",
+    "dialDayLeft": "Gün bitimine {{duration}}",
+    "setupTitle": "Başlarken",
+    "setupInstall": "Ana ekrana ekle",
+    "setupInstallHint": "İnternetsiz açılır, veriler kalıcı olur",
+    "setupModules": "Modüllerini seç",
+    "setupModulesHint": "Neyi takip edeceğini sen belirlersin",
+    "setupBackup": "İlk yedeğini al",
+    "setupBackupHint": "Şifreli dosya, iCloud Drive'a kaydedilir",
+    "stepDone": "Tamamlandı",
+    "yourModules": "Modüllerin",
+    "moduleSoon": "Ekranı hazırlanıyor",
+    "allSet": "Hazırsın. Seçtiğin modüllerin kayıt ekranları geldikçe burada görünecek."
   },
   "calendar": {
     "title": "Takvim",
-    "emptyBody": "Ay, hafta ve gün görünümleri planlama aşamasında gelir."
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "today": "Bugün",
+    "weekdaysShort": [
+      "Pzt",
+      "Sal",
+      "Çar",
+      "Per",
+      "Cum",
+      "Cmt",
+      "Paz"
+    ],
+    "dayEmpty": "Bu gün için kayıt yok.",
+    "dayEmptyHint": "Görevler, rutinler ve modül kayıtların bu günün altında listelenecek."
   },
   "insights": {
     "title": "Analiz",
-    "emptyBody": "Grafikler ve ilişkiler, kayıt biriktikçe burada görünür."
+    "thisWeek": "Bu hafta",
+    "weekLabel": "{{day}}, kayıt yok",
+    "emptyTitle": "Kayıtlar biriktikçe grafiğe dönüşür",
+    "emptyBody": "Su, uyku ve ruh hali kaydetmeye başladığında haftalık eğilimler ve aralarındaki ilişkiler burada görünür."
   },
   "quickAdd": {
     "title": "Hızlı ekle",
-    "placeholder": "Ne eklemek istersin?",
-    "comingSoon": "Doğal dille kayıt ve hızlı eylemler bir sonraki aşamada gelir."
+    "intro": "Yakında buraya cümleyle yazacaksın; uygulama ne demek istediğini anlayıp doğru yere kaydedecek.",
+    "examplesTitle": "Böyle yazabileceksin",
+    "examples": [
+      "2 bardak su",
+      "23:30'da yattım 7'de kalktım",
+      "Bir Türk kahvesi",
+      "Ruh halim 4, biraz yorgunum",
+      "Yarın 10'da diş hekimi"
+    ],
+    "comingSoon": "Hızlı ekleme, su ve uyku kayıtlarıyla birlikte açılacak."
   },
   "profile": {
     "title": "Profil",
@@ -60,11 +100,17 @@
       "data": "Veri ve yedekleme",
       "sources": "Kaynaklar",
       "about": "Hakkında"
-    }
+    },
+    "guest": "Profilin",
+    "guestHint": "Adını ve bilgilerini kurulum adımında ekleyeceksin.",
+    "modulesOn": "{{count}} modül açık",
+    "modulesNone": "Henüz modül seçilmedi",
+    "backupNever": "Henüz yedek yok",
+    "backupAt": "Son yedek {{date}}"
   },
   "modules": {
     "title": "Modüller",
-    "intro": "Kapattığın modüller hiçbir yerde görünmez; verileri silinmez.",
+    "intro": "Takip etmek istediklerini aç. Kapattıkların hiçbir yerde görünmez, verileri silinmez.",
     "groups": {
       "health": "Sağlık",
       "planning": "Planlama",
@@ -92,7 +138,25 @@
     "alsoEnabled": "Birlikte açıldı: {{names}}",
     "disableConfirmTitle": "{{name}} kapatılsın mı?",
     "disableConfirmBody": "Bununla birlikte kapanır: {{names}}. Veriler silinmez.",
-    "disableConfirmAction": "Kapat"
+    "disableConfirmAction": "Kapat",
+    "descriptions": {
+      "water": "Bardak bardak su, kişisel günlük hedef",
+      "sleep": "Yatış, kalkış, uyku düzeni",
+      "mood": "Günün nasıl geçti, enerjin nasıldı",
+      "caffeine": "Kahve, çay ve son kahve saati",
+      "cycle": "Regl kaydı ve tahmini döngü",
+      "meds": "Hatırlatma, alındı işareti, stok",
+      "body": "Kilo eğilimi ve vücut ölçüleri",
+      "exercise": "Hareket süresi ve haftalık hedef",
+      "nutrition": "Öğünler, açlık ve tokluk",
+      "tasks": "Yapılacaklar, tekrar eden işler",
+      "planner": "Günü saat saat planla",
+      "routines": "Sabah ve akşam adımların",
+      "habits": "Esnek seriler, zor gün modu",
+      "goals": "Uzun vadeli hedefler, ilerleme",
+      "focus": "Pomodoro ve odak sesleri",
+      "journal": "Günlük ve notlar"
+    }
   },
   "appearance": {
     "title": "Görünüm",

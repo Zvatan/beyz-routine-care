@@ -48,7 +48,7 @@ export function ModulesScreen() {
               icon={MODULE_ICONS[m.icon]}
               family={m.family}
               title={t(`modules.names.${m.id}`)}
-              subtitle={t('modules.availableInPhase', { phase: m.phase })}
+              subtitle={t(`modules.descriptions.${m.id}`)}
               control={
                 <Toggle
                   checked={enabled?.has(m.id) ?? false}
