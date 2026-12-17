@@ -1,0 +1,222 @@
+{
+  "app": {
+    "name": "Beyz Routine&Care",
+    "shortName": "Beyz Care"
+  },
+  "common": {
+    "back": "Geri",
+    "close": "Kapat",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "done": "Bitti",
+    "undo": "Geri al",
+    "continue": "Devam et",
+    "delete": "Sil",
+    "deleted": "Silindi",
+    "saved": "Kaydedildi",
+    "on": "Açık",
+    "off": "Kapalı",
+    "loading": "Yükleniyor",
+    "comingInPhase": "Bu bölüm {{phase}}. aşamada geliyor."
+  },
+  "tabs": {
+    "label": "Ana gezinme",
+    "today": "Bugün",
+    "calendar": "Takvim",
+    "quickAdd": "Hızlı ekle",
+    "insights": "Analiz",
+    "profile": "Profil"
+  },
+  "today": {
+    "title": "Bugün",
+    "emptyTitle": "Günün burada şekillenecek",
+    "emptyBody": "Ritim kadranı, widget'lar ve check-in bir sonraki aşamada bu ekrana gelir.",
+    "openModules": "Modülleri seç"
+  },
+  "calendar": {
+    "title": "Takvim",
+    "emptyBody": "Ay, hafta ve gün görünümleri planlama aşamasında gelir."
+  },
+  "insights": {
+    "title": "Analiz",
+    "emptyBody": "Grafikler ve ilişkiler, kayıt biriktikçe burada görünür."
+  },
+  "quickAdd": {
+    "title": "Hızlı ekle",
+    "placeholder": "Ne eklemek istersin?",
+    "comingSoon": "Doğal dille kayıt ve hızlı eylemler bir sonraki aşamada gelir."
+  },
+  "profile": {
+    "title": "Profil",
+    "sections": {
+      "app": "Uygulama",
+      "data": "Veri",
+      "info": "Bilgi"
+    },
+    "items": {
+      "modules": "Modüller",
+      "appearance": "Görünüm",
+      "reminders": "Hatırlatmalar",
+      "data": "Veri ve yedekleme",
+      "sources": "Kaynaklar",
+      "about": "Hakkında"
+    }
+  },
+  "modules": {
+    "title": "Modüller",
+    "intro": "Kapattığın modüller hiçbir yerde görünmez; verileri silinmez.",
+    "groups": {
+      "health": "Sağlık",
+      "planning": "Planlama",
+      "reflection": "Yansıma"
+    },
+    "names": {
+      "water": "Su",
+      "sleep": "Uyku",
+      "mood": "Ruh hali ve enerji",
+      "caffeine": "Kafein",
+      "cycle": "Döngü",
+      "meds": "İlaç ve vitamin",
+      "body": "Kilo ve ölçüler",
+      "exercise": "Egzersiz",
+      "nutrition": "Beslenme",
+      "tasks": "Görevler",
+      "planner": "Planlayıcı",
+      "routines": "Rutinler",
+      "habits": "Alışkanlıklar",
+      "goals": "Hedefler",
+      "focus": "Odak",
+      "journal": "Günlük ve notlar"
+    },
+    "availableInPhase": "{{phase}}. aşamada",
+    "alsoEnabled": "Birlikte açıldı: {{names}}",
+    "disableConfirmTitle": "{{name}} kapatılsın mı?",
+    "disableConfirmBody": "Bununla birlikte kapanır: {{names}}. Veriler silinmez.",
+    "disableConfirmAction": "Kapat"
+  },
+  "appearance": {
+    "title": "Görünüm",
+    "theme": "Tema",
+    "themes": {
+      "system": "Sistem",
+      "light": "Açık",
+      "dark": "Koyu"
+    },
+    "textSizeNote": "Yazı boyutu iPhone'un Ayarlar → Ekran ve Parlaklık → Metin Boyutu ayarını izler."
+  },
+  "reminders": {
+    "title": "Hatırlatmalar",
+    "honestNote": "Hatırlatmalar yalnızca uygulama açıkken görünür. Uygulama kapalıyken bildirim gelmez.",
+    "comingSoon": "Hatırlatma kategorileri ve sessiz saatler ilgili modüllerle birlikte gelir."
+  },
+  "data": {
+    "title": "Veri ve yedekleme",
+    "localOnly": "Tüm verilerin yalnızca bu cihazda durur. Düzenli şifreli yedek, telefon değişince veya silinince verini korur.",
+    "sections": {
+      "backup": "Yedek",
+      "storage": "Depolama",
+      "danger": "Tehlikeli bölge"
+    },
+    "lastBackup": "Son yedek",
+    "never": "Hiç alınmadı",
+    "backupNow": "Yedek al",
+    "restore": "Yedekten geri yükle",
+    "storageUsed": "Kullanılan alan",
+    "storageUnknown": "Bilinmiyor",
+    "persistence": "Kalıcı depolama",
+    "persistGranted": "Verildi",
+    "persistDenied": "Verilmedi",
+    "persistNote": "iOS kalıcı depolamayı garanti etmez; bu yüzden düzenli yedek önemli.",
+    "deleteAll": "Tüm verileri sil"
+  },
+  "backup": {
+    "createTitle": "Şifreli yedek",
+    "passwordLabel": "Parola",
+    "passwordConfirmLabel": "Parola (tekrar)",
+    "passwordHint": "Parola hiçbir yerde saklanmaz. Unutursan bu yedek açılamaz.",
+    "passwordTooShort": "Parola en az {{min}} karakter olmalı.",
+    "passwordMismatch": "Parolalar aynı değil.",
+    "create": "Yedeği oluştur",
+    "creating": "Yedek hazırlanıyor",
+    "created": "Yedek hazır",
+    "shareTitle": "Beyz Care yedeği",
+    "restoreTitle": "Yedekten geri yükle",
+    "chooseFile": "Yedek dosyasını seç",
+    "fileInvalid": "Bu dosya bir Beyz Care yedeği değil. Dosyaları uygulamasından .json uzantılı yedeği seç.",
+    "decrypt": "Yedeği aç",
+    "decrypting": "Yedek açılıyor",
+    "wrongPassword": "Parola yanlış veya dosya bozuk. Parolayı kontrol edip yeniden dene.",
+    "tooNew": "Bu yedek uygulamanın daha yeni bir sürümüyle alınmış. Uygulamayı güncelleyip yeniden dene.",
+    "previewTitle": "Yedek içeriği",
+    "previewCreatedAt": "Alındığı tarih",
+    "previewRecords": "Kayıt sayısı",
+    "replaceWarning": "Geri yükleme bu cihazdaki tüm verilerin yerine geçer. Önce mevcut verinin yedeğini almanı öneririz.",
+    "replaceAll": "Tümünü değiştir",
+    "restoring": "Geri yükleniyor",
+    "restored": "Geri yüklendi",
+    "saveFile": "Yedeği kaydet",
+    "saveHint": "Paylaş menüsünde Dosyalar’a Kaydet’i seçip iCloud Drive’a kaydedebilirsin.",
+    "previewTotal": "{{value}} kayıt",
+    "restoredReloading": "Geri yüklendi. Uygulama yeniden açılıyor."
+  },
+  "deleteAll": {
+    "title": "Tüm verileri sil",
+    "body": "Bu cihazdaki tüm kayıtların, ayarların ve profil bilgilerin kalıcı olarak silinir. Geri alınamaz. Uygulama kurulu kalır.",
+    "typeToConfirm": "Onaylamak için {{word}} yaz",
+    "confirmWord": "SİL",
+    "action": "Tüm verileri sil"
+  },
+  "sources": {
+    "title": "Kaynaklar",
+    "intro": "Uygulamadaki hesaplar ve eşikler aşağıdaki kaynaklara dayanır. Ayrıntılar ilgili modüllerle birlikte eklenir."
+  },
+  "about": {
+    "title": "Hakkında",
+    "version": "Sürüm",
+    "privacy": "Gizlilik",
+    "privacyBody": "Uygulama internete veri göndermez; üçüncü taraf betik, yazı tipi veya analitik kullanmaz.",
+    "errorLog": "Hata günlüğü",
+    "errorLogEmpty": "Kayıtlı hata yok.",
+    "errorLogClear": "Hata günlüğünü temizle",
+    "errorLogNote": "Hata kayıtları yalnızca bu cihazda tutulur (en fazla 200)."
+  },
+  "install": {
+    "title": "Ana ekrana ekle",
+    "intro": "Beyz Care, ana ekrana eklendiğinde bir uygulama gibi açılır ve internetsiz çalışır.",
+    "step1": "Safari'nin alt çubuğunda Paylaş düğmesine dokun.",
+    "step2": "Listede Ana Ekrana Ekle'yi seç.",
+    "step3": "Ekle'ye dokun, sonra Beyz Care'i ana ekrandan aç.",
+    "storageNote": "Safari'de girdiğin veriler ana ekran uygulamasına taşınmaz; bu yüzden kurulumdan önce kayıt girme.",
+    "tryInBrowser": "Yine de tarayıcıda dene",
+    "tryInBrowserNote": "Tarayıcıda girdiğin veriler ana ekran uygulamasına taşınmaz."
+  },
+  "update": {
+    "ready": "Yeni sürüm hazır.",
+    "reload": "Yenile",
+    "offlineReady": "Uygulama artık internetsiz de açılır."
+  },
+  "errors": {
+    "boundaryTitle": "Bu bölüm açılamadı",
+    "boundaryBody": "Uygulamayı yeniden başlat; sorun sürerse yedeğini al.",
+    "restart": "Yeniden başlat",
+    "quota": "Depolama alanı doldu. Fotoğrafları azalt veya yedek alıp eski kayıtları sil.",
+    "notFound": "Bu sayfa bulunamadı."
+  },
+  "units": {
+    "ml": "{{value}} ml",
+    "liter": "{{value}} L",
+    "kg": "{{value}} kg",
+    "cm": "{{value}} cm",
+    "hours": "{{value}} sa",
+    "minutes": "{{value}} dk",
+    "hoursMinutes": "{{hours}} sa {{minutes}} dk",
+    "bytes": "{{value}} B",
+    "kilobytes": "{{value}} KB",
+    "megabytes": "{{value}} MB",
+    "gigabytes": "{{value}} GB"
+  },
+  "a11y": {
+    "sheetHandle": "Paneli kapatmak için aşağı sürükle",
+    "loading": "Yükleniyor"
+  }
+}

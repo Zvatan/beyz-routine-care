@@ -1,0 +1,117 @@
+@layer base {
+  html {
+    background-color: var(--c-bg);
+    color: var(--c-ink);
+    font-family: --theme(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  body {
+    min-height: 100dvh;
+    font-size: --theme(--text-body);
+    line-height: --theme(--text-body--line-height);
+    overscroll-behavior: none;
+  }
+
+  /* Focus visible: lavender-ink 2 px ring, 2 px gap (DESIGN_SYSTEM §12) */
+  :focus-visible {
+    outline: 2px solid var(--c-lavender-ink);
+    outline-offset: 2px;
+  }
+
+  /* iOS zooms into inputs below 16 px (§3.2) */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, --theme(--text-body));
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  [inert] {
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@layer components {
+  /* Grouped list: hairline between rows, inset to the text column (iOS) */
+  .list-row + .list-row .list-row-body {
+    border-top: 1px solid var(--c-hairline);
+  }
+
+  /* Native switch (Safari 17.4+) takes the accent colour */
+  .toggle {
+    accent-color: var(--c-sage-ink);
+  }
+
+  /* Same look where <input switch> is unsupported */
+  .toggle-fallback {
+    appearance: none;
+    position: relative;
+    width: 51px;
+    height: 31px;
+    border-radius: 9999px;
+    background-color: var(--c-hairline);
+    transition: background-color var(--duration-base) --theme(--ease-standard);
+  }
+  .toggle-fallback::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    width: 27px;
+    height: 27px;
+    border-radius: 9999px;
+    background-color: var(--c-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+    transition: transform var(--duration-base) --theme(--ease-standard);
+  }
+  .toggle-fallback:checked {
+    background-color: var(--c-sage-ink);
+  }
+  .toggle-fallback:checked::after {
+    transform: translateX(20px);
+  }
+
+  /* Page transitions (DESIGN_SYSTEM §8): push from the right, back with 30 % parallax, cross-fade between tabs */
+  .page-push {
+    animation: page-push var(--duration-medium) --theme(--ease-standard) both;
+  }
+  .page-pop {
+    animation: page-pop var(--duration-medium) --theme(--ease-standard) both;
+  }
+  .page-fade {
+    animation: page-fade var(--duration-fast) --theme(--ease-standard) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-push,
+    .page-pop {
+      animation-name: page-fade;
+    }
+  }
+}
+
+@keyframes page-push {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes page-pop {
+  from {
+    transform: translateX(-30%);
+  }
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}

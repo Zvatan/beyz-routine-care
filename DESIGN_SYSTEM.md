@@ -48,6 +48,7 @@ ve "halkayı kapat" metaforu kullanılmaz. Kadran bir saat kadranıdır: 24 saat
 | `danger` | `#B3261E` | `#F2B8B5` | Silme, geri alınamaz eylemler |
 | `warning` | `#8A5A00` | `#F3C97A` | Dikkat notları (sağlık uyarısı değil) |
 | `scrim` | `rgba(20,18,27,.32)` | `rgba(0,0,0,.48)` | Alt panel arka perdesi |
+| `on-accent` | `#FFFFFF` | `#14121B` | Dolu vurgu zeminindeki metin/ikon (birincil düğme, Hızlı Ekle, kaydırma eylemi). Koyu temada vurgu tonları açık olduğundan koyu metin |
 
 ### 2.2 Renk aileleri
 
@@ -102,6 +103,13 @@ Her aile üç tondan oluşur: **fill** (yüzey/iz), **mid** (grafik serisi, ≥3
 | `mid` tonlar / `bg` (grafik) | ≥3,71 | ≥5,84 | 3,0 |
 | Beyaz / regl dolgusu `#A84860` | 5,58 | — | 4,5 |
 | `#1E1B27` / koyu regl dolgusu `#D9879A` | — | 6,35 | 4,5 |
+| `on-accent` / `lavender-ink` (birincil düğme) | 7,10 | 10,75 | 4,5 |
+| `on-accent` / `danger` · `on-accent` / `sage-ink` | 6,54 · 7,15 | 10,86 · 11,31 | 4,5 |
+| `bg` / `ink` (bildirim metni) · `lavender-fill` / `ink` (bildirim eylemi) | 13,31 · 9,79 | 16,41 · 10,16 | 4,5 |
+| `ink-2` / `surface-2` (giriş alanı ipucu metni) | 5,79 | 7,63 | 4,5 |
+
+> `ink-3` / `surface-2` açık temada **4,34** — eşiğin altında; `surface-2` üzerinde ikincil metin `ink-2` olur.
+> Tüm çiftler `npm run check:contrast` ile `tokens.css`'ten okunup doğrulanır (84 denetim, Faz 0).
 
 > Yeni bir renk çifti eklenirken aynı ölçüm yapılır ve bu tabloya yazılır (Faz 0'da `npm run check:contrast` betiği).
 
@@ -158,6 +166,7 @@ Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da ay
 | `text-subhead` | 15 / 20 | 400 | Widget başlıkları, ikincil satırlar |
 | `text-footnote` | 13 / 18 | 400 | Notlar, zaman etiketleri |
 | `text-caption` | 12 / 16 | 400 | Grafik eksenleri, rozetler |
+| `text-tab` | 11 / 13 | 500 | Sekme çubuğu etiketi |
 | `num-display-xl` | 56 / 60 | 600, rounded | Kadran merkezi tek büyük değer |
 | `num-display-l` | 40 / 44 | 600, rounded | Modül ekranı özet değeri |
 | `num-display-m` | 28 / 32 | 600, rounded | Widget değeri |
@@ -349,12 +358,14 @@ yalnızca ibreyi etkiler.
 ## 11. İkonografi
 
 - **Lucide React**, çizgi kalınlığı 1,75; boyutlar 16 / 20 / 24 / 28. İkonlar metin rengini (`currentColor`) alır.
+- Etkin sekme ikonu: Lucide'de dolu varyant olmadığından aynı ikon `currentColor` ile %18 opak dolgu + 2 çizgi kalınlığı.
 - Emoji ikon olarak **kullanılmaz**.
-- Ruh hali ölçeği: Lucide yüz ikonları (`angry`, `frown`, `meh`, `smile`, `laugh`) + metin etiketi.
-- Modül ikonları: su `glass-water`, uyku `moon`, döngü `flower-2`, ruh hali `smile`, kafein `coffee`, egzersiz `activity`,
+- Ruh hali ölçeği: Lucide yüz ikonları (`face-angry`, `face-slightly-frowning`, `face-neutral`, `face-slightly-smiling`,
+  `face-grinning`) + metin etiketi. (lucide-react 1.94'te eski `angry/frown/meh/smile/laugh` adları kaldırıldı.)
+- Modül ikonları: su `glass-water`, uyku `moon`, döngü `flower-2`, ruh hali `face-slightly-smiling`, kafein `coffee`, egzersiz `activity`,
   beslenme `utensils`, ilaç `pill`, kilo `scale`, alışkanlık `repeat`, rutin `list-checks`, görev `circle-check`,
-  planlayıcı `calendar-clock`, günlük `notebook-pen`, hedef `target`, odak `timer`. Faz 0'da ikon adları paketin
-  güncel sürümünde doğrulanır.
+  planlayıcı `calendar-clock`, günlük `notebook-pen`, hedef `target`, odak `timer`. Adlar lucide-react 1.94'te doğrulandı
+  (Faz 0); eşleme `src/design/moduleIcons.ts`. Uyarı ikonu: `triangle-exclamation-point`, çöp: `trash`.
 
 ## 12. Erişilebilirlik kontrol listesi
 
@@ -404,4 +415,7 @@ Doğurganlık penceresi (tahmini), Eğilim.
 - `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` — çoğu bileşen anlamsal token kullandığı için
   `dark:` öneki nadiren gerekir.
 - Bileşen sınıflarında ham hex, `px` font boyutu veya keyfi süre (`duration-[437ms]`) kullanılmaz; lint kuralıyla
-  denetlenir (Faz 0).
+  denetlenir (`scripts/check-structure.mjs`, Faz 0).
+- Tailwind'in varsayılan renk paleti kaldırılmıştır (`--color-*: initial`); yalnızca bu dosyadaki renkler sınıf üretir.
+- Süreler `duration-fast|base|medium|slow` yardımcılarıyla; JS animasyonları `src/design/motion.ts` token'larını kullanır.
+- Güvenli alan: `pt-safe`, `pb-safe`; malzeme: `material`; sayılar: `tabular`.

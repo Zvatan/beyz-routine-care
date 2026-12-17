@@ -1,0 +1,274 @@
+/*
+ * Design tokens — single source: DESIGN_SYSTEM.md. Raw values live only in this file.
+ * Components use the Tailwind utilities generated from @theme below (bg-surface, text-sky-ink, rounded-lg …).
+ * Contrast pairs are verified by `npm run check:contrast` (scripts/check-contrast.mjs reads this file).
+ */
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ---------- Colour: light (DESIGN_SYSTEM §2.1–2.2) ---------- */
+:root {
+  --c-bg: #f7f6fb;
+  --c-surface: #ffffff;
+  --c-surface-2: #efedf6;
+  --c-ink: #2c2838;
+  --c-ink-2: #5e596e;
+  --c-ink-3: #716c82;
+  --c-hairline: #dedbe8;
+  --c-danger: #b3261e;
+  --c-warning: #8a5a00;
+  --c-scrim: rgb(20 18 27 / 0.32);
+  /* Text/icons on a solid accent (primary button, FAB, swipe action) */
+  --c-on-accent: #ffffff;
+
+  --c-lavender-fill: #d9d1f3;
+  --c-lavender-mid: #7b68c8;
+  --c-lavender-ink: #5b4ba0;
+  --c-sage-fill: #cfe0cc;
+  --c-sage-mid: #5a8a66;
+  --c-sage-ink: #36613f;
+  --c-sky-fill: #cfe4f4;
+  --c-sky-mid: #3e7db3;
+  --c-sky-ink: #2a6391;
+  --c-rose-fill: #eecdd0;
+  --c-rose-mid: #b5566b;
+  --c-rose-ink: #8c3b4f;
+  --c-sand-fill: #efe4d2;
+  --c-sand-mid: #9c7535;
+  --c-sand-ink: #6b4e1f;
+
+  /* Cycle colour language (§2.6) */
+  --c-period: #a84860;
+  --c-on-period: #ffffff;
+
+  /* Floating elements only (§5); none in dark theme */
+  --shadow-sheet-value: 0 -8px 32px rgb(44 40 56 / 0.12);
+  --shadow-fab-value: 0 6px 16px rgb(91 75 160 / 0.28);
+
+  /* Material: tab bar + collapsed header only */
+  --c-material: rgb(247 246 251 / 0.72);
+
+  /* Dynamic type: written by design/typeScale.ts from iOS text size (clamped 0.88–1.6) */
+  --type-scale: 1;
+
+  color-scheme: light;
+}
+
+/* ---------- Colour: dark ---------- */
+[data-theme='dark'] {
+  --c-bg: #14121b;
+  --c-surface: #1e1b27;
+  --c-surface-2: #2a2635;
+  --c-ink: #f2f0f7;
+  --c-ink-2: #bdb8cc;
+  --c-ink-3: #9a94ac;
+  --c-hairline: #3a3547;
+  --c-danger: #f2b8b5;
+  --c-warning: #f3c97a;
+  --c-scrim: rgb(0 0 0 / 0.48);
+  --c-on-accent: #14121b;
+
+  --c-lavender-fill: #3b3360;
+  --c-lavender-mid: #9c8be6;
+  --c-lavender-ink: #c9bef5;
+  --c-sage-fill: #2c4535;
+  --c-sage-mid: #7fb08b;
+  --c-sage-ink: #afd3b4;
+  --c-sky-fill: #24405a;
+  --c-sky-mid: #6fa6d6;
+  --c-sky-ink: #a9cfee;
+  --c-rose-fill: #4f2e37;
+  --c-rose-mid: #d9879a;
+  --c-rose-ink: #f0b9c2;
+  --c-sand-fill: #3d3326;
+  --c-sand-mid: #d2ae72;
+  --c-sand-ink: #ebd3a8;
+
+  --c-period: #d9879a;
+  --c-on-period: #1e1b27;
+
+  --shadow-sheet-value: none;
+  --shadow-fab-value: none;
+
+  --c-material: rgb(20 18 27 / 0.72);
+
+  color-scheme: dark;
+}
+
+/* ---------- Motion (§8) ---------- */
+:root {
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-medium: 320ms;
+  --duration-slow: 500ms;
+  --duration-reduced: 150ms;
+}
+
+@theme inline {
+  /* Only design-system colours exist as utilities; Tailwind's default palette is removed. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-ink: var(--c-ink);
+  --color-ink-2: var(--c-ink-2);
+  --color-ink-3: var(--c-ink-3);
+  --color-hairline: var(--c-hairline);
+  --color-danger: var(--c-danger);
+  --color-warning: var(--c-warning);
+  --color-scrim: var(--c-scrim);
+  --color-on-accent: var(--c-on-accent);
+  --color-material: var(--c-material);
+  --color-lavender-fill: var(--c-lavender-fill);
+  --color-lavender-mid: var(--c-lavender-mid);
+  --color-lavender-ink: var(--c-lavender-ink);
+  --color-sage-fill: var(--c-sage-fill);
+  --color-sage-mid: var(--c-sage-mid);
+  --color-sage-ink: var(--c-sage-ink);
+  --color-sky-fill: var(--c-sky-fill);
+  --color-sky-mid: var(--c-sky-mid);
+  --color-sky-ink: var(--c-sky-ink);
+  --color-rose-fill: var(--c-rose-fill);
+  --color-rose-mid: var(--c-rose-mid);
+  --color-rose-ink: var(--c-rose-ink);
+  --color-sand-fill: var(--c-sand-fill);
+  --color-sand-mid: var(--c-sand-mid);
+  --color-sand-ink: var(--c-sand-ink);
+  --color-period: var(--c-period);
+  --color-on-period: var(--c-on-period);
+
+  /* Typography (§3.1) */
+  --font-*: initial;
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-rounded: ui-rounded, 'Nunito Variable', -apple-system, system-ui, sans-serif;
+  --font-serif: ui-serif, 'Literata Variable', Georgia, serif;
+
+  /* Type scale (§3.2) — iOS "Large" reference, multiplied by --type-scale */
+  --text-*: initial;
+  --text-large-title: calc(34px * var(--type-scale));
+  --text-large-title--line-height: calc(41px * var(--type-scale));
+  --text-large-title--font-weight: 700;
+  --text-title-1: calc(28px * var(--type-scale));
+  --text-title-1--line-height: calc(34px * var(--type-scale));
+  --text-title-1--font-weight: 700;
+  --text-title-2: calc(22px * var(--type-scale));
+  --text-title-2--line-height: calc(28px * var(--type-scale));
+  --text-title-2--font-weight: 700;
+  --text-title-3: calc(20px * var(--type-scale));
+  --text-title-3--line-height: calc(25px * var(--type-scale));
+  --text-title-3--font-weight: 600;
+  --text-headline: calc(17px * var(--type-scale));
+  --text-headline--line-height: calc(22px * var(--type-scale));
+  --text-headline--font-weight: 600;
+  --text-body: calc(17px * var(--type-scale));
+  --text-body--line-height: calc(22px * var(--type-scale));
+  --text-callout: calc(16px * var(--type-scale));
+  --text-callout--line-height: calc(21px * var(--type-scale));
+  --text-subhead: calc(15px * var(--type-scale));
+  --text-subhead--line-height: calc(20px * var(--type-scale));
+  --text-footnote: calc(13px * var(--type-scale));
+  --text-footnote--line-height: calc(18px * var(--type-scale));
+  --text-caption: calc(12px * var(--type-scale));
+  --text-caption--line-height: calc(16px * var(--type-scale));
+  /* Tab bar label (§7: 11 pt) */
+  --text-tab: calc(11px * var(--type-scale));
+  --text-tab--line-height: calc(13px * var(--type-scale));
+  --text-num-display-xl: calc(56px * var(--type-scale));
+  --text-num-display-xl--line-height: calc(60px * var(--type-scale));
+  --text-num-display-xl--font-weight: 600;
+  --text-num-display-l: calc(40px * var(--type-scale));
+  --text-num-display-l--line-height: calc(44px * var(--type-scale));
+  --text-num-display-l--font-weight: 600;
+  --text-num-display-m: calc(28px * var(--type-scale));
+  --text-num-display-m--line-height: calc(32px * var(--type-scale));
+  --text-num-display-m--font-weight: 600;
+
+  /* Spacing (§4.1): 4 pt base, not scaled with text */
+  --spacing: 4px;
+
+  /* Shape (§5) */
+  --radius-*: initial;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-sheet: var(--shadow-sheet-value);
+  --shadow-fab: var(--shadow-fab-value);
+
+  /* Easing (§8) */
+  --ease-*: initial;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+
+  --animate-*: initial;
+  --animate-skeleton: skeleton-pulse 1.2s ease-in-out infinite;
+
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+/* Named durations instead of arbitrary values (duration-[437ms] is forbidden by lint) */
+@utility duration-fast {
+  transition-duration: var(--duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--duration-base);
+}
+@utility duration-medium {
+  transition-duration: var(--duration-medium);
+}
+@utility duration-slow {
+  transition-duration: var(--duration-slow);
+}
+
+/* Safe areas (§4.3) */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@utility ps-safe {
+  padding-inline-start: env(safe-area-inset-left);
+}
+@utility pe-safe {
+  padding-inline-end: env(safe-area-inset-right);
+}
+
+/* Material (§5): tab bar and collapsed header only */
+@utility material {
+  background-color: var(--c-material);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion (§8): position/scale animations become a short fade; CSS transitions shortened */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: var(--duration-reduced);
+    --duration-base: var(--duration-reduced);
+    --duration-medium: var(--duration-reduced);
+    --duration-slow: var(--duration-reduced);
+  }
+  .animate-skeleton {
+    animation: none;
+  }
+}

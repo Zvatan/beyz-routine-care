@@ -1,0 +1,40 @@
+import {
+  Activity,
+  CalendarClock,
+  CircleCheck,
+  Coffee,
+  FaceSlightlySmiling,
+  Flower2,
+  GlassWater,
+  ListChecks,
+  Moon,
+  NotebookPen,
+  Pill,
+  Repeat,
+  Scale,
+  Target,
+  Timer,
+  Utensils,
+  type LucideIcon,
+} from 'lucide-react'
+import type { ModuleIconName } from '../core/modules/types'
+
+/** DESIGN_SYSTEM §11 icon names → Lucide components (names verified against lucide-react 1.94). */
+export const MODULE_ICONS: Record<ModuleIconName, LucideIcon> = {
+  'glass-water': GlassWater,
+  moon: Moon,
+  'flower-2': Flower2,
+  'face-slightly-smiling': FaceSlightlySmiling,
+  coffee: Coffee,
+  activity: Activity,
+  utensils: Utensils,
+  pill: Pill,
+  scale: Scale,
+  repeat: Repeat,
+  'list-checks': ListChecks,
+  'circle-check': CircleCheck,
+  'calendar-clock': CalendarClock,
+  'notebook-pen': NotebookPen,
+  target: Target,
+  timer: Timer,
+}

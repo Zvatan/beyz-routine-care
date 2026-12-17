@@ -6,22 +6,50 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "oxlint --deny-warnings && node scripts/check-structure.mjs",
+    "typecheck": "tsc -b",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest run --coverage",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@fontsource-variable/literata": "5.3.1",
+    "@fontsource-variable/nunito": "5.3.1",
+    "date-fns": "4.4.0",
+    "dexie": "4.4.7",
+    "dexie-react-hooks": "4.4.0",
+    "i18next": "27.2.13",
+    "lucide-react": "1.94.0",
+    "motion": "15.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "react-router": "8.5.5",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vite-pwa/assets-generator": "^2.0.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.97.0",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.3",
-    "vite-plugin-pwa": "^2.0.0"
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vite-pwa/assets-generator": "2.0.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/coverage-v8": "5.1.2",
+    "fake-indexeddb": "6.2.9",
+    "jsdom": "31.3.0",
+    "oxlint": "1.98.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.22"
   }
 }

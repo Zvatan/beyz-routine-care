@@ -1,0 +1,51 @@
+import { createHashRouter, type RouteObject } from 'react-router'
+import { TodayScreen } from '../features/today/TodayScreen'
+import { AppShell } from './AppShell'
+import { BootFallback, RouteError } from './ErrorBoundary'
+
+/**
+ * Hash routing (ADR-02): GitHub Pages has no SPA fallback, and standalone mode has no address bar.
+ * Today is in the first bundle; every other screen is a lazy chunk.
+ */
+export const routes: RouteObject[] = [
+  {
+    path: '/',
+    Component: AppShell,
+    ErrorBoundary: RouteError,
+    HydrateFallback: BootFallback,
+    children: [
+      {
+        ErrorBoundary: RouteError,
+        children: [
+          { index: true, Component: TodayScreen },
+          { path: 'calendar', lazy: () => import('../features/calendar/CalendarScreen').then((m) => ({ Component: m.CalendarScreen })) },
+          { path: 'insights', lazy: () => import('../features/insights/InsightsScreen').then((m) => ({ Component: m.InsightsScreen })) },
+          {
+            path: 'profile',
+            children: [
+              { index: true, lazy: () => import('../features/profile/ProfileScreen').then((m) => ({ Component: m.ProfileScreen })) },
+              { path: 'modules', lazy: () => import('../features/profile/ModulesScreen').then((m) => ({ Component: m.ModulesScreen })) },
+              { path: 'appearance', lazy: () => import('../features/profile/AppearanceScreen').then((m) => ({ Component: m.AppearanceScreen })) },
+              { path: 'reminders', lazy: () => import('../features/profile/RemindersScreen').then((m) => ({ Component: m.RemindersScreen })) },
+              { path: 'data', lazy: () => import('../features/profile/DataScreen').then((m) => ({ Component: m.DataScreen })) },
+              { path: 'sources', lazy: () => import('../features/profile/SourcesScreen').then((m) => ({ Component: m.SourcesScreen })) },
+              { path: 'about', lazy: () => import('../features/profile/AboutScreen').then((m) => ({ Component: m.AboutScreen })) },
+            ],
+          },
+          { path: 'm/:moduleId/*', lazy: () => import('../features/modules/ModuleScreen').then((m) => ({ Component: m.ModuleScreen })) },
+          { path: '*', lazy: () => import('../features/not-found/NotFoundScreen').then((m) => ({ Component: m.NotFoundScreen })) },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/install',
+    ErrorBoundary: RouteError,
+    HydrateFallback: BootFallback,
+    lazy: () => import('../features/install-guide/InstallGuide').then((m) => ({ Component: m.InstallGuide })),
+  },
+]
+
+export function createAppRouter() {
+  return createHashRouter(routes)
+}

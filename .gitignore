@@ -29,3 +29,6 @@ dist-ssr
 
 # Local Windows workaround for the "&" in the folder path (see .npmrc)
 .npmrc
+
+# Test coverage reports
+coverage

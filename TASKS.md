@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Güncelleme | 17 Aralık 2026 |
-| Aktif faz | **Faz 0 — Temel** (başlamadı) |
-| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ⬜ · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
+| Aktif faz | **Faz 0 — Temel** (sürüyor: kod tamam; repo/push, cihaz doğrulamaları ve faz kapısı bekliyor) |
+| MVP ilerlemesi | Hazırlık ✅ · Faz 0 🔶 · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
 
 **Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
 
@@ -36,35 +36,35 @@
 ## Faz 0 — Temel (v0.1.0)
 
 **Depo ve dağıtım**
-- [ ] F0-01 Git deposunu başlat; `.gitignore` kontrolü (`dist`, `.npmrc`, `.claude/settings.local.json`, `.playwright-mcp`); ilk commit.
-- [ ] F0-02 GitHub'da public `beyz-routine-care` reposu; remote + push (kullanıcı onayıyla).
-- [ ] F0-03 `.github/workflows/deploy.yml`: Node 24, `npm ci`, lint, typecheck, test, `BASE_PATH=/beyz-routine-care/` build, Pages dağıtımı; Pages kaynağı "GitHub Actions". Eylem sürümleri güncel ana sürümlerle.
+- [x] F0-01 Git deposunu başlat; `.gitignore` kontrolü (`dist`, `.npmrc`, `.claude/settings.local.json`, `.playwright-mcp`); ilk commit.
+- [ ] F0-02 GitHub'da public `beyz-routine-care` reposu; remote + push (kullanıcı onayıyla). **Onay bekliyor.**
+- [~] F0-03 `.github/workflows/deploy.yml`: Node 24, `npm ci`, lint, typecheck, test, `BASE_PATH=/beyz-routine-care/` build, Pages dağıtımı; Pages kaynağı "GitHub Actions". Eylem sürümleri güncel ana sürümlerle. *(Dosya yazıldı: checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5; ilk GitHub çalıştırması F0-02'den sonra.)*
 
 **Bağımlılıklar ve araçlar**
-- [ ] F0-04 Çekirdek bağımlılıklar (sabit sürüm): `tailwindcss`, `@tailwindcss/vite`, `dexie`, `dexie-react-hooks`, `zustand`, `react-router`, `i18next`, `react-i18next`, `motion`, `lucide-react`, `date-fns`, `@fontsource-variable/nunito`, `@fontsource-variable/literata`. Kurulum yönergeleri Context7 ile doğrulanır.
-- [ ] F0-05 Test araçları: `vitest`, `fake-indexeddb`, `@testing-library/react`, `jsdom`; Vitest projeleri (node + jsdom), `TZ=Europe/Istanbul`.
-- [ ] F0-06 npm betikleri: `typecheck`, `test`, `test:watch`, `check:contrast`, `lint` (+ yapı kuralları betiği).
-- [ ] F0-07 Vite şablon demo içeriğini kaldır (sayaç, örnek görseller, kullanılmayan SVG'ler).
+- [x] F0-04 Çekirdek bağımlılıklar (sabit sürüm): `tailwindcss`, `@tailwindcss/vite`, `dexie`, `dexie-react-hooks`, `zustand`, `react-router`, `i18next`, `react-i18next`, `motion`, `lucide-react`, `date-fns`, `@fontsource-variable/nunito`, `@fontsource-variable/literata`. Kurulum yönergeleri Context7 ile doğrulanır.
+- [x] F0-05 Test araçları: `vitest`, `fake-indexeddb`, `@testing-library/react`, `jsdom`; Vitest projeleri (node + jsdom), `TZ=Europe/Istanbul`.
+- [x] F0-06 npm betikleri: `typecheck`, `test`, `test:watch`, `check:contrast`, `lint` (+ yapı kuralları betiği).
+- [x] F0-07 Vite şablon demo içeriğini kaldır (sayaç, örnek görseller, kullanılmayan SVG'ler).
 
 **PWA ve kabuk**
-- [ ] F0-08 Manifest ve HTML: `name: Beyz Routine&Care`, `short_name` ve `apple-mobile-web-app-title: Beyz Care`; `registerType: 'prompt'` + "Yeni sürüm hazır" bildirimi; `public/theme-init.js`; üretimde CSP meta.
-- [ ] F0-09 Tasarım token'ları (`src/design/tokens.css`, `@theme inline`, koyu tema varyantı), yazı tipi yığınları, dinamik metin ölçeği ölçümü, `check:contrast` betiği (DESIGN_SYSTEM §2.5 çiftleri). **Skill:** frontend-design.
-- [ ] F0-10 Temel bileşenler: Button, IconButton, ListGroup/ListRow, Sheet (konumlar, sürükleyerek kapatma, odak tuzağı, geçmiş entegrasyonu, klavye), Toast (geri al), SegmentedControl, Toggle (`switch`), ProgressRing, EmptyState, Skeleton, LargeTitleHeader, TabBar + Hızlı Ekle düğmesi. **Skill:** vercel-react-best-practices, ui-ux-pro-max (UX kuralları).
-- [ ] F0-11 Uygulama kabuğu: hash yönlendirme, 5 sekme yer tutucu ekranları, Profil alt sayfaları iskeleti, sayfa geçişleri, geri düğmesi, hata sınırları, güvenli alanlar.
+- [x] F0-08 Manifest ve HTML: `name: Beyz Routine&Care`, `short_name` ve `apple-mobile-web-app-title: Beyz Care`; `registerType: 'prompt'` + "Yeni sürüm hazır" bildirimi; `public/theme-init.js`; üretimde CSP meta.
+- [x] F0-09 Tasarım token'ları (`src/design/tokens.css`, `@theme inline`, koyu tema varyantı), yazı tipi yığınları, dinamik metin ölçeği ölçümü, `check:contrast` betiği (DESIGN_SYSTEM §2.5 çiftleri). **Skill:** frontend-design.
+- [x] F0-10 Temel bileşenler: Button, IconButton, ListGroup/ListRow, Sheet (konumlar, sürükleyerek kapatma, odak tuzağı, geçmiş entegrasyonu, klavye), Toast (geri al), SegmentedControl, Toggle (`switch`), ProgressRing, EmptyState, Skeleton, LargeTitleHeader, TabBar + Hızlı Ekle düğmesi. **Skill:** vercel-react-best-practices, ui-ux-pro-max (UX kuralları).
+- [x] F0-11 Uygulama kabuğu: hash yönlendirme, 5 sekme yer tutucu ekranları, Profil alt sayfaları iskeleti, sayfa geçişleri, geri düğmesi, hata sınırları, güvenli alanlar.
 
 **Çekirdek**
-- [ ] F0-12 `core/time`: `toDayKey`, gün aralıkları, gün başlangıcı (04:00), hafta anahtarı + testler (gece yarısı, sınır, saat dilimi).
-- [ ] F0-13 `core/db`: Dexie şema v1 (tüm tablolar), `BaseRecord` kancaları (`createdAt`, `updatedAt`, `rev`), yumuşak silme ve 30 günlük temizlik + testler.
-- [ ] F0-14 `core/i18n`: i18next, tipli anahtarlar, tr çekirdek metinleri, biçim yardımcıları, `trLower` / `normalizeForSearch` + testler.
-- [ ] F0-15 `core/modules`: tipler, 16 modülün meta verisi, etkin modüller, `dependsOn`; Profil → Modüller anahtarları.
-- [ ] F0-16 `core/pwa`: standalone algılama, kurulum rehberi (`#/install`), `storage.persist()` + `estimate()`.
+- [x] F0-12 `core/time`: `toDayKey`, gün aralıkları, gün başlangıcı (04:00), hafta anahtarı + testler (gece yarısı, sınır, saat dilimi).
+- [x] F0-13 `core/db`: Dexie şema v1 (tüm tablolar), `BaseRecord` kancaları (`createdAt`, `updatedAt`, `rev`), yumuşak silme ve 30 günlük temizlik + testler.
+- [x] F0-14 `core/i18n`: i18next, tipli anahtarlar, tr çekirdek metinleri, biçim yardımcıları, `trLower` / `normalizeForSearch` + testler.
+- [x] F0-15 `core/modules`: tipler, 16 modülün meta verisi, etkin modüller, `dependsOn`; Profil → Modüller anahtarları.
+- [x] F0-16 `core/pwa`: standalone algılama, kurulum rehberi (`#/install`), `storage.persist()` + `estimate()`.
 
 **Veri güvencesi**
-- [ ] F0-17 `core/backup`: gzip + PBKDF2 (600.000) + AES-GCM şifreli dışa aktarma; paylaşım/indirme; içe aktarma (parola → önizleme → tümünü değiştir); tümünü sil (`SİL` onayı). Yedek → sil → geri yükle otomatik testi.
-- [ ] F0-18 Profil → Veri ekranı: yedek al, geri yükle, depolama kullanımı, tümünü sil.
+- [x] F0-17 `core/backup`: gzip + PBKDF2 (600.000) + AES-GCM şifreli dışa aktarma; paylaşım/indirme; içe aktarma (parola → önizleme → tümünü değiştir); tümünü sil (`SİL` onayı). Yedek → sil → geri yükle otomatik testi.
+- [x] F0-18 Profil → Veri ekranı: yedek al, geri yükle, depolama kullanımı, tümünü sil.
 
 **Kalite**
-- [ ] F0-19 Yapı kuralları: modüller arası doğrudan içe aktarma yasağı, bileşenlerde ham hex / px font yasağı, kodda düz Türkçe metin kontrolü (betik tabanlı, CI'da çalışır).
+- [x] F0-19 Yapı kuralları: modüller arası doğrudan içe aktarma yasağı, bileşenlerde ham hex / px font yasağı, kodda düz Türkçe metin kontrolü (betik tabanlı, CI'da çalışır).
 - [ ] F0-20 Cihaz doğrulamaları (aşağıdaki tabloyu doldur).
 - [ ] F0-21 **Faz kapısı** (ROADMAP §5) → v0.1.0.
 
@@ -82,6 +82,27 @@
 | Yedek dosyasını geri yükleme (dosya seçici) | Dosya seçilip açılır | — | — |
 | `navigator.storage.persist()` | Sonuç kaydedilir (iOS'ta garanti değil) | — | — |
 | `CompressionStream('gzip')` | Destekleniyor | — | — |
+| `apple-mobile-web-app-status-bar-style: default` | Durum çubuğu tema rengiyle uyumlu (açık/koyu) | — | — |
+| Geri yüklemeden sonra yeniden başlatma | Bugün'e döner, veriler geri gelir | — | — |
+| Yeni sürüm bildirimi ("Yenile") | Dağıtımdan sonra görünür, kendiliğinden yenilemez | — | — |
+
+### Faz 0 notları ve kararlar
+
+- **Context7** bu oturumda kimlik doğrulaması beklediği için (yalnızca `authenticate` aracı vardı) kurulum yönergeleri
+  kurulan paketlerin kendi tip tanımları ve dosyalarından doğrulandı (react-router `createHashRouter`, vite-plugin-pwa
+  `useRegisterSW`, Dexie `EntityTable`/kancalar, Vitest `projects`, i18next `initAsync`/`ResourceNamespaceMap`).
+  Kullanıcıdan beklenen: `/mcp` → context7 → OAuth.
+- Sürümler `package.json`'da tam sabitlendi (React 19.3.1, Vite 8.4.4, TS 7.0.2, Tailwind 4.3.5, Dexie 4.4.7, RR 8.5.5,
+  Motion 15.0.3, i18next 27.2.13, Vitest 5.1.2 …).
+- `npm audit`: 4 orta düzey uyarı yalnızca derleme zamanı `workbox-build → glob/minimatch` zincirinde; düzeltme
+  vite-plugin-pwa'yı 1.x'e düşürdüğü için uygulanmadı. Faz kapılarında yeniden bakılır.
+- İlk sayfa JS: **207,7 KB gzip** (bütçe 250 KB). Tarih biçimi `Intl` ile yapılarak ~7 KB kazanıldı. Faz 1'de kadran
+  ve widget'lar eklenince bütçe sıkışabilir; aday iyileştirmeler: Hızlı Ekle panelini tembel yüklemek, Motion
+  `animate` içe aktarımını panel parçasına taşımak.
+- ≥ 900 px kenar navigasyonu (DESIGN_SYSTEM §4.4) ertelendi `[-]` → Faz 7 cila; şimdilik içerik 600 px ortalı.
+- Lucide 1.94'te yüz ikonlarının adları değişti; DESIGN_SYSTEM §11 güncellendi.
+- Koyu temada vurgu zeminleri açık ton olduğu için vurgu üstü metin `on-accent` token'ı (koyuda `#14121B`) eklendi.
+- Uygulama ikonu: marka lavantasında basit kadran motifi (`public/favicon.svg`), gerçek logo gelene kadar.
 
 ---
 
@@ -165,3 +186,4 @@
 |---|---|---|
 | 2026-12-17 | Hazırlık | Geliştirme ortamı kuruldu: skill'ler, MCP'ler, Vite + PWA iskeleti, Git. |
 | 2026-12-17 | Planlama | Gereksinimler 12 soruyla kesinleşti ve onaylandı; 7 planlama dokümanı yazıldı. Sıradaki: Faz 0. |
+| 2026-12-17 | Faz 0 | F0-01, F0-04…F0-19 tamam. 92 test yeşil (alan kapsamı %98), lint + yapı kuralları + typecheck + kontrast (84 çift) temiz, build 207,7 KB gzip. Playwright (iPhone 15, WebKit) duman testi: kurulum kapısı, sekmeler, modül bağımlılığı, alt panel (odak/geri hareketi/inert), yedek oluşturma (~1 sn), tümünü sil, güncelleme istemi; açık/koyu tema; konsol hatası 0. Duman testinde bulunan iki hata düzeltildi (paneli ilk çizimde inert kalması, eski parça 404 yarışı). Bekleyen: F0-02 push onayı, F0-20 cihaz doğrulamaları, F0-21 faz kapısı. |

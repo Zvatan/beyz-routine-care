@@ -51,7 +51,7 @@ Sürümler 17 Aralık 2026 itibarıyla npm'deki son kararlı sürümlerdir. Faz 
 | Grafik | `recharts` | 3.11 | Yalnızca analiz ve modül grafik parçalarında, tembel yüklenir |
 | Hareket | `motion` | 15.0 | `motion/react`; `LazyMotion` + `domAnimation` ile küçük paket |
 | İkon | `lucide-react` | 1.94 | Tekil içe aktarım |
-| Tarih | `date-fns` | 4.4 | `tr` yerel ayarı, `weekStartsOn: 1` |
+| Tarih | `date-fns` | 4.4 | ISO hafta vb. hesaplar. **Görüntüleme biçimi `Intl.DateTimeFormat('tr-TR')`** ile (aynı Türkçe çıktı, `format` ~10 KB'lık paket yükü getirmez — Faz 0 kararı) |
 | Sürükle-bırak | `@dnd-kit/react` | 0.5.x | Yeni resmi API (eski `@dnd-kit/core` 2024'ten beri güncellenmiyor). 1.0 öncesi olduğu için **tam sürüm sabitlenir** ve kendi `Sortable*` sarmalayıcılarımızın arkasında kullanılır |
 | PWA | `vite-plugin-pwa`, `@vite-pwa/assets-generator` | 2.0 / 2.0 | `generateSW`; Web Push gelince `injectManifest` |
 | Çeviri | `i18next`, `react-i18next` | 27 / 18 | Türkçe; modül bazında ad alanları |
@@ -162,8 +162,9 @@ adres çubuğu olmadığından dezavantajı yoktur.
 | `#/onboarding/*` | Onboarding |
 | `#/install` | Kurulum rehberi (tarayıcıda açıldığında) |
 
-- **Alt paneller** URL'de değil, Zustand panel yığınındadır. Açılırken `history.pushState` ile bir durum eklenir; Android
-  geri tuşu / tarayıcı geri hareketi paneli kapatır.
+- **Alt paneller** URL'de değil, Zustand panel yığınındadır. Açılırken `history.pushState` ile bir durum eklenir (React
+  Router'ın `idx/key/usr` durumu korunur); Android geri tuşu / tarayıcı geri hareketi paneli kapatır. Panel yığını
+  `#root`'u senkron olarak `inert` yapar, böylece kapanınca odak tetikleyiciye aynı anda döner.
 - Hızlı Ekle bir rota değildir; `#/?add=water` gibi bir sorgu parametresi ileride derin bağlantı için açılışta paneli açar.
 
 ## 7. Durum yönetimi
@@ -291,6 +292,9 @@ Akış: **normalleştir** (Türkçe küçük harf, kesme işaretli ekleri ayır:
   modunda `#/install` gösterilir (bkz. [PRD.md](PRD.md) §6.1). iOS 26'da ana ekrana eklenen site varsayılan olarak
   web uygulaması gibi açılır.
 - **Kalıcı depolama:** onboarding sonunda `navigator.storage.persist()`; sonuç ve `storage.estimate()` Profil → Veri'de.
+  (Faz 0'da onboarding olmadığından ilk standalone açılışta bir kez istenir; F1-02 bunu devralır.)
+- **Eski parça kurtarma:** dağıtım sonrası eski sürümde açık bir sayfa, yeni SW'nin sildiği tembel parçayı isterse
+  `vite:preloadError` ile **bir kez** yeniden yüklenir (10 sn döngü koruması). Faz 0 duman testinde gözlendi.
 - **iOS notları:** standalone modda geri düğmesi yok (her alt sayfada uygulama içi geri); `100dvh`; klavye için
   `visualViewport`; Wake Lock iOS 18.4+.
 
@@ -347,8 +351,8 @@ yedek almayı önerir.
 - `i18next` (`lng: 'tr'`, `fallbackLng: 'tr'`); çekirdek metinler pakete gömülü, modül metinleri modülün `light` parçasıyla
   `addResourceBundle` ile eklenir.
 - Anahtarlar TypeScript ile tiplenir (yanlış anahtar derleme hatası verir).
-- Biçimlendirme `core/i18n/format.ts`: sayı (`Intl.NumberFormat('tr-TR')`), tarih (`date-fns` `tr`), süre (`7 sa 30 dk`),
-  hacim (`1.250 ml`, `1,2 L`).
+- Biçimlendirme `core/i18n/format.ts`: sayı (`Intl.NumberFormat('tr-TR')`), tarih (`Intl.DateTimeFormat('tr-TR')`),
+  süre (`7 sa 30 dk`), hacim (`1.250 ml`, `1,2 L`). Birim ekleri çeviri dosyasından gelir (`Intl` `l` ve `sa.` yazar).
 - Türkçe yardımcılar: `trLower`, `trUpper`, `normalizeForSearch` (`İ/ı/ç/ğ/ö/ş/ü` katlama).
 - Kodda düz kullanıcı metni yazılmaz (lint kuralı); mantıksal CSS özellikleri (`ms-*`, `me-*`).
 
@@ -390,9 +394,10 @@ cihazda doğrulanır.
 ## 22. Derleme ve dağıtım
 
 - Repo: `beyz-routine-care` (Faz 0'da oluşturulur), Pages kaynağı **GitHub Actions**.
-- İş akışı `.github/workflows/deploy.yml`: `main`'e push → Node 24 → `npm ci` → `npm run lint` → `npm run typecheck` →
-  `npm test -- --run` → `BASE_PATH=/beyz-routine-care/ npm run build` → Pages yapıtını yükle → dağıt.
-  Eylem (action) sürümleri Faz 0'da güncel ana sürümlerle yazılır.
+- İş akışı `.github/workflows/deploy.yml`: `main`'e push (ve PR'larda yalnızca doğrulama) → Node 24 → `npm ci` →
+  `npm run lint` (oxlint + yapı kuralları) → `npm run typecheck` → `npm test -- --run --coverage` (alan klasörleri ≥ %90)
+  → `npm run check:contrast` → `BASE_PATH=/<repo>/ npm run build` → Pages yapıtını yükle → dağıt.
+  Eylemler: checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5 (Aralık 2026).
 - Hash yönlendirme nedeniyle `404.html` kopyasına gerek yoktur.
 - Sürüm numarası `package.json`'dan derlemeye enjekte edilir; Profil → Hakkında'da görünür.
 

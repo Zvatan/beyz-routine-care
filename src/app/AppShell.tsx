@@ -1,0 +1,80 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useState } from 'react'
+import { Navigate, Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router'
+import { db } from '../core/db/db'
+import { runDailyPurge } from '../core/db/repo'
+import { isStandalone, requestPersistenceOnce, shouldShowInstallGate } from '../core/pwa'
+import { cx } from '../design/cx'
+import { TabBar } from '../design/components/TabBar'
+import { ToastHost } from '../design/components/ToastHost'
+import { QuickAddSheet } from '../features/quick-add/QuickAddSheet'
+import { reportError } from './errorReporting'
+import { applyThemePreference } from '../design/theme'
+import { UpdatePrompt } from './UpdatePrompt'
+
+const TAB_ROOTS = new Set(['/', '/calendar', '/insights', '/profile'])
+
+type TransitionKind = 'none' | 'fade' | 'push' | 'pop'
+
+function transitionFor(from: string, to: string, navType: string): TransitionKind {
+  if (TAB_ROOTS.has(from) && TAB_ROOTS.has(to)) return 'fade'
+  return navType === 'POP' ? 'pop' : 'push'
+}
+
+const TRANSITION_CLASS: Record<TransitionKind, string | false> = {
+  none: false,
+  fade: 'page-fade',
+  push: 'page-push',
+  pop: 'page-pop',
+}
+
+/** Re-keys the page on navigation and picks iOS-style push / pop / cross-fade (DESIGN_SYSTEM §8). */
+function TransitionOutlet() {
+  const { pathname } = useLocation()
+  const navType = useNavigationType()
+  const [state, setState] = useState<{ path: string; kind: TransitionKind }>({ path: pathname, kind: 'none' })
+  if (state.path !== pathname) setState({ path: pathname, kind: transitionFor(state.path, pathname, navType) })
+  return (
+    <div key={pathname} className={cx('min-h-dvh', TRANSITION_CLASS[state.kind])}>
+      <Outlet />
+    </div>
+  )
+}
+
+/** Dexie settings → localStorage mirror → <html data-theme>. Also covers a theme change from a restored backup. */
+function useThemeSync() {
+  const theme = useLiveQuery(() => db.settings.get('settings').then((s) => s?.theme ?? 'system'), [])
+  useEffect(() => {
+    if (theme) applyThemePreference(theme)
+  }, [theme])
+}
+
+function useStartupTasks() {
+  useEffect(() => {
+    runDailyPurge(db).catch((e: unknown) => reportError(e, 'purge'))
+    // Phase 0: ask on first standalone launch. Onboarding (Phase 1) takes this over.
+    if (isStandalone()) requestPersistenceOnce(db).catch((e: unknown) => reportError(e, 'persist'))
+  }, [])
+}
+
+export function AppShell() {
+  const [gated] = useState(() => shouldShowInstallGate())
+  const [quickAddOpen, setQuickAddOpen] = useState(false)
+  useThemeSync()
+  useStartupTasks()
+
+  if (gated) return <Navigate to="/install" replace />
+
+  return (
+    <>
+      <main>
+        <TransitionOutlet />
+      </main>
+      <TabBar onQuickAdd={() => setQuickAddOpen(true)} />
+      <QuickAddSheet open={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
+      <ToastHost bottomOffset="calc(49px + env(safe-area-inset-bottom) + 12px)" />
+      <UpdatePrompt />
+      <ScrollRestoration />
+    </>
+  )
+}
