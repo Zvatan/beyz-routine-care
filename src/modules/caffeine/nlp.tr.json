@@ -1,0 +1,13 @@
+{
+  "drinks": [
+    { "id": "turkishCoffee", "phrases": ["türk kahvesi", "türk kahve", "kahve"], "generic": ["kahve"] },
+    { "id": "filterCoffee", "phrases": ["filtre kahve", "filtre", "americano", "amerikano"] },
+    { "id": "espresso", "phrases": ["duble espresso", "espresso", "ekspresso"], "double": ["duble espresso"] },
+    { "id": "milkCoffee", "phrases": ["latte", "cappuccino", "kapuçino", "flat white", "sütlü kahve"] },
+    { "id": "greenTea", "phrases": ["yeşil çay"] },
+    { "id": "blackTea", "phrases": ["siyah çay", "demli çay", "çay", "çayı"] },
+    { "id": "cola", "phrases": ["coca cola", "kola", "cola"] },
+    { "id": "energyDrink", "phrases": ["enerji içeceği", "red bull", "redbull", "monster"] }
+  ],
+  "counters": ["bardak", "fincan", "kupa", "tane", "şişe", "kutu"]
+}

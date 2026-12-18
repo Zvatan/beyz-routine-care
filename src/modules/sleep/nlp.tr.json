@@ -1,0 +1,5 @@
+{
+  "sleepWords": ["uyudum", "uyku", "uykum", "uyumuşum"],
+  "bedWords": ["yattım", "uyudum"],
+  "wakeWords": ["kalktım", "uyandım"]
+}

@@ -1,0 +1,85 @@
+{
+  "title": "Uyku",
+  "lastNight": "Dün gece",
+  "noNight": "Dün gecenin uykusu kayıtlı değil.",
+  "sleeping": "Uyuyorsun",
+  "sleepingSince": "{{time}} itibarıyla uyuyorsun",
+  "startSleep": "Uyuyorum",
+  "wakeUp": "Uyandım",
+  "started": "İyi uykular. Uyandığında Uyandım'a dokun.",
+  "ended": "Günaydın. Uykun {{duration}} sürdü.",
+  "range": "{{start}} – {{end}}",
+  "add": "Uyku ekle",
+  "editTitle": "Uyku kaydı",
+  "type": "Tür",
+  "types": {
+    "night": "Gece uykusu",
+    "nap": "Gündüz uykusu"
+  },
+  "wakeDay": "Uyandığın gün",
+  "bedtime": "Yatış",
+  "wake": "Kalkış",
+  "start": "Başlangıç",
+  "end": "Bitiş",
+  "awakenings": "Gece uyanıklıkları",
+  "addAwakening": "Uyanıklık ekle",
+  "quality": "Kalite",
+  "qualities": {
+    "1": "Çok kötü",
+    "2": "Kötü",
+    "3": "Orta",
+    "4": "İyi",
+    "5": "Çok iyi"
+  },
+  "tags": "Etiketler",
+  "tagList": {
+    "lateScreen": "Geç ekran",
+    "caffeine": "Kafein",
+    "alcohol": "Alkol",
+    "stress": "Stres",
+    "exercise": "Egzersiz",
+    "noise": "Gürültü",
+    "heat": "Sıcak oda",
+    "sick": "Hastalık"
+  },
+  "saved": "Uyku kaydedildi",
+  "deleted": "Uyku kaydı silindi",
+  "errors": {
+    "endBeforeStart": "Bitiş, başlangıçtan sonra olmalı.",
+    "tooLong": "Gece uykusu en fazla 16 saat olabilir.",
+    "overlap": "Bu saatler başka bir uyku kaydıyla çakışıyor."
+  },
+  "confirm": {
+    "longNight": "14 saatten uzun bir gece uykusu girdin. Doğru mu?",
+    "longNap": "4 saatten uzun bir gündüz uykusu girdin. Doğru mu?",
+    "saveAnyway": "Yine de kaydet"
+  },
+  "recent": "Son kayıtlar",
+  "noSessions": "Henüz uyku kaydın yok. Yatarken Uyuyorum'a dokun ya da dün geceyi elle ekle.",
+  "chart": {
+    "title": "Bu hafta",
+    "goal": "Hedef {{value}}"
+  },
+  "stats": {
+    "title": "Son 7 gün",
+    "average": "Ortalama",
+    "regularity": "Düzen (orta nokta sapması)",
+    "jetlag": "Sosyal jetlag",
+    "notEnough": "Henüz yeterli veri yok",
+    "jetlagNote": "İş günleri ile serbest günlerin uyku orta noktası arasındaki fark."
+  },
+  "goal": {
+    "title": "Uyku hedefi",
+    "fromUsual": "Alışılmış uyku saatlerinden: {{duration}}",
+    "recommended": "Yetişkinler için en az 7 saat önerilir.",
+    "usual": "Alışılmış saatler",
+    "save": "Kaydet",
+    "saved": "Alışılmış saatler kaydedildi"
+  },
+  "dial": "Uyku {{start}}–{{end}}, {{duration}}.",
+  "checkin": {
+    "title": "Dün gece nasıl uyudun?",
+    "save": "Kaydet ve devam et",
+    "skip": "Atla"
+  }
+}

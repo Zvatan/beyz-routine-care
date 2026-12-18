@@ -1,0 +1,60 @@
+{
+  "title": "Kafein",
+  "drinks": {
+    "turkishCoffee": "Türk kahvesi",
+    "filterCoffee": "Filtre kahve",
+    "espresso": "Espresso",
+    "milkCoffee": "Latte / cappuccino",
+    "blackTea": "Çay",
+    "greenTea": "Yeşil çay",
+    "cola": "Kola",
+    "energyDrink": "Enerji içeceği"
+  },
+  "add": "İçecek ekle",
+  "added": "{{name}} eklendi · {{mg}} mg",
+  "deleted": "Kafein kaydı silindi",
+  "editTitle": "Kafein kaydı",
+  "servings": "Porsiyon",
+  "servingsValue": "{{value}} porsiyon",
+  "mg": "{{value}} mg",
+  "today": "Bugün",
+  "ofLimit": "/ {{limit}} mg",
+  "remainingNow": "Şu an vücudunda tahmini {{mg}} mg",
+  "atBedtime": "Yatma saatinde tahmini ~{{mg}} mg (kişiden kişiye çok değişir)",
+  "cutoff": "Son kahve için önerilen saat {{time}}",
+  "cutoffPassed": "Son kahve saati ({{time}}) geçti; bundan sonrası uykunu etkileyebilir.",
+  "notes": {
+    "singleDose": "Tek seferde 200 mg'ın üstü sağlıklı yetişkinler için önerilen sınırı aşıyor.",
+    "dailyLimit": "Bugün günlük sınırın üstündesin."
+  },
+  "info": "Sağlıklı yetişkinler için günde en fazla 400 mg ve tek seferde en fazla 200 mg güvenli kabul edilir; gebelikte günlük sınır 200 mg'dır. Yatmaya yakın 100 mg bile uykuyu etkileyebilir.",
+  "logs": "Bugünün kayıtları",
+  "noLogs": "Bugün kafein kaydın yok.",
+  "curve": {
+    "title": "Bugünün eğrisi",
+    "value": "{{value}} mg"
+  },
+  "chart": {
+    "title": "Bu hafta",
+    "limit": "Sınır {{value}} mg"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "halfLife": "Yarı ömür",
+    "halfLifeValue": "{{value}} sa",
+    "halfLifeNote": "Ortalama 5 saat; kişiden kişiye 1,5–9,5 saat arasında değişir.",
+    "limit": "Günlük sınır",
+    "bedtime": "Yatma saati",
+    "drinks": "İçecekler"
+  },
+  "drinksTitle": "İçecekler",
+  "drinkName": "Ad",
+  "drinkVolume": "Hacim (ml)",
+  "drinkMg": "Kafein (mg)",
+  "drinkAdd": "İçecek ekle",
+  "drinkNew": "Yeni içecek",
+  "drinksSaved": "İçecekler kaydedildi",
+  "sourceNote": "Varsayılan değerler USDA FoodData Central ve Türk kahvesi ölçümünden (Hancı ve ark. 2013) gelir; kendi değerlerinle değiştirebilirsin.",
+  "dial": "Kafein bugün {{mg}} mg.",
+  "quick": "{{name}}"
+}

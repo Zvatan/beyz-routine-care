@@ -13,6 +13,9 @@ import { reportError } from './errorReporting'
  */
 const LOADERS: Partial<Record<ModuleId, () => Promise<ModuleLight>>> = {
   water: () => import('../modules/water/light').then((m) => m.light),
+  sleep: () => import('../modules/sleep/light').then((m) => m.light),
+  mood: () => import('../modules/mood/light').then((m) => m.light),
+  caffeine: () => import('../modules/caffeine/light').then((m) => m.light),
 }
 
 async function loadLights(ids: readonly ModuleId[]): Promise<Map<ModuleId, ModuleLight>> {

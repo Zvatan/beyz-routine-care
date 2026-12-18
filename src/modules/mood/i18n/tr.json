@@ -1,0 +1,71 @@
+{
+  "title": "Ruh hali ve enerji",
+  "short": "Ruh hali",
+  "mood": "Ruh hali",
+  "energy": "Enerji",
+  "moods": {
+    "1": "Çok kötü",
+    "2": "Kötü",
+    "3": "Normal",
+    "4": "İyi",
+    "5": "Çok iyi"
+  },
+  "energies": {
+    "1": "Çok düşük",
+    "2": "Düşük",
+    "3": "Orta",
+    "4": "Yüksek",
+    "5": "Çok yüksek"
+  },
+  "emotionsTitle": "Duygular",
+  "emotions": {
+    "calm": "Sakin",
+    "happy": "Mutlu",
+    "grateful": "Minnettar",
+    "motivated": "Motive",
+    "excited": "Heyecanlı",
+    "anxious": "Kaygılı",
+    "tense": "Gergin",
+    "sad": "Üzgün",
+    "tired": "Yorgun",
+    "irritable": "Sinirli"
+  },
+  "contextsTitle": "Bağlam",
+  "contexts": {
+    "work": "İş",
+    "school": "Okul",
+    "sport": "Spor",
+    "social": "Sosyal",
+    "family": "Aile",
+    "nature": "Doğa",
+    "screen": "Ekran",
+    "home": "Ev"
+  },
+  "add": "Ruh hali ekle",
+  "editTitle": "Ruh hali kaydı",
+  "saved": "Ruh hali kaydedildi",
+  "savedValue": "Ruh hali: {{label}}",
+  "energySaved": "Enerji: {{label}}",
+  "deleted": "Ruh hali kaydı silindi",
+  "today": "Bugün",
+  "todayAverage": "Bugünün ortalaması",
+  "noEntries": "Bugün henüz kayıt yok. Nasıl hissettiğini seç.",
+  "howAreYou": "Şu an nasıl hissediyorsun?",
+  "entries": "Bugünün kayıtları",
+  "average": "Ortalama {{value}}",
+  "chart": {
+    "title": "Bu hafta",
+    "mood": "Ruh hali",
+    "energy": "Enerji"
+  },
+  "lowNote": "Son günlerde ruh halin çoğunlukla düşük görünüyor. Kendine nazik davran; zorlandığın günlerde güvendiğin biriyle konuşmak iyi gelebilir.",
+  "dial": "Ruh hali ortalaması {{value}}.",
+  "quick": "Ruh hali",
+  "checkin": {
+    "morningEnergy": "Bu sabah enerjin nasıl?",
+    "morningMood": "Ruh halin nasıl?",
+    "evening": "Günün nasıl geçti?",
+    "next": "Devam",
+    "skip": "Atla"
+  }
+}

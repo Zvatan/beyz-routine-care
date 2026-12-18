@@ -224,7 +224,8 @@ export interface SleepSessionRecord extends BaseRecord {
 }
 
 export interface MoodEntryRecord extends BaseRecord, TimedEntry {
-  mood: number
+  /** 1–5; optional because an energy-only entry is valid (PRD §6.2 morning check-in: energy, then mood optional) */
+  mood?: number
   energy?: number
   emotions: string[]
   contexts: string[]

@@ -122,7 +122,7 @@ Tüm tablolar v1'de tanımlanır (modül sonradan açılsa da şema değişmez);
 | `waterContainers` | `name`, `amountMl`, `icon`, `order`, `isDefault` | Varsayılanlar: Bardak 200, Büyük bardak 300, Şişe 500 |
 | `waterGoals` | `effectiveFrom` (dayKey), `goalMl`, `recommendedMl`, `breakdown[]` `{kind: 'base'\|'exercise'\|'pregnancy'\|'breastfeeding', ml, sourceId}`, `isCustom` | **Hedef geçmişi:** bir günün hedefi = `effectiveFrom ≤ dayKey` olan en son kayıt |
 | `sleepSessions` | `type` (`night\|nap`), `start`, `end` (`null` = devam ediyor), `tzOffset`, `dayKey` (atama günü), `awakenings[]` `{start,end}`, `quality?` (1–5), `tags[]`, `note?`, `source` | Gece uykusu uyanış gününe atanır |
-| `moodEntries` | TimedEntry + `mood` (1–5), `energy?` (1–5), `emotions[]`, `contexts[]`, `note?` | |
+| `moodEntries` | TimedEntry + `mood?` (1–5), `energy?` (1–5), `emotions[]`, `contexts[]`, `note?` | En az biri dolu; yalnızca enerji kaydı geçerlidir (sabah check-in). Söylenmeyen değer uydurulmaz |
 | `caffeineLogs` | TimedEntry + `drinkId?`, `name` (o anki ad), `volumeMl?`, `mg` | İçecek sonradan değişse de kayıt değişmez |
 | `caffeineDrinks` | `name`, `defaultVolumeMl`, `mgPerServing`, `icon`, `order`, `isBuiltIn`, `sourceId?` | PRD M13 tablosundan tohumlanır |
 | `periods` | `startDayKey`, `endDayKey` (`null` = devam ediyor), `note?` | Döngü = ardışık iki `startDayKey` arası |
