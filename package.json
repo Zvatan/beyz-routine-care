@@ -13,9 +13,12 @@
     "test:watch": "vitest --watch",
     "test:coverage": "vitest run --coverage",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
     "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
+    "@dnd-kit/dom": "0.5.4",
+    "@dnd-kit/react": "0.5.4",
     "@fontsource-variable/fraunces": "5.3.2",
     "@fontsource-variable/literata": "5.3.1",
     "@fontsource-variable/nunito": "5.3.1",
@@ -29,6 +32,7 @@
     "react-dom": "19.3.1",
     "react-i18next": "18.0.3",
     "react-router": "8.5.5",
+    "recharts": "3.11.3",
     "zustand": "5.1.0"
   },
   "devDependencies": {

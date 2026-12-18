@@ -5,6 +5,8 @@
 //  3. design/* never imports modules/*, features/*, app/*
 //  4. no raw hex colours, px font sizes or arbitrary durations in components (.ts/.tsx outside design tokens)
 //  5. no hard-coded user-facing text in code: Turkish letters in string literals / JSX text, or bare JSX text
+//  6. heavy lazy-only libraries have one home: recharts → src/design/charts, @dnd-kit/* → src/design/sortable
+//     (ARCHITECTURE §19; `npm run check:bundle` then proves they stayed out of the first bundle)
 //
 // Escape hatch for a deliberate exception: put `structure-ignore` in a comment on the same line.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -81,6 +83,11 @@ const TURKISH = /[çğıöşüÇĞİÖŞÜ]/
 const RAW_HEX = /(['"`\s[(:])#[0-9a-fA-F]{3,8}\b/
 const PX_FONT = /text-\[\d+(\.\d+)?px\]|fontSize:\s*['"]?\d|font-size:\s*\d+px/
 const ARBITRARY_DURATION = /duration-\[|transitionDuration:\s*['"]?\d|delay-\[/
+/** Libraries that may only be imported inside their wrapper folder (rule 6) */
+const LIBRARY_HOMES = [
+  { pkg: /^recharts(\/|$)/, home: 'design/charts/' },
+  { pkg: /^@dnd-kit\//, home: 'design/sortable/' },
+]
 const IMPORT_RE = /(?:import|export)[^'"]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g
 
 for (const file of files) {
@@ -93,7 +100,13 @@ for (const file of files) {
   // ---- 1–3: import boundaries ----
   for (const m of code.matchAll(IMPORT_RE)) {
     const spec = m[1] ?? m[2]
-    if (!spec?.startsWith('.')) continue
+    if (spec && !spec.startsWith('.')) {
+      const home = LIBRARY_HOMES.find((l) => l.pkg.test(spec))?.home
+      const line = code.slice(0, m.index).split('\n').length
+      if (home && !rel(file).startsWith(home) && !ignored(line - 1)) report(file, line, 'library-home', `${spec} may only be imported in src/${home}`)
+      continue
+    }
+    if (!spec) continue
     const target = resolve(dirname(file), spec)
     if (!target.startsWith(SRC)) continue
     const line = code.slice(0, m.index).split('\n').length
@@ -120,7 +133,8 @@ for (const file of files) {
     if (TURKISH.test(line)) report(file, i + 1, 'plain-text', line)
     if (file.endsWith('.tsx')) {
       // JSX text node with a word in it: >Kaydet<  (expressions like >{t('x')}< are fine)
-      const jsxText = />\s*([A-Za-z][A-Za-z ,.!?'-]{2,})\s*</.exec(line)
+      // The `>` must not be the tail of an arrow (`=> new Map<string, …>` is code, not text)
+      const jsxText = /(?<![=-])>\s*([A-Za-z][A-Za-z ,.!?'-]{2,})\s*</.exec(line)
       if (jsxText && !/=>|&&|\|\||\?\s|:\s/.test(jsxText[0])) report(file, i + 1, 'plain-text', line)
     }
   })

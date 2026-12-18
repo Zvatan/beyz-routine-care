@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Güncelleme | 18 Aralık 2026 |
-| Aktif faz | Faz 0 ✅ tamamlandı (**v0.1.0**, 18 Aralık 2026). **Sıradaki: Faz 1 — Günlük döngü** (kullanıcı başlat deyince) |
-| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
+| Aktif faz | **Faz 1 — Günlük döngü** (sürüyor; 18 Ara'da kullanıcı onayıyla başladı). Faz 0 ✅ v0.1.0 |
+| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 🔶 · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
 
 **Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
 
@@ -159,7 +159,8 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 
 ## Faz 1 — Günlük döngü (v0.2.0)
 
-- [ ] F1-01 `recharts` ve `@dnd-kit/react` (sabit sürüm) + sarmalayıcılar (`design/charts`, `Sortable*`).
+- [x] F1-01 `recharts` (3.11.3), `@dnd-kit/react` + `@dnd-kit/dom` (0.5.4), sabit sürüm + sarmalayıcılar: `design/charts`
+  (`ChartFrame`, tembel `TimeSeriesChart`, `theme.ts`) ve `design/sortable` (`SortableList`, `SortableItem`, `moveItem`).
 - [ ] F1-02 Onboarding (M01): adımlar, modül seçimi hazır setleri, atlanabilir alanlar, Profil'den düzenleme.
 - [ ] F1-03 Su alan mantığı: `computeWaterGoal` + kaynak dökümü + hedef geçmişi + testler.
 - [ ] F1-04 Su modülü (M07): kayıt, bardaklar, modül ekranı, grafik, widget'lar, hızlı eylemler, NLP eşleştiricileri, hatırlatma sağlayıcısı.
@@ -178,6 +179,21 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - [ ] F1-17 Temel grafikler (M20): su/kafein çubuk, uyku süresi, ruh hali haftası, dönem seçici, tablo alternatifi.
 - [ ] F1-18 Profil: bilgileri düzenle, görünüm, gün başlangıcı, Kaynaklar sayfası (R1–R21).
 - [ ] F1-19 **Faz kapısı** → v0.2.0 (iPhone'da bir günlük gerçek kullanım dahil).
+
+### Faz 1 notları ve kararlar
+
+- **F1-01 (18 Ara):** Context7 hâlâ yetkilendirilmemiş (`/mcp` → context7 → OAuth bekliyor); API'ler kurulu paketlerin tip
+  tanımları ve kaynağından doğrulandı (Recharts 3.11 `responsive`, `isAnimationActive: 'auto'` azaltılmış hareketi izler,
+  özel `Tooltip` içeriği; dnd-kit 0.5.4 `DragDropProvider`, `useSortable`, `isSortable`, `Accessibility.configure`).
+- Grafik renk sırası dataviz `validate_palette.js` ile seçildi: gök → nane → leylak → kayısı → gül → ayçiçeği. Koyu temada
+  `mid` tonları önerilen açıklık bandının üstündeydi; tonu koruyup banda çekildi (açık + iki koyu zemin: tüm denetimler geçti).
+- Grafik kuralları DESIGN_SYSTEM §7'ye yazıldı (≤ 24 px çubuk, 4 px uç, ≤ 3 kılavuz çizgisi, tek seride lejant yok, değer kartı,
+  "Tablo olarak göster"). `niceTicks` 2 ve 3 çizgiyi karşılaştırıp en az boşluk bırakanı seçer.
+- Yeni güvenceler: yapı kuralı 6 (kütüphanelerin tek evi) ve `npm run check:bundle` (CI). Sızıntı testi: Bugün'e statik
+  içe aktarma eklenince denetim iki kütüphaneyi de yakaladı ve 373 kB ile bütçeyi aştı; geri alındı. Şu an 212,4 kB.
+- Geliştirici galerisi `#/dev` (yalnızca dev): Playwright'ta açık/koyu grafikler, dokununca değer kartı, tablo görünümü,
+  klavyeyle sıralama + Türkçe duyurular doğrulandı. **Cihazda doğrulanacak:** dokunarak sürükleme (iPhone öykünmesinde
+  fare olayları sürüklemeyi başlatmıyor; F1-11 widget düzenleme ile birlikte gerçek iPhone'da denenecek).
 
 ## Faz 2 — Planlama (v0.3.0) · başlarken ayrıntılandırılacak
 

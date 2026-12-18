@@ -67,7 +67,7 @@ Statik SPA — **Next.js değil, sunucu yok.** Faz 0'dan önce yalnızca Vite + 
 | Build (GitHub Pages) | `BASE_PATH=/beyz-routine-care/ npm run build` |
 | Önizleme | `npm run preview` |
 | Lint | `npm run lint` |
-| Typecheck / test / kontrast (Faz 0'da eklenecek) | `npm run typecheck` · `npm test` · `npm run check:contrast` |
+| Typecheck / test / kontrast / paket bütçesi | `npm run typecheck` · `npm test` · `npm run check:contrast` · `npm run check:bundle` (build sonrası) |
 
 ## Kritik ortam notları
 

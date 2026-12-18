@@ -31,7 +31,7 @@ export default defineConfig({
     ],
     coverage: {
       provider: 'v8',
-      include: ['src/core/**/*.ts', 'src/modules/*/domain/**/*.ts', 'src/design/dial/geometry.ts', 'src/design/dial/petals.ts', 'src/design/shapes.ts'],
+      include: ['src/core/**/*.ts', 'src/modules/*/domain/**/*.ts', 'src/design/dial/geometry.ts', 'src/design/dial/petals.ts', 'src/design/shapes.ts', 'src/design/charts/theme.ts', 'src/design/sortable/reorder.ts'],
       exclude: ['**/*.test.ts', '**/*.d.ts'],
       // CLAUDE.md: domain folders ≥ 90 %
       thresholds: { lines: 90, statements: 90, functions: 90 },

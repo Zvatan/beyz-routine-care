@@ -33,6 +33,10 @@ export const routes: RouteObject[] = [
             ],
           },
           { path: 'm/:moduleId/*', lazy: () => import('../features/modules/ModuleScreen').then((m) => ({ Component: m.ModuleScreen })) },
+          // Development-only component gallery; dead code (and no chunk) in production builds
+          ...(import.meta.env.DEV
+            ? [{ path: 'dev', lazy: () => import('../features/dev-gallery/DevGallery').then((m) => ({ Component: m.DevGallery })) }]
+            : []),
           { path: '*', lazy: () => import('../features/not-found/NotFoundScreen').then((m) => ({ Component: m.NotFoundScreen })) },
         ],
       },

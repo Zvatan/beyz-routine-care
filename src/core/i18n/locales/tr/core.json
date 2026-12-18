@@ -76,6 +76,21 @@
     "emptyTitle": "Kayıtlar biriktikçe grafiğe dönüşür",
     "emptyBody": "Su, uyku ve ruh hali kaydetmeye başladığında haftalık eğilimler ve aralarındaki ilişkiler burada görünür."
   },
+  "charts": {
+    "showTable": "Tablo olarak göster",
+    "showChart": "Grafik olarak göster",
+    "summary": "En yüksek {{max}} ({{maxTitle}}), ortalama {{average}}.",
+    "summaryEmpty": "Bu dönemde kayıt yok.",
+    "goal": "Hedef {{value}}"
+  },
+  "sortable": {
+    "roleDescription": "sürüklenebilir",
+    "instructions": "Taşımak için boşluk tuşuna bas. Ok tuşlarıyla yerini değiştir; bırakmak için yeniden boşluk tuşuna, vazgeçmek için Escape tuşuna bas.",
+    "picked": "{{name}} tutuldu.",
+    "moved": "{{name}}, {{total}} öğe içinde {{position}}. sırada.",
+    "dropped": "{{name}} {{position}}. sıraya bırakıldı.",
+    "canceled": "Taşıma iptal edildi; {{name}} eski yerinde."
+  },
   "quickAdd": {
     "title": "Hızlı ekle",
     "intro": "Yakında buraya cümleyle yazacaksın; uygulama ne demek istediğini anlayıp doğru yere kaydedecek.",

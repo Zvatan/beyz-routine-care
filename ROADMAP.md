@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Tarih | 17 Aralık 2026 |
-| Durum | Faz 0 ✅ tamamlandı (**v0.1.0**, 18 Ara) · **Sıradaki: Faz 1 — Günlük döngü** |
+| Durum | Faz 0 ✅ (v0.1.0) · **Faz 1 sürüyor** (18 Ara) |
 | Ayrıntılı görevler | [TASKS.md](TASKS.md) |
 
 ---
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | — | — | Hazırlık | Geliştirme ortamı, skill/MCP kurulumu, Vite + PWA iskeleti, planlama dokümanları | ✅ Tamamlandı |
 | 0 | v0.1.0 | Temel | Repo + otomatik yayın, tasarım token'ları, kabuk ve sekmeler, veritabanı v1, modül sistemi, i18n, kurulum kapısı, şifreli yedek iskeleti, test altyapısı, cihaz doğrulamaları | ✅ Tamamlandı (18 Ara) |
-| 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | ⬜ |
+| 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | 🔶 Sürüyor |
 | 2 | v0.3.0 | Planlama | Görevler (+ tekrar), rutinler, alışkanlıklar (+ esnek seri, zor gün), planlayıcı (gün/hafta), takvim | ⬜ |
 | 3 | v0.4.0 | Döngü | Menstrual döngü kayıtları, tahminler ve belirsizlik, döngü takvimi, yıllık harita, faz farkındalığı | ⬜ |
 | 4 | **v0.5.0 — MVP** | Bakım ve beden | İlaç/vitamin (+ stok), kilo ve ölçüler (+ eğilim), egzersiz, sezgisel beslenme | ⬜ |

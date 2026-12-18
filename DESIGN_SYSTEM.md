@@ -69,12 +69,12 @@ yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki
 
 | Aile (token — ad) | fill (açık / koyu) | mid (açık / koyu) | ink (açık / koyu) | pop |
 |---|---|---|---|---|
-| `lavender` — Leylak | `#E9DCFF` / `#3A2766` | `#8559E8` / `#A688FF` | `#5A28B8` / `#D9C9FF` | `#A98BFF` |
-| `sage` — Nane | `#C6F1DA` / `#123F2D` | `#17996A` / `#43C98F` | `#0A6644` / `#A4EECB` | `#4FD89F` |
-| `sky` — Gök | `#CBE8FF` / `#123A5E` | `#1A84D6` / `#4FA9F0` | `#0B5A9E` / `#AEDBFF` | `#5CB9FF` |
-| `rose` — Gül | `#FFD6E5` / `#521A34` | `#DB3A78` / `#F2669E` | `#A8164F` / `#FFBBD5` | `#FF73A8` |
-| `sand` — Kayısı | `#FFE0C2` / `#4A2A10` | `#C9640A` / `#F0913E` | `#8F4300` / `#FFD2A6` | `#FFA052` |
-| `sun` — Ayçiçeği | `#FFEDA0` / `#5A3F06` | `#A88000` / `#E0B428` | `#6E5200` / `#FFE58F` | `#FFCE3A` |
+| `lavender` — Leylak | `#E9DCFF` / `#3A2766` | `#8559E8` / `#9778ED` | `#5A28B8` / `#D9C9FF` | `#A98BFF` |
+| `sage` — Nane | `#C6F1DA` / `#123F2D` | `#17996A` / `#0FAB73` | `#0A6644` / `#A4EECB` | `#4FD89F` |
+| `sky` — Gök | `#CBE8FF` / `#123A5E` | `#1A84D6` / `#3C97DD` | `#0B5A9E` / `#AEDBFF` | `#5CB9FF` |
+| `rose` — Gül | `#FFD6E5` / `#521A34` | `#DB3A78` / `#E25891` | `#A8164F` / `#FFBBD5` | `#FF73A8` |
+| `sand` — Kayısı | `#FFE0C2` / `#4A2A10` | `#C9640A` / `#D27619` | `#8F4300` / `#FFD2A6` | `#FFA052` |
+| `sun` — Ayçiçeği | `#FFEDA0` / `#5A3F06` | `#A88000` / `#B18B03` | `#6E5200` / `#FFE58F` | `#FFCE3A` |
 
 > Token adları (`lavender`, `sage`, `sand`…) veritabanında saklanan `ColorFamily` değerleridir; göç gerektirmemek için
 > korunur. Arayüzde ve dokümanda Türkçe adlar geçer. `sun` 2.0'da eklendi (birleşim tipine yeni değer; göç gerekmez).
@@ -96,8 +96,11 @@ yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki
 1. **Metin ve ikon** yalnızca `ink`, `ink-2`, `ink-3`, `accent` veya bir ailenin `ink` tonuyla yazılır. Pastel `fill`
    üzerinde metin `ink`, `ink-2` veya aynı ailenin `ink` tonudur; `pop` üzerinde yalnızca `on-pop`.
 2. **İlerleme yayı** pastel iz üzerinde **aile `ink` tonu**yla çizilir (≥5,5:1).
-3. **Grafik serileri** `surface`/`bg` üzerinde **`mid`** tonlarla çizilir (≥3,4:1). İkinci ve sonraki seriler ayrıca
-   farklı işaret şekli veya çizgi deseni kullanır. `pop` tonları veri serisi olarak kullanılmaz.
+3. **Grafik serileri** `surface`/`bg` üzerinde **`mid`** tonlarla çizilir (≥3,4:1). Birden çok seri aynı grafikte olduğunda
+   renk sırası sabittir: **gök → nane → leylak → kayısı → gül → ayçiçeği** (seriler sıralamaya göre yeniden boyanmaz;
+   her seri kendi modülünün rengini taşır). Bu sıra dataviz `validate_palette.js` ile ölçüldü: açık ve iki koyu zeminde
+   tüm denetimler geçti (komşu renk körlüğü ΔE ≥ 10,3 açık / 12,5 koyu; koyu `mid` tonları OKLCH L 0,48–0,67 bandında).
+   İkinci ve sonraki seriler yine de farklı işaret şekli veya çizgi deseniyle de ayrışır. `pop` tonları veri serisi olmaz.
 4. **`pop`** yalnızca büyük dekoratif şekillerde: Gün Çiçeği yaprakları, şimdi işareti, tamamlanan adım rozeti.
 5. **Renk tek başına bilgi taşımaz:** durumlar ikon, desen veya metinle de ayrışır.
 6. `danger` yalnızca geri alınamaz eylemlerde; gecikmiş görev, eksik su gibi durumlarda **kullanılmaz** (suçlamayan ton).
@@ -117,7 +120,7 @@ yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki
 | aile `ink` / aynı aile `fill` | ≥5,53 | ≥7,85 | 4,5 |
 | `ink` / herhangi bir `fill` · `ink-2` / herhangi bir `fill` | ≥12,68 · ≥6,05 | ≥8,87 · ≥6,43 | 4,5 |
 | `on-pop` / herhangi bir `pop` | ≥6,20 | ≥6,20 | 4,5 |
-| `mid` tonlar / `bg` (grafik) | ≥3,41 | ≥6,34 | 3,0 |
+| `mid` tonlar / `bg` · `surface` (grafik) | ≥3,41 | ≥4,84 | 3,0 |
 | `on-period` / `period` | 6,33 | 5,75 | 4,5 |
 | `bg` / `ink` (bildirim metni) · `accent-fill` / `ink` (bildirim eylemi) | 15,68 · 13,38 | 16,86 · 12,42 | 4,5 |
 
@@ -344,7 +347,7 @@ En fazla ~120 SVG düğümü; yapraklar yalnızca saat değişince yeniden hesap
 | **Boş durum** | 88 px **çiçek** rozet (aile `fill`) içinde 40 px aile `ink` ikon + tek cümle + birincil eylem. |
 | **Not kutusu** | Dürüstlük ve uyarı notları: aile `fill` zemin + aile `ink` metin ve ikon, `radius-sm`. |
 | **İskelet** | Yalnızca 150 ms'den uzun süren yüklemelerde (modül parçası, analiz hesabı); yuvarlak bloklar, 1,2 sn yavaş opaklık nabzı; azaltılmış harekette sabit. |
-| **Grafik kabı** | Başlık + dönem seçici; yalnızca yatay en fazla 3 kılavuz çizgisi (`hairline`); eksen `ink-3` 12 pt; seriler `mid`; dokununca değer kartı; "Tablo olarak göster" seçeneği. |
+| **Grafik kabı** | `ChartFrame` (`design/charts`, tembel parça): başlık (`SectionTitle`) + isteğe bağlı dönem seçici + grafik + "Tablo olarak göster" (aynı veri `<table>` olarak; WCAG eşdeğeri). Tek seride lejant yok, başlık seriyi söyler. Yalnızca yatay en fazla 3 kılavuz çizgisi (`hairline`, düz); eksen metni `ink-3` 12 pt, `font-rounded` tabular; metinler asla seri renginde değil. Seriler `mid`. **Çubuk** ≤ 24 px kalın, veri ucunda 4 px yuvarlak, tabanda düz, komşu çubuklar arasında ≥ 2 px boşluk. **Çizgi** 2 px yuvarlak uç; işaretçi r ≥ 4 + 2 px `surface` halka. **Hedef çizgisi** `ink-3` kesikli (eşik anlamı). Dokununca/odakta değer kartı: değer önde (`ink`, kalın), etiket ikincil; çubukta işaret, çizgide dikey imleç. Azaltılmış harekette çizim animasyonu yok. |
 | **Takvim** | `surface` kart, `radius-lg`; ay adı `font-display` `text-title-2`; gezinme düğmeleri `accent-fill` daire + `accent` ok. Hafta sonu başlıkları `accent`. Hücre min 44×44, rakam `font-rounded`; bugün 2 px `accent` halka + `accent` rakam; seçili gün `accent` **çiçek** + `on-accent` rakam; en fazla 3 modül noktası + "+"; döngü katmanı §2.6. |
 | **Yıllık ısı haritası** | 31 sütun × 12 satır; hücre 9 px, aralık 2 px (361 pt'ye sığar); §2.7 ölçeği. |
 | **Zaman çizelgesi öğesi** | Saat (`text-footnote`, tabular, `ink-3`) + modül ikon çipi + metin + değer; dikey `hairline` bağlantı. |
@@ -379,6 +382,9 @@ En fazla ~120 SVG düğümü; yapraklar yalnızca saat değişince yeniden hesap
 - **Kaydırma eylemleri** yalnızca liste satırlarında; ana içerikte yatay kaydırmalı karusel yok (sistem geri jestiyle çakışır).
 - **Uzun basma:** bağlam menüsü (düzenle, kopyala, sil) ve widget düzenleme moduna giriş.
 - **Sürükle-bırak:** dokunmada 250 ms bekleme + 5 px tolerans (kaydırmayla çakışmaz); sürüklenen öğe 1,03 ölçek ve gölge;
+  Uygulama: `SortableList` / `SortableItem` (`design/sortable`, dnd-kit varsayılanları bu kuralla aynı). Klavye: boşluk ile
+  tut, oklarla taşı, boşlukla bırak, Escape ile vazgeç. Ekran okuyucu yönergesi, duyurular ve rol açıklaması
+  ("sürüklenebilir") Türkçedir.
   bırakılan yer önizlenir. Klavye ile sıralama da desteklenir.
 - **Dokunsal geri bildirim:** iOS web'de titreşim API'si yok; native anahtar dışında geri bildirim görsel ve harekettir.
 - **Geri dönüş:** standalone modda tarayıcı geri düğmesi olmadığından her alt sayfada sol üstte geri düğmesi bulunur.

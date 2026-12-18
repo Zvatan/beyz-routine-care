@@ -48,11 +48,11 @@ Sürümler 17 Aralık 2026 itibarıyla npm'deki son kararlı sürümlerdir. Faz 
 | Veri | `dexie`, `dexie-react-hooks` | 4.4 / 4.4 | `useLiveQuery` ile reaktif okuma |
 | UI durumu | `zustand` | 5.1 | Yalnızca geçici arayüz durumu |
 | Yönlendirme | `react-router` | 8.5 | `createHashRouter` (paket incelenerek doğrulandı); Node ≥ 22.22 ister |
-| Grafik | `recharts` | 3.11 | Yalnızca analiz ve modül grafik parçalarında, tembel yüklenir |
+| Grafik | `recharts` | 3.11.3 | Yalnızca `src/design/charts` içe aktarır; grafik bileşeni tembel (`TimeSeriesChart`), çerçeve ve tablo Recharts'sız (F1-01) |
 | Hareket | `motion` | 15.0 | `motion/react`; `LazyMotion` + `domAnimation` ile küçük paket |
 | İkon | `lucide-react` | 1.94 | Tekil içe aktarım |
 | Tarih | `date-fns` | 4.4 | ISO hafta vb. hesaplar. **Görüntüleme biçimi `Intl.DateTimeFormat('tr-TR')`** ile (aynı Türkçe çıktı, `format` ~10 KB'lık paket yükü getirmez — Faz 0 kararı) |
-| Sürükle-bırak | `@dnd-kit/react` | 0.5.x | Yeni resmi API (eski `@dnd-kit/core` 2024'ten beri güncellenmiyor). 1.0 öncesi olduğu için **tam sürüm sabitlenir** ve kendi `Sortable*` sarmalayıcılarımızın arkasında kullanılır |
+| Sürükle-bırak | `@dnd-kit/react` + `@dnd-kit/dom` | 0.5.4 / 0.5.4 | Yeni resmi API (eski `@dnd-kit/core` 2024'ten beri güncellenmiyor). 1.0 öncesi olduğu için **tam sürüm sabitlenir** ve yalnızca `src/design/sortable` (`SortableList`, `SortableItem`) içe aktarır. `@dnd-kit/dom` Türkçe ekran okuyucu duyuruları (`Accessibility.configure`) için doğrudan bağımlılık |
 | PWA | `vite-plugin-pwa`, `@vite-pwa/assets-generator` | 2.0 / 2.0 | `generateSW`; Web Push gelince `injectManifest` |
 | Çeviri | `i18next`, `react-i18next` | 27 / 18 | Türkçe; modül bazında ad alanları |
 | Test | `vitest`, `fake-indexeddb`, `@testing-library/react` | 5.1 / 6.2 / 16.3 | |
@@ -113,6 +113,10 @@ public/
 **Bağımlılık kuralları:** `modules/*` → `core/*`, `design/*` kullanabilir; birbirini **doğrudan içe aktaramaz**
 (yalnızca `core/modules` üzerinden tanımlı eylemler). `core/*` hiçbir `modules/*` veya `features/*` dosyasını içe aktarmaz.
 Faz 0'da lint kuralıyla denetlenir.
+
+**Ağır kütüphanelerin tek evi (F1-01):** `recharts` yalnızca `src/design/charts/`, `@dnd-kit/*` yalnızca `src/design/sortable/`
+içinde içe aktarılır (`check-structure.mjs` kural 6). Bu klasörler de yalnızca tembel yüklenen koddan kullanılır;
+derlemeden sonra `npm run check:bundle` ilk sayfa JS'inde bu kütüphanelerin izini arar ve bütçeyi ölçer (CI adımı).
 
 ## 5. Modül sistemi
 
@@ -363,6 +367,7 @@ yedek almayı önerir.
 | İlk sayfa JS (gzip) | ≤ 250 KB (React, router, Dexie, i18next, Motion çekirdeği, Bugün) |
 | Recharts | Yalnızca grafik içeren ekranlarda tembel parça |
 | `@dnd-kit/react` | Yalnızca düzenleme modu ve planlayıcıda tembel parça |
+| Denetim | `npm run check:bundle` (CI'da build sonrası): giriş modülü + modulepreload dosyaları ≤ 250 kB gzip; Recharts / dnd-kit işaretleri yoksa geçer. Ölçüm zlib varsayılanı, kB = 1000 bayt (Vite raporundan ~%1 düşük) |
 | Önbellekten ilk çizim | < 1 sn |
 | Kayıt tepkisi | < 100 ms |
 
@@ -370,6 +375,8 @@ yedek almayı önerir.
   arama için `useDeferredValue`, ağır filtrelerde `startTransition`, ikonları tekil içe aktar, 200'den uzun listelerde
   sanallaştırma veya `content-visibility`.
 - Fotoğraflar yüklenirken cihazda yeniden boyutlandırılır (uzun kenar 1280 px, JPEG).
+- **Geliştirici galerisi:** `#/dev` yalnızca `npm run dev`'de vardır (`import.meta.env.DEV`); paylaşılan bileşenler örnek
+  veriyle gerçek tarayıcıda görülür. Üretim derlemesinde rota ve parçası yoktur.
 
 ## 20. Hata yönetimi
 
