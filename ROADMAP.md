@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Tarih | 17 Aralık 2026 |
-| Durum | Planlama tamamlandı · **Sıradaki: Faz 0** |
+| Durum | Faz 0 ✅ tamamlandı (**v0.1.0**, 18 Ara) · **Sıradaki: Faz 1 — Günlük döngü** |
 | Ayrıntılı görevler | [TASKS.md](TASKS.md) |
 
 ---
@@ -21,7 +21,7 @@
 | Faz | Sürüm | Ad | Ana içerik | Durum |
 |---|---|---|---|---|
 | — | — | Hazırlık | Geliştirme ortamı, skill/MCP kurulumu, Vite + PWA iskeleti, planlama dokümanları | ✅ Tamamlandı |
-| 0 | v0.1.0 | Temel | Repo + otomatik yayın, tasarım token'ları, kabuk ve sekmeler, veritabanı v1, modül sistemi, i18n, kurulum kapısı, şifreli yedek iskeleti, test altyapısı, cihaz doğrulamaları | ⬜ Başlamadı |
+| 0 | v0.1.0 | Temel | Repo + otomatik yayın, tasarım token'ları, kabuk ve sekmeler, veritabanı v1, modül sistemi, i18n, kurulum kapısı, şifreli yedek iskeleti, test altyapısı, cihaz doğrulamaları | ✅ Tamamlandı (18 Ara) |
 | 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | ⬜ |
 | 2 | v0.3.0 | Planlama | Görevler (+ tekrar), rutinler, alışkanlıklar (+ esnek seri, zor gün), planlayıcı (gün/hafta), takvim | ⬜ |
 | 3 | v0.4.0 | Döngü | Menstrual döngü kayıtları, tahminler ve belirsizlik, döngü takvimi, yıllık harita, faz farkındalığı | ⬜ |
@@ -47,11 +47,11 @@
 - Cihaz doğrulamaları (Safari'ye özel özellikler).
 
 **Bitiş kriterleri**
-- [ ] GitHub Pages adresi açılıyor; iPhone'da ana ekrana eklenip standalone açılıyor; uçak modunda açılıyor.
-- [ ] 5 sekme ve Profil alt sayfaları gezilebiliyor; açık/koyu tema ve azaltılmış hareket çalışıyor.
-- [ ] Test verisiyle yedek al → tümünü sil → geri yükle döngüsü hem otomatik testte hem iPhone'da başarılı.
-- [ ] CI'da lint, typecheck, test, build yeşil.
-- [ ] Cihaz doğrulama sonuçları TASKS.md'ye yazıldı; olumsuz sonuçlar için alternatif karar alındı.
+- [x] GitHub Pages adresi açılıyor; iPhone'da ana ekrana eklenip standalone açılıyor; uçak modunda açılıyor.
+- [x] 5 sekme ve Profil alt sayfaları gezilebiliyor; açık/koyu tema ve azaltılmış hareket çalışıyor. *(Playwright, 18 Ara)*
+- [x] Test verisiyle yedek al → tümünü sil → geri yükle döngüsü hem otomatik testte hem iPhone'da başarılı.
+- [x] CI'da lint, typecheck, test, build yeşil.
+- [x] Cihaz doğrulama sonuçları TASKS.md'ye yazıldı; olumsuz sonuçlar için alternatif karar alındı.
 
 **Skill / MCP:** `frontend-design` (token'lar, kabuk), `ui-ux-pro-max` (UX kuralları), `vercel-react-best-practices`
 (bileşenler), Context7 (Tailwind v4, Dexie, React Router 8, vite-plugin-pwa kurulumu), Playwright MCP (duman testi).

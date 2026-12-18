@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Güncelleme | 18 Aralık 2026 |
-| Aktif faz | **Faz 0 — Temel** (sürüyor: kod tamam; repo/push, cihaz doğrulamaları ve faz kapısı bekliyor) |
-| MVP ilerlemesi | Hazırlık ✅ · Faz 0 🔶 · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
+| Aktif faz | Faz 0 ✅ tamamlandı (**v0.1.0**, 18 Aralık 2026). **Sıradaki: Faz 1 — Günlük döngü** (kullanıcı başlat deyince) |
+| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
 
 **Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
 
@@ -65,29 +65,58 @@
 
 **Kalite**
 - [x] F0-19 Yapı kuralları: modüller arası doğrudan içe aktarma yasağı, bileşenlerde ham hex / px font yasağı, kodda düz Türkçe metin kontrolü (betik tabanlı, CI'da çalışır).
-- [ ] F0-20 Cihaz doğrulamaları (aşağıdaki tabloyu doldur).
-- [ ] F0-21 **Faz kapısı** (ROADMAP §5) → v0.1.0.
+- [x] F0-20 Cihaz doğrulamaları (tablo aşağıda; iPhone bölümü kullanıcıyla 18 Ara).
+- [x] F0-21 **Faz kapısı** (ROADMAP §5) → v0.1.0.
 
 ### Faz 0 cihaz doğrulama sonuçları
 
 | Konu | Beklenen | Sonuç | Karar |
 |---|---|---|---|
-| Ana ekrana ekleme → standalone açılış | `navigator.standalone === true` | — | — |
-| Uçak modunda açılış | Çevrimdışı tam açılış | Playwright WebKit (yayındaki site, çevrimdışı): ✅ Bugün/Profil/Veri açıldı. iPhone: — | — |
-| Güvenli alanlar (çentik / Dynamic Island, ana çubuk) | Çakışma yok | — | — |
-| `ui-rounded` / `ui-serif` | SF Pro Rounded / New York görünür | — | — |
-| `font: -apple-system-body` ile metin ölçeği | iOS metin boyutu değişince ölçek değişir | — | — |
-| `<input type="checkbox" switch>` | Native anahtar | — | — |
-| Paylaşım → Dosyalara Kaydet (yedek) | iCloud Drive'a kaydedilir | — | — |
-| Yedek dosyasını geri yükleme (dosya seçici) | Dosya seçilip açılır | — | — |
-| `navigator.storage.persist()` | Sonuç kaydedilir (iOS'ta garanti değil) | — | — |
-| `CompressionStream('gzip')` | Destekleniyor | — | — |
-| `apple-mobile-web-app-status-bar-style: default` | Durum çubuğu tema rengiyle uyumlu (açık/koyu) | — | — |
-| Geri yüklemeden sonra yeniden başlatma | Bugün'e döner, veriler geri gelir | — | — |
-| Yeni sürüm bildirimi ("Yenile") | Dağıtımdan sonra görünür, kendiliğinden yenilemez | — | — |
-| Gün Çiçeği yaprak renkleri (`color-mix(in oklch)`) ve açılma animasyonu | Renk geçişleri ve günde bir kez açılma görünür | Playwright WebKit ✅ (24 animasyon, oklch renkler). iPhone: — | — |
-| Fraunces başlık yazısı (gömülü, `SOFT`/`WONK`) | Türkçe harflerle yumuşak serif başlıklar | Playwright WebKit ✅. iPhone: — | — |
-| Yüzen kapsül sekme çubuğu + güvenli alan | Kapsül ana ekran çubuğunun üstünde, içerik altında kalmaz | Playwright 393 ve 320 px ✅. iPhone: — | — |
+| Ana ekrana ekleme → standalone açılış | `navigator.standalone === true` | iPhone ✅ (kullanıcı, 18 Ara): Safari çubukları olmadan tam ekran açılıyor, ad "Beyz Care", çiçek ikonu | Kurulum kapısı yaklaşımı geçerli |
+| Uçak modunda açılış | Çevrimdışı tam açılış | Playwright (yayındaki 2.0 sürümü) ✅; iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Güvenli alanlar (çentik / Dynamic Island, ana çubuk) | Çakışma yok | iPhone ✅ (kullanıcı, 18 Ara) | — |
+| `ui-rounded` / `ui-serif` | SF Pro Rounded / New York görünür | Ayrıca kontrol edilmedi: Faz 0'da `ui-serif` hiçbir ekranda yok, `ui-rounded` yalnızca küçük rakamlarda | Taşındı: rakamlar Faz 1 (su/uyku), New York Faz 5 (Günlük) cihaz kontrolünde. Yoksa Nunito/Literata gömülü yedekler devreye girer |
+| `font: -apple-system-body` ile metin ölçeği | iOS metin boyutu değişince ölçek değişir | iPhone ✅ (kullanıcı, 18 Ara) | — |
+| `<input type="checkbox" switch>` | Native anahtar | iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Paylaşım → Dosyalara Kaydet (yedek) | iCloud Drive'a kaydedilir | iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Yedek dosyasını geri yükleme (dosya seçici) | Dosya seçilip açılır | Playwright ✅ (yanlış parola uyarısı, önizleme); iPhone ✅ (kullanıcı, 18 Ara) | — |
+| `navigator.storage.persist()` | Sonuç kaydedilir (iOS'ta garanti değil) | iPhone: akış ✅; "Kalıcı depolama" değeri bildirilmedi | Karar değişmez: düzenli yedek hatırlatması (Faz 7) asıl güvence |
+| `CompressionStream('gzip')` | Destekleniyor | Playwright ✅; iPhone ✅ (kullanıcı, 18 Ara) (şifreli yedek oluştu) | — |
+| `apple-mobile-web-app-status-bar-style: default` | Durum çubuğu tema rengiyle uyumlu (açık/koyu) | iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Geri yüklemeden sonra yeniden başlatma | Bugün'e döner, veriler geri gelir | Playwright ✅; iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Yeni sürüm bildirimi ("Yenile") | Dağıtımdan sonra görünür, kendiliğinden yenilemez | iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Gün Çiçeği yaprak renkleri (`color-mix(in oklch)`) ve açılma animasyonu | Renk geçişleri ve günde bir kez açılma görünür | Playwright ✅; iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Fraunces başlık yazısı (gömülü, `SOFT`/`WONK`) | Türkçe harflerle yumuşak serif başlıklar | Playwright ✅; iPhone ✅ (kullanıcı, 18 Ara) | — |
+| Yüzen kapsül sekme çubuğu + güvenli alan | Kapsül ana ekran çubuğunun üstünde, içerik altında kalmaz | Playwright 393 ve 320 px ✅; iPhone ✅ (kullanıcı, 18 Ara) | — |
+
+### Faz 0 kapısı — sonuçlar (18 Aralık)
+
+| # | Adım (ROADMAP §5) | Sonuç |
+|---|---|---|
+| 1 | Görevler | ✅ F0-01…F0-21 |
+| 2 | lint · typecheck · test · build | ✅ yerelde ve CI'da (`5d04232`, Actions yeşil); 102 test, kapsam %98 |
+| 3 | Playwright duman testi (iPhone 15, WebKit, 393×659) | ✅ 17/17 akış (aşağıdaki liste); açık + koyu ekran görüntüleri; 320 px taşma yok; konsol hatası 0 |
+| 4 | Önceki fazların regresyonu | — (ilk faz) |
+| 5 | Gerçek iPhone kontrol listesi | ✅ kullanıcı (kurulum, görünüm, ayarlar, yedek döngüsü, çevrimdışı) |
+| 6 | Performans bütçesi | ✅ ilk sayfa JS 214,4 KB gzip (≤ 250) |
+| 7 | Hızlı erişilebilirlik | ✅ 136 kontrast çifti; ✅ VoiceOver ile 3 akış (kullanıcı) |
+| 8 | TASKS / ROADMAP güncel | ✅ |
+| 9 | `v0.1.0` etiketi + yayın | ✅ `package.json` 0.1.0, `v0.1.0` etiketi, GitHub Pages |
+| 10 | Kullanıcı onayı | ✅ "hepsi tamam, v0.1.0 yayınla" (18 Ara). Faz 1 kullanıcı başlat deyince |
+
+**Faz 0 duman testi akışları** (sonraki fazların regresyon listesi; betik: `.playwright-mcp/smoke-f0.js`, yerel):
+1. Temiz profil → kurulum kapısı (`#/install`) → "Yine de tarayıcıda dene" → Bugün.
+2. Bugün: 24 yaprak, "Başlarken" 3 adım. Takvim: ileri/geri ay, gün seçimi, "Bugün". Analiz: 7 gün.
+3. Hızlı Ekle: aç, Kapat düğmesi, Escape.
+4. Modüller: 5 modül + Planlayıcı (Görevler birlikte açılır, bildirim); Görevler'i kapatma onayı → Vazgeç.
+5. Geri düğmesi; Profil "7 modül açık"; Görünüm: Koyu → Açık → Sistem; Hatırlatmalar, Kaynaklar, Hakkında.
+6. Veri: şifreli yedek → indirme → "Yedek hazır"; tümünü sil (`SİL`) → boş açılış; geri yükle: yanlış parola uyarısı →
+   doğru parola → önizleme → tümünü değiştir → veriler geri.
+7. Azaltılmış hareket: çiçek açılmaz, sayfa geçişi solma.
+8. Yayındaki site: önbellek → çevrimdışı yeniden yükleme → Bugün ve tembel bir sayfa açılır.
+
+Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupAt` cihaza özgüdür ve yedekle taşınmaz
+(`BACKED_UP_META`; DATABASE §3 `appMeta`, §7). Beklenen davranış.
 
 ### Faz 0 notları ve kararlar
 
@@ -211,3 +240,5 @@
 | 2026-12-17 | Faz 0 | Arayüz yeniden tasarımı (kullanıcı isteği): kadran, Başlarken, ay ızgarası, haftalık şerit, Hızlı Ekle örnekleri, profil başlığı. 95 test, lint/typecheck/kontrast temiz; açık/koyu ekran görüntüleri incelendi. |
 | 2026-12-17 | Faz 0 | Repo oluşturuldu, push edildi, Pages kaynağı GitHub Actions yapıldı; CI (lint, typecheck, test + kapsam, kontrast, build, deploy) yeşil. Yayındaki sitede SW kaydı, 34 dosya önbellek, manifest/ikon/CSP ve çevrimdışı açılış Playwright ile doğrulandı; konsol hatası 0. Kalan: F0-20 iPhone doğrulamaları, F0-21 faz kapısı. |
 | 2026-12-17 | Faz 0 | F0-01, F0-04…F0-19 tamam. 92 test yeşil (alan kapsamı %98), lint + yapı kuralları + typecheck + kontrast (84 çift) temiz, build 207,7 KB gzip. Playwright (iPhone 15, WebKit) duman testi: kurulum kapısı, sekmeler, modül bağımlılığı, alt panel (odak/geri hareketi/inert), yedek oluşturma (~1 sn), tümünü sil, güncelleme istemi; açık/koyu tema; konsol hatası 0. Duman testinde bulunan iki hata düzeltildi (paneli ilk çizimde inert kalması, eski parça 404 yarışı). Bekleyen: F0-02 push onayı, F0-20 cihaz doğrulamaları, F0-21 faz kapısı. |
+| 2026-12-18 | Faz 0 | Tasarım 2.0 "Gün Çiçeği" (kullanıcı isteği: "banal, cıvıl cıvıl olsun") yayında (`5d04232`). Faz kapısının otomatik bölümü: CI yeşil, Playwright duman testi 17/17 + çevrimdışı (yayındaki sürüm), konsol hatası 0, 214,4 KB gzip. Bekleyen: F0-20 iPhone listesi + VoiceOver, onay, `v0.1.0`. |
+| 2026-12-18 | Faz 0 | ✅ **v0.1.0.** iPhone kontrol listesi ve VoiceOver akışları kullanıcıyla geçti; faz kapısı tamam. Sıradaki: Faz 1 (onayla). |
