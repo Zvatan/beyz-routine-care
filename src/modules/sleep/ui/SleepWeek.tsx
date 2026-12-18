@@ -2,45 +2,44 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useTranslation } from 'react-i18next'
 import { db } from '../../../core/db/db'
 import { formatDuration } from '../../../core/i18n/format'
-import { LOCALE } from '../../../core/i18n/i18n'
-import { addDays, dayKeyToDate, startOfWeek, type DayKey } from '../../../core/time'
+import { buildPeriod } from '../../../core/i18n/period'
+import type { InsightsProps } from '../../../core/modules/types'
+import { bucketMean } from '../../../core/time'
 import { ChartFrame, summarize, TimeSeriesChart, type ChartPoint } from '../../../design/charts'
 import { DEFAULT_GOAL_MIN, sessionsBetween, usualNightMin } from '../data/repo'
 import { nightMinutesByDay } from '../domain/sleep'
 import { NS } from '../i18n'
 
-const dayTitle = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', weekday: 'long' })
 const hours = (min: number) => `${Math.round((min / 60) * 10) / 10}`
 
-/** Night sleep per wake day this week, bars against the goal (PRD M20). */
-export default function SleepWeek({ dayKey }: { dayKey: DayKey }) {
+/** Night sleep per wake day as a line against the goal (PRD M20: sleep duration is a line). */
+export default function SleepWeek({ dayKey, period }: InsightsProps) {
   const { t } = useTranslation(NS)
   const { t: tc } = useTranslation()
-  const weekdays = tc('calendar.weekdaysShort', { returnObjects: true }) as string[]
-  const monday = startOfWeek(dayKey, 1)
+  const p = period ?? buildPeriod('week', dayKey)
   const data = useLiveQuery(async () => {
-    const [sessions, profile] = await Promise.all([sessionsBetween(db, monday, addDays(monday, 6)), db.profile.get('profile')])
+    const [sessions, profile] = await Promise.all([sessionsBetween(db, p.from, p.to), db.profile.get('profile')])
     return { byDay: nightMinutesByDay(sessions), goal: usualNightMin(profile?.usualSleep) ?? DEFAULT_GOAL_MIN }
-  }, [monday])
+  }, [p.from, p.to])
   if (!data) return null
 
-  const points: ChartPoint[] = Array.from({ length: 7 }, (_, i) => {
-    const key = addDays(monday, i)
-    return { key, label: weekdays[i] ?? key, title: dayTitle.format(dayKeyToDate(key)), value: data.byDay.get(key) ?? null }
+  const points: ChartPoint[] = p.buckets.map((b) => {
+    const v = bucketMean(data.byDay, b)
+    return { key: b.key, label: b.label, title: b.title, value: v === null ? null : Math.round(v) }
   })
   const s = summarize(points)
   return (
     <ChartFrame
-      title={t('chart.title')}
+      title={period ? t('title') : t('chart.title')}
       summary={s ? tc('charts.summary', { max: formatDuration(s.max), maxTitle: s.maxTitle, average: formatDuration(s.average) }) : tc('charts.summaryEmpty')}
       table={{
-        labelHeader: tc('week.day'),
+        labelHeader: p.kind === 'year' ? tc('insights.monthHeader') : tc('week.day'),
         valueHeader: t('title'),
-        rows: points.map((p) => ({ key: p.key, label: p.title, value: p.value === null ? '—' : formatDuration(p.value) })),
+        rows: points.map((pt) => ({ key: pt.key, label: pt.title, value: pt.value === null ? '—' : formatDuration(pt.value) })),
       }}
     >
       <TimeSeriesChart
-        kind="bar"
+        kind="line"
         data={points}
         family="lavender"
         formatValue={formatDuration}

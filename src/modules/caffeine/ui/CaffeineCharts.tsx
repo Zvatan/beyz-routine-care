@@ -3,14 +3,14 @@ import { useTranslation } from 'react-i18next'
 import { db } from '../../../core/db/db'
 import { useSettings } from '../../../core/hooks/useToday'
 import { formatTime } from '../../../core/i18n/format'
-import { LOCALE } from '../../../core/i18n/i18n'
-import { addDays, dayKeyToDate, startOfWeek, type DayKey } from '../../../core/time'
+import { buildPeriod } from '../../../core/i18n/period'
+import type { InsightsProps } from '../../../core/modules/types'
+import { bucketMean, type DayKey } from '../../../core/time'
 import { ChartFrame, summarize, TimeSeriesChart, type ChartPoint } from '../../../design/charts'
 import { dailyTotals } from '../data/repo'
 import { caffeineCurve, type Dose } from '../domain/caffeine'
 import { NS } from '../i18n'
 
-const dayTitle = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', weekday: 'long' })
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /** Estimated caffeine in the body over the day, hourly, until two hours after bedtime (X05). */
@@ -37,24 +37,31 @@ export function CaffeineCurve({ doses, from, bed, halfLifeHours }: { doses: Dose
   )
 }
 
-/** This week's caffeine as bars against the daily limit. */
-export default function CaffeineWeek({ dayKey }: { dayKey: DayKey }) {
+/** Caffeine as bars against the daily limit: the week of `dayKey`, or any period on the Insights tab. */
+export default function CaffeineWeek({ dayKey, period }: InsightsProps) {
   const { t } = useTranslation(NS)
   const { t: tc } = useTranslation()
   const settings = useSettings()
-  const weekdays = tc('calendar.weekdaysShort', { returnObjects: true }) as string[]
-  const monday = startOfWeek(dayKey, 1)
-  const rows = useLiveQuery(() => dailyTotals(db, monday, addDays(monday, 6)), [monday])
+  const p = period ?? buildPeriod('week', dayKey)
+  const rows = useLiveQuery(() => dailyTotals(db, p.from, p.to), [p.from, p.to])
   if (!rows) return null
-  const points: ChartPoint[] = rows.map((r, i) => ({ key: r.dayKey, label: weekdays[i] ?? r.dayKey, title: dayTitle.format(dayKeyToDate(r.dayKey)), value: r.mg }))
+  const daily = new Map<DayKey, number>(rows.flatMap((r) => (r.mg === null ? [] : [[r.dayKey, r.mg] as const])))
+  const points: ChartPoint[] = p.buckets.map((b) => {
+    const v = bucketMean(daily, b)
+    return { key: b.key, label: b.label, title: b.title, value: v === null ? null : Math.round(v) }
+  })
   const mg = (v: number) => t('mg', { value: Math.round(v) })
   const s = summarize(points)
   const limit = settings.caffeine.dailyLimitMg
   return (
     <ChartFrame
-      title={t('chart.title')}
+      title={period ? t('title') : t('chart.title')}
       summary={s ? tc('charts.summary', { max: mg(s.max), maxTitle: s.maxTitle, average: mg(s.average) }) : tc('charts.summaryEmpty')}
-      table={{ labelHeader: tc('week.day'), valueHeader: t('title'), rows: points.map((p) => ({ key: p.key, label: p.title, value: p.value === null ? '—' : mg(p.value) })) }}
+      table={{
+        labelHeader: p.kind === 'year' ? tc('insights.monthHeader') : tc('week.day'),
+        valueHeader: t('title'),
+        rows: points.map((pt) => ({ key: pt.key, label: pt.title, value: pt.value === null ? '—' : mg(pt.value) })),
+      }}
     >
       <TimeSeriesChart kind="bar" data={points} family="sand" formatValue={mg} goal={{ value: limit, label: t('chart.limit', { value: limit }) }} />
     </ChartFrame>

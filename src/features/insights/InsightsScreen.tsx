@@ -1,67 +1,78 @@
-import { useState } from 'react'
+import { ChartLine, ChevronLeft, ChevronRight } from 'lucide-react'
+import { Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LOCALE } from '../../core/i18n/i18n'
-import { addDays, dayKeyToDate, startOfWeek, toDayKey } from '../../core/time'
+import { ErrorBoundary } from '../../app/ErrorBoundary'
+import { useToday } from '../../core/hooks/useToday'
+import { buildPeriod } from '../../core/i18n/period'
+import { useModuleLights } from '../../core/modules/lights'
+import { shiftPeriod, type DayKey, type PeriodKind } from '../../core/time'
+import { EmptyState } from '../../design/components/EmptyState'
 import { Page } from '../../design/components/Page'
-import { SectionTitle } from '../../design/components/SectionTitle'
-import { cx } from '../../design/cx'
+import { SegmentedControl } from '../../design/components/SegmentedControl'
+import { Skeleton } from '../../design/components/Skeleton'
+import { ICON_SIZE, ICON_STROKE } from '../../design/icon'
 
-const weekdayLong = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' })
+const KINDS: PeriodKind[] = ['week', 'month', 'year']
 
-/** Until there are records: this week's frame, honest about being empty, saying what will appear. */
+/** Analiz (PRD M20): one period picker for every enabled module's chart; each chart has a table twin. */
 export function InsightsScreen() {
   const { t } = useTranslation()
-  const [today] = useState(() => toDayKey(Date.now()))
-  const weekdays = t('calendar.weekdaysShort', { returnObjects: true }) as string[]
-  const week = Array.from({ length: 7 }, (_, i) => addDays(startOfWeek(today, 1), i))
+  const { dayKey, settings } = useToday()
+  const { lights, ready } = useModuleLights()
+  const [kind, setKind] = useState<PeriodKind>('week')
+  const [anchor, setAnchor] = useState<DayKey | null>(null)
+  const period = buildPeriod(kind, anchor ?? dayKey, settings.weekStartsOn)
+  const isCurrent = period.from <= dayKey && dayKey <= period.to
+  const sections = [...lights].flatMap(([id, light]) => (light.insights ? [{ id, Chart: light.insights }] : []))
 
   return (
     <Page title={t('insights.title')}>
-      <section aria-labelledby="this-week" className="flex flex-col gap-2">
-        <SectionTitle id="this-week">{t('insights.thisWeek')}</SectionTitle>
-        <div className="rounded-lg bg-surface px-3 pt-4 pb-3">
-          <ol className="grid h-44 grid-cols-7 items-end gap-2">
-            {week.map((k, i) => {
-              const isToday = k === today
-              const future = k > today
-              return (
-                <li
-                  key={k}
-                  aria-label={t('insights.weekLabel', { day: weekdayLong.format(dayKeyToDate(k)) })}
-                  className="flex h-full flex-col items-center justify-end gap-2"
-                >
-                  {/* Empty column: dashed pill for days with no records yet, a faint dotted one for days ahead */}
-                  <span
-                    aria-hidden
-                    className={cx(
-                      'w-full flex-1 rounded-full border-2',
-                      isToday
-                        ? 'border-dashed border-accent bg-accent-fill'
-                        : future
-                          ? 'border-dotted border-hairline'
-                          : 'border-dashed border-ink-3/40 bg-bg',
-                    )}
-                  />
-                  <span
-                    aria-hidden
-                    className={cx(
-                      'flex h-7 w-full items-center justify-center rounded-full text-caption font-semibold',
-                      isToday ? 'bg-accent text-on-accent' : 'text-ink-3',
-                    )}
-                  >
-                    {weekdays[i]}
-                  </span>
-                </li>
-              )
-            })}
-          </ol>
+      <div className="flex flex-col gap-3">
+        <SegmentedControl
+          label={t('insights.period')}
+          value={kind}
+          onChange={(next) => {
+            setKind(next)
+            setAnchor(null)
+          }}
+          options={KINDS.map((k) => ({ value: k, label: t(`insights.periods.${k}`) }))}
+        />
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            aria-label={t('insights.previous')}
+            onClick={() => setAnchor(shiftPeriod(kind, period.from, -1))}
+            className="flex size-11 items-center justify-center rounded-full bg-accent-fill text-accent"
+          >
+            <ChevronLeft aria-hidden size={ICON_SIZE.l} strokeWidth={ICON_STROKE} />
+          </button>
+          <h2 aria-live="polite" className="font-display text-title-3 text-ink">
+            {period.title}
+          </h2>
+          <button
+            type="button"
+            aria-label={t('insights.next')}
+            disabled={isCurrent}
+            onClick={() => setAnchor(shiftPeriod(kind, period.from, 1))}
+            className="flex size-11 items-center justify-center rounded-full bg-accent-fill text-accent disabled:opacity-40"
+          >
+            <ChevronRight aria-hidden size={ICON_SIZE.l} strokeWidth={ICON_STROKE} />
+          </button>
         </div>
-      </section>
-
-      <div className="flex flex-col gap-1.5 px-1">
-        <h2 className="font-display text-title-3 text-ink">{t('insights.emptyTitle')}</h2>
-        <p className="text-callout text-ink-2">{t('insights.emptyBody')}</p>
+        {kind === 'year' && <p className="px-1 text-footnote text-ink-2">{t('insights.yearNote')}</p>}
       </div>
+
+      {ready && sections.length === 0 ? (
+        <EmptyState icon={ChartLine} family="sky" title={t('insights.emptyTitle')} body={t('insights.emptyBody')} />
+      ) : (
+        sections.map(({ id, Chart }) => (
+          <ErrorBoundary key={id} context={`insights:${id}`} fallback={<p className="rounded-md bg-surface-2 px-4 py-3 text-footnote text-ink-2">{t('insights.sectionFailed')}</p>}>
+            <Suspense fallback={<Skeleton />}>
+              <Chart dayKey={dayKey} period={period} />
+            </Suspense>
+          </ErrorBoundary>
+        ))
+      )}
     </Page>
   )
 }

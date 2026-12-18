@@ -176,7 +176,7 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - [x] F1-14 Zaman çizelgesi (X03): sağlayıcı birleştirme, kaydırarak sil + geri al, düzenleme, süzme.
 - [x] F1-15 Check-in (X01): sabah ve akşam akışı, yarıda kalma / devam.
 - [x] F1-16 Hatırlatma motoru: oluşumlar, zamanı gelen / kaçırılan, üst bant, sessiz saatler, içeriği gizle; su ve check-in sağlayıcıları.
-- [ ] F1-17 Temel grafikler (M20): su/kafein çubuk, uyku süresi, ruh hali haftası, dönem seçici, tablo alternatifi.
+- [x] F1-17 Temel grafikler (M20): su/kafein çubuk, uyku süresi, ruh hali haftası, dönem seçici, tablo alternatifi.
 - [ ] F1-18 Profil: bilgileri düzenle, görünüm, gün başlangıcı, Kaynaklar sayfası (R1–R21).
 - [ ] F1-19 **Faz kapısı** → v0.2.0 (iPhone'da bir günlük gerçek kullanım dahil).
 

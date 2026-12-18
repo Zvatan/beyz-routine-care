@@ -2,6 +2,7 @@ import type { ComponentType, LazyExoticComponent } from 'react'
 import type { AppDB } from '../db/db'
 import type { TableName } from '../db/schema'
 import type { ColorFamily, ModuleId, SettingsRecord, WidgetSize } from '../db/types'
+import type { InsightPeriod } from '../i18n/period'
 import type { NlpMatcher, Undo, WriteResult } from '../nlp/types'
 import type { ReminderOccurrence } from '../reminders/types'
 import type { DayKey } from '../time'
@@ -107,6 +108,12 @@ export interface CheckinStep {
   component: LazyComponent<CheckinStepProps>
 }
 
+/** A module's chart on the Insights tab (PRD M20); without a period it shows the week of `dayKey`. */
+export interface InsightsProps {
+  dayKey: DayKey
+  period?: InsightPeriod
+}
+
 export interface ModuleSheetProps {
   open: boolean
   onClose: () => void
@@ -128,7 +135,7 @@ export interface ModuleLight {
   /** Sheets other screens can open (`openModuleSheet`) */
   sheets?: Readonly<Record<string, LazyComponent<ModuleSheetProps>>>
   /** The module's section on the Insights tab */
-  insights?: LazyComponent<{ dayKey: DayKey }>
+  insights?: LazyComponent<InsightsProps>
   actions?: Record<string, ModuleAction>
 }
 

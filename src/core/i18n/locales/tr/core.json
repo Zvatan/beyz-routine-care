@@ -122,10 +122,19 @@
   },
   "insights": {
     "title": "Analiz",
-    "thisWeek": "Bu hafta",
-    "weekLabel": "{{day}}, kayıt yok",
     "emptyTitle": "Kayıtlar biriktikçe grafiğe dönüşür",
-    "emptyBody": "Su, uyku ve ruh hali kaydetmeye başladığında haftalık eğilimler ve aralarındaki ilişkiler burada görünür."
+    "emptyBody": "Su, uyku ve ruh hali kaydetmeye başladığında haftalık eğilimler ve aralarındaki ilişkiler burada görünür.",
+    "period": "Dönem",
+    "periods": {
+      "week": "Hafta",
+      "month": "Ay",
+      "year": "Yıl"
+    },
+    "previous": "Önceki dönem",
+    "next": "Sonraki dönem",
+    "yearNote": "Yıl görünümünde her ay, kayıt girdiğin günlerin günlük ortalamasıdır.",
+    "monthHeader": "Ay",
+    "sectionFailed": "Bu grafik şu an açılamadı."
   },
   "charts": {
     "showTable": "Tablo olarak göster",
