@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Tarih | 17 Aralık 2026 |
-| Durum | Faz 0 ✅ (v0.1.0) · **Faz 1 sürüyor** (18 Ara) |
+| Tarih | 18 Aralık 2026 |
+| Durum | Faz 0 ✅ (v0.1.0) · **Faz 1: geliştirme bitti, iPhone günü bekleniyor** (18 Ara) |
 | Ayrıntılı görevler | [TASKS.md](TASKS.md) |
 
 ---
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | — | — | Hazırlık | Geliştirme ortamı, skill/MCP kurulumu, Vite + PWA iskeleti, planlama dokümanları | ✅ Tamamlandı |
 | 0 | v0.1.0 | Temel | Repo + otomatik yayın, tasarım token'ları, kabuk ve sekmeler, veritabanı v1, modül sistemi, i18n, kurulum kapısı, şifreli yedek iskeleti, test altyapısı, cihaz doğrulamaları | ✅ Tamamlandı (18 Ara) |
-| 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | 🔶 Sürüyor |
+| 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | 🔶 Geliştirme bitti; iPhone günü bekleniyor |
 | 2 | v0.3.0 | Planlama | Görevler (+ tekrar), rutinler, alışkanlıklar (+ esnek seri, zor gün), planlayıcı (gün/hafta), takvim | ⬜ |
 | 3 | v0.4.0 | Döngü | Menstrual döngü kayıtları, tahminler ve belirsizlik, döngü takvimi, yıllık harita, faz farkındalığı | ⬜ |
 | 4 | **v0.5.0 — MVP** | Bakım ve beden | İlaç/vitamin (+ stok), kilo ve ölçüler (+ eğilim), egzersiz, sezgisel beslenme | ⬜ |
@@ -65,9 +65,10 @@
 M13 kafein + X05, M22 hatırlatma motoru (su, check-in), M20 temel grafikler, Profil düzenleme ve Kaynaklar sayfası.
 
 **Bitiş kriterleri**
-- [ ] PRD kabul maddeleri: M01, M02, M07, M08, M10, M13, X01, X02, X03, X05.
-- [ ] Doğal dil test seti (≥40 cümle) yeşil.
-- [ ] İlk sayfa JS ≤ 250 KB gzip; Recharts ve dnd-kit ayrı parçalarda.
+- [ ] PRD kabul maddeleri: M01, M02, M07, M08, M10, M13, X01, X02, X03, X05. *(otomatik testler ve Playwright ✅;
+  dokunmatik sürükleme, kaydırarak silme ve ana ekran onboarding'i iPhone'da doğrulanacak)*
+- [x] Doğal dil test seti (≥40 cümle) yeşil. *(41 test, 45+ cümle)*
+- [x] İlk sayfa JS ≤ 250 KB gzip; Recharts ve dnd-kit ayrı parçalarda. *(229,9 KB; `check:bundle`)*
 - [ ] iPhone'da bir günlük gerçek kullanım; bulgular TASKS.md'de.
 
 ### Faz 2 — Planlama (v0.3.0)

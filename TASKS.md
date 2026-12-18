@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Güncelleme | 18 Aralık 2026 |
-| Aktif faz | **Faz 1 — Günlük döngü** (sürüyor; 18 Ara'da kullanıcı onayıyla başladı). Faz 0 ✅ v0.1.0 |
+| Aktif faz | **Faz 1 — Günlük döngü**: geliştirme bitti (F1-01…F1-18); faz kapısının iPhone bölümü ve bir günlük gerçek kullanım bekleniyor. Faz 0 ✅ v0.1.0 |
 | MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 🔶 · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
 
 **Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
@@ -178,7 +178,7 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - [x] F1-16 Hatırlatma motoru: oluşumlar, zamanı gelen / kaçırılan, üst bant, sessiz saatler, içeriği gizle; su ve check-in sağlayıcıları.
 - [x] F1-17 Temel grafikler (M20): su/kafein çubuk, uyku süresi, ruh hali haftası, dönem seçici, tablo alternatifi.
 - [x] F1-18 Profil: bilgileri düzenle, görünüm, gün başlangıcı, Kaynaklar sayfası (R1–R21).
-- [ ] F1-19 **Faz kapısı** → v0.2.0 (iPhone'da bir günlük gerçek kullanım dahil).
+- [~] F1-19 **Faz kapısı** → v0.2.0 (iPhone'da bir günlük gerçek kullanım dahil).
 
 ### Faz 1 notları ve kararlar
 
@@ -197,10 +197,66 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - **F1-03 / F1-05 (18 Ara):** `modules/water/domain/goal.ts` (EFSA/ACSM hedefi, 50 ml yuvarlama, hedef geçmişi) ve
   `modules/sleep/domain/sleep.ts` (süre, uyanış günü, saatten aralık, doğrulama, dairesel orta nokta, sosyal jetlag); 18 test,
   PRD M07/M08 kabul örnekleri dahil.
-- **F1-08 araştırma (sürüyor):** USDA FoodData Central (API, mg/100 g) doğrulandı: filtre kahve 40 (FDC 171890), espresso 212
-  (171891), siyah çay 20 (173227), yeşil çay 12 (171917), kola 9 (174852), enerji içeceği 30 (171870, Red Bull şekersiz).
-  Türk kahvesi için birincil değer henüz doğrulanmadı (adaylar: Alpdoğan ve ark. 2002, Turk J Chem 26(2):295–302;
-  Elsahoryi ve ark. 2025, Nutrients 17(5):823 — çalışma hazırlığında 2,8 mg/mL). PRD R15 doğrulama bitince güncellenecek.
+- **F1-08 (18 Ara, tamam):** Türk kahvesi değeri Hancı ve ark. 2013 (Düzce Tıp Fak Derg 15(3):34–38, 858 mg/L) ile
+  kesinleşti: 65 ml fincan ≈ 56 mg (PRD R15b). Diğer içecekler USDA FDC (R15a). Kütüphane `modules/caffeine/domain`.
+- **F1-04…F1-09 modüller:** her modül `light.ts` (widget, hızlı eylem, NLP, kadran, akış, check-in adımı, paneller, grafik,
+  kurulum) + tembel ekran. Ruh hali kaydında `mood` isteğe bağlı oldu: yalnızca enerji söylenirse ruh hali uydurulmaz
+  (DATABASE `moodEntries`). Kafein içecek tohumlaması canlı sorgudan çıkarıldı (liveQuery salt okunur; Dexie hatası).
+- **F1-10 kadran:** uyunan saatin yaprağı (≥ 30 dk) kapanır; kafein işaretleri 25 dk içinde kümelenir (sayı rozeti);
+  merkez su kabı (dokun: bardak, basılı tut: miktar). Su seviyesi `sky-ink` (ilerleme tonu); yazının suyun altında kalan
+  kısmı `surface` (kontrast denetimi `sky-mid` üzerinde hiçbir metnin 4,5'e ulaşmadığını yakaladı; DESIGN_SYSTEM §6.1).
+- **F1-11 Bugün:** düzen `dashboardLayouts`'ta; yeni açılan modülün kartı bir kez eklenir, kaldırılırsa geri gelmez
+  (`placedModules`); kapalı modülün kartı saklanır, modül açılınca geri döner. Her kart kendi hata sınırında.
+  Öne çıkan kart: sabah check-in → akşam check-in → yatmadan önceki son saat ("Uyuyorum").
+- **F1-12 / F1-13:** Hızlı Ekle çip önizlemesi, alternatifler, son kullanılan kısayollar önde (`localStorage`, yalnızca
+  sıra). Tarihli metin için "2. aşamada" notu (görevler Faz 2). Türkçe cümle seti 41 test / 45+ cümle (`src/app`).
+- **F1-14 akış:** saat grupları, modül süzgeci, sola kaydırarak sil + geri al; sil düğmesi klavyeyle de odaklanır.
+- **F1-15 check-in:** modül adımları + niyet/şükran; `checkins.passedSteps` ile kaldığı yerden devam (DATABASE).
+  Faz 1 kapsamı PRD §6.2'ye yazıldı (öncelikler F2, ilaçlar F3, günlük F5).
+- **F1-16 hatırlatma:** son 15 dk = bant, 24 saate kadar = Kaçırılanlar; aynı kaynağın yalnızca en yenisi; erteleme
+  15 dk; sessiz saatte bant yok; "İçeriği gizle" varsayılan açık. Check-in hatırlatma saatleri PRD §6.2'ye yazıldı;
+  sabah hatırlatması aralığı kapanınca düşer.
+- **Panel geçmişi düzeltmesi:** StrictMode çift efektinde `history.back()` WebKit'te yeniden açılan paneli kapatıyordu;
+  geri alma bir görev ertelendi ve yeniden kayıt iptal ediyor (`sheetStack.ts`).
+- **F1-17 Analiz:** Hafta / Ay / Yıl, önceki/sonraki (geleceğe gitmez); yılda her ay kayıtlı günlerin ortalaması
+  (ekranda yazıyor). Uyku süresi çizgi (PRD M20).
+- **F1-18 Profil:** Bilgilerim (tüm alanlar isteğe bağlı, anında kaydedilir), gün başlangıcı 00–06, Kaynaklar R1–R21.
+- **F1-02 onboarding:** 10 adım, hepsi atlanabilir; tümü atlanırsa "Sağlık" seti. Yalnızca ana ekran uygulamasında
+  (veya iOS dışı tarayıcıda) ve hiç modül kaydı olmayan kurulumda açılır; v0.1.0 kurulumu tamamlanmış sayılır.
+  Kalıcı depolama isteği onboarding sonuna taşındı. Modül sözleşmesine `setup` eklendi (ARCHITECTURE §5 güncel).
+
+### Faz 1 kapısı — sonuçlar (18 Aralık, otomatik bölüm)
+
+| # | Adım (ROADMAP §5) | Sonuç |
+|---|---|---|
+| 1 | Görevler | ✅ F1-01…F1-18; F1-19 iPhone günü bekliyor |
+| 2 | lint · typecheck · test · build | ✅ yerelde; 213 test (26 dosya), kapsam %93,7 (eşikler ✅); CI push sonrası |
+| 3 | Playwright duman testi (iPhone 15, WebKit, 393×659, üretim derlemesi) | ✅ aşağıdaki akışlar; açık + koyu; konsol hatası 0 |
+| 4 | Faz 0 regresyonu | ✅ kurulum kapısı, 5 sekme, Profil alt sayfaları, tema; yedek döngüsü otomatik testte |
+| 5 | Gerçek iPhone kontrol listesi | ⏳ kullanıcı (aşağıdaki liste + bir günlük kullanım) |
+| 6 | Performans bütçesi | ✅ ilk sayfa JS 229,9 KB gzip (≤ 250); Recharts ve dnd-kit ayrı parçalarda |
+| 7 | Hızlı erişilebilirlik | ✅ 140 kontrast çifti (yeni: rozet, su yazısı); ⏳ VoiceOver ile 3 akış (kullanıcı) |
+| 8 | TASKS / ROADMAP güncel | ✅ |
+| 9 | `v0.2.0` etiketi | ⏳ iPhone günü ve onaydan sonra |
+| 10 | Kullanıcı onayı | ⏳ |
+
+**Faz 1 duman testi akışları** (üretim derlemesi, temiz profil):
+1. Kurulum kapısı → tarayıcıda dene → Profil → Modüller'den Su, Uyku, Ruh hali, Kafein → Bugün'de 4 kart.
+2. Hızlı Ekle: "23:30-07:00 uyudum", "09:00 türk kahvesi", "2 bardak su", "ruh halim 4 enerjim 4" → doğru çipler, kayıt.
+3. Kadran: kapanan uyku yaprakları, kafein işareti, su merkezi dokunuşu (+200 ml), erişilebilir özet tüm modülleri okur.
+4. Akış: 5 kayıt saat gruplarında; süzgeç; kaydırarak sil + geri al (dev'de).
+5. Kart düzenleme: boyut, kaldır + katalogdan ekle, yeniden yüklemede düzen korunur (dev'de).
+6. Check-in: `#/?checkin=evening` → adım 1 → kapat → yeniden aç → adım 2'den devam → bitti (dev'de).
+7. Analiz: Hafta / Ay / Yıl, önceki/sonraki. 8. Modül ekranları, Profil alt sayfaları, onboarding (10 adım, veriler kaydı).
+
+**Faz 1 iPhone kontrol listesi (kullanıcıyla):**
+- [ ] Ana ekran uygulamasında sabah check-in → gün içi Hızlı Ekle kayıtları → akşam check-in (bir gün boyunca).
+- [ ] Kadran: suyun yükselişi, uyku yaprakları, merkeze dokun / basılı tut (miktar paneli).
+- [ ] Kartlarda uzun bas → düzenleme; tutamaktan sürükle (dokunmatik; Faz 1-01'den kalan doğrulama), kaydırmayla çakışmıyor.
+- [ ] Akışta parmakla sola kaydırarak sil, geri al.
+- [ ] Hatırlatma bandı (su aralığı veya check-in), ertele / kapat; sessiz saatler.
+- [ ] Uygulamayı kapatıp açınca veriler ve düzen yerinde; uçak modunda açılıyor.
+- [ ] VoiceOver: Hızlı Ekle, check-in, kadranın özeti + "Günün akışı".
 
 ## Faz 2 — Planlama (v0.3.0) · başlarken ayrıntılandırılacak
 
@@ -265,3 +321,4 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 | 2026-12-17 | Faz 0 | F0-01, F0-04…F0-19 tamam. 92 test yeşil (alan kapsamı %98), lint + yapı kuralları + typecheck + kontrast (84 çift) temiz, build 207,7 KB gzip. Playwright (iPhone 15, WebKit) duman testi: kurulum kapısı, sekmeler, modül bağımlılığı, alt panel (odak/geri hareketi/inert), yedek oluşturma (~1 sn), tümünü sil, güncelleme istemi; açık/koyu tema; konsol hatası 0. Duman testinde bulunan iki hata düzeltildi (paneli ilk çizimde inert kalması, eski parça 404 yarışı). Bekleyen: F0-02 push onayı, F0-20 cihaz doğrulamaları, F0-21 faz kapısı. |
 | 2026-12-18 | Faz 0 | Tasarım 2.0 "Gün Çiçeği" (kullanıcı isteği: "banal, cıvıl cıvıl olsun") yayında (`5d04232`). Faz kapısının otomatik bölümü: CI yeşil, Playwright duman testi 17/17 + çevrimdışı (yayındaki sürüm), konsol hatası 0, 214,4 KB gzip. Bekleyen: F0-20 iPhone listesi + VoiceOver, onay, `v0.1.0`. |
 | 2026-12-18 | Faz 0 | ✅ **v0.1.0.** iPhone kontrol listesi ve VoiceOver akışları kullanıcıyla geçti; faz kapısı tamam. Sıradaki: Faz 1 (onayla). |
+| 2026-12-18 | Faz 1 | F1-01…F1-18 tamam (kullanıcı: "her şeyi bitir ve pushla"). Onboarding, Bugün (kadran katmanları, kartlar, akış, öne çıkan kart), Hızlı Ekle + Türkçe NLP, su/uyku/ruh hali/kafein, check-in, hatırlatma motoru, Analiz dönemleri, Profil + Kaynaklar. Kapının otomatik bölümü yeşil (213 test, 229,9 KB, 140 kontrast, duman testi, konsol 0). Bekleyen: iPhone günü + VoiceOver, onay, `v0.2.0`. |
