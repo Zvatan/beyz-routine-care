@@ -17,7 +17,29 @@
     "on": "Açık",
     "off": "Kapalı",
     "loading": "Yükleniyor",
-    "comingInPhase": "Bu bölüm {{phase}}. aşamada geliyor."
+    "comingInPhase": "Bu bölüm {{phase}}. aşamada geliyor.",
+    "add": "Ekle",
+    "edit": "Düzenle",
+    "note": "Not",
+    "time": "Saat",
+    "amount": "Miktar",
+    "increase": "Artır",
+    "decrease": "Azalt",
+    "added": "Eklendi",
+    "updated": "Güncellendi",
+    "change": "Değiştir",
+    "settings": "Ayarlar",
+    "history": "Geçmiş",
+    "more": "Daha fazla",
+    "none": "Yok",
+    "optional": "İsteğe bağlı"
+  },
+  "time": {
+    "now": "Şimdi",
+    "minutesAgo": "{{value}} dk önce",
+    "hoursAgo": "{{value}} sa önce",
+    "today": "Bugün",
+    "yesterday": "Dün"
   },
   "tabs": {
     "label": "Ana gezinme",
@@ -300,5 +322,9 @@
   "a11y": {
     "sheetHandle": "Paneli kapatmak için aşağı sürükle",
     "loading": "Yükleniyor"
+  },
+  "week": {
+    "title": "Bu hafta",
+    "day": "Gün"
   }
 }

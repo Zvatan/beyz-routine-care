@@ -1,0 +1,64 @@
+{
+  "title": "Su",
+  "ofGoal": "/ {{goal}}",
+  "goalReached": "Bugünkü hedefe ulaştın",
+  "left": "Hedefe {{amount}} kaldı",
+  "add": "Su ekle",
+  "customAmount": "Başka miktar",
+  "added": "{{amount}} su eklendi",
+  "deleted": "Su kaydı silindi",
+  "updated": "Su kaydı güncellendi",
+  "logs": "Bugünün kayıtları",
+  "noLogs": "Henüz su kaydın yok. İlk bardağını eklemek için yukarıdaki kaplardan birine dokun.",
+  "editTitle": "Su kaydı",
+  "amount": "Miktar",
+  "containers": {
+    "glass": "Bardak",
+    "largeGlass": "Büyük bardak",
+    "bottle": "Şişe"
+  },
+  "containersTitle": "Kaplar",
+  "containerName": "Ad",
+  "containerAmount": "Hacim (ml)",
+  "containerDefault": "Varsayılan kap",
+  "containerAdd": "Kap ekle",
+  "containerNew": "Yeni kap",
+  "containerSaved": "Kaplar kaydedildi",
+  "goal": {
+    "title": "Günlük hedef",
+    "recommended": "Önerilen",
+    "yours": "Senin hedefin",
+    "save": "Hedefi kaydet",
+    "saved": "Hedef kaydedildi",
+    "breakdown": {
+      "base": "Temel, içeceklerden",
+      "pregnancy": "Gebelik",
+      "breastfeeding": "Emzirme",
+      "exercise": "Egzersiz"
+    },
+    "midpoint": "Cinsiyet belirtilmediği için iki değerin orta noktası kullanıldı.",
+    "heatNote": "Sıcak havada ve çok terlediğinde ihtiyacın artar; hedefini kendin yükseltebilirsin.",
+    "medicalNote": "Sıvı kısıtlaması gerektiren bir durumun varsa doktorunun önerisini kullan.",
+    "historyNote": "Yeni hedef bugünden başlar; geçmiş günler kendi hedefleriyle kalır.",
+    "sources": {
+      "R1": "EFSA 2010",
+      "R3": "ACSM 2007"
+    }
+  },
+  "chart": {
+    "title": "Bu hafta",
+    "goal": "Hedef {{value}}"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "goal": "Günlük hedef",
+    "containers": "Kaplar",
+    "reminder": "Hatırlatma",
+    "reminderOff": "Kapalı",
+    "reminderEvery": "{{value}} dk",
+    "reminderNote": "Hatırlatmalar yalnızca uygulama açıkken, uyanık olduğun saatlerde görünür."
+  },
+  "reminder": "Su içme zamanı",
+  "dial": "Su {{amount}} / {{goal}}.",
+  "quick": "Su +{{amount}}"
+}

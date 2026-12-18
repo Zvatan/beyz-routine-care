@@ -1,0 +1,68 @@
+{
+  "numbers": {
+    "bir": 1,
+    "iki": 2,
+    "üç": 3,
+    "dört": 4,
+    "beş": 5,
+    "altı": 6,
+    "yedi": 7,
+    "sekiz": 8,
+    "dokuz": 9,
+    "on": 10,
+    "yarım": 0.5
+  },
+  "half": "buçuk",
+  "days": {
+    "bugün": 0,
+    "yarın": 1,
+    "dün": -1
+  },
+  "dayPhrases": {
+    "öbür gün": 2,
+    "ertesi gün": 2
+  },
+  "weekdays": {
+    "pazartesi": 1,
+    "salı": 2,
+    "çarşamba": 3,
+    "perşembe": 4,
+    "cumartesi": 6,
+    "cuma": 5,
+    "pazar": 0
+  },
+  "weekdaySuffixes": ["", "ye", "ya", "e", "a", "de", "da", "te", "ta", "ki", "yi", "yı", "i", "ı", "günü"],
+  "months": {
+    "ocak": 1,
+    "şubat": 2,
+    "mart": 3,
+    "nisan": 4,
+    "mayıs": 5,
+    "haziran": 6,
+    "temmuz": 7,
+    "ağustos": 8,
+    "eylül": 9,
+    "ekim": 10,
+    "kasım": 11,
+    "aralık": 12
+  },
+  "monthSuffixes": ["", "da", "de", "ta", "te", "a", "e", "ta", "ında", "inde", "unda", "ünde"],
+  "partsOfDay": {
+    "öğleden sonra": 900,
+    "sabah": 540,
+    "öğlen": 720,
+    "öğle": 720,
+    "akşam": 1140,
+    "gece": 1320
+  },
+  "locative": ["da", "de", "ta", "te"],
+  "hourWord": "saat",
+  "units": {
+    "saat": 60,
+    "sa": 60,
+    "dakika": 1,
+    "dk": 1
+  },
+  "after": "sonra",
+  "before": "önce"
+}

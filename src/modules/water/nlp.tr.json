@@ -1,0 +1,19 @@
+{
+  "water": ["su", "suyu", "suyun"],
+  "units": {
+    "ml": 1,
+    "mililitre": 1,
+    "cc": 1,
+    "l": 1000,
+    "lt": 1000,
+    "litre": 1000,
+    "litrelik": 1000
+  },
+  "containers": {
+    "bardak": "glass",
+    "bardağı": "glass",
+    "şişe": "bottle",
+    "şişesi": "bottle"
+  },
+  "otherDrinks": ["çay", "kahve", "kahvesi", "kola", "enerji", "latte", "espresso"]
+}

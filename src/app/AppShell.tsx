@@ -10,6 +10,7 @@ import { ToastHost } from '../design/components/ToastHost'
 import { QuickAddSheet } from '../features/quick-add/QuickAddSheet'
 import { reportError } from './errorReporting'
 import { applyThemePreference } from '../design/theme'
+import { ModuleLightsProvider } from './ModuleLights'
 import { UpdatePrompt } from './UpdatePrompt'
 
 const TAB_ROOTS = new Set(['/', '/calendar', '/insights', '/profile'])
@@ -66,7 +67,7 @@ export function AppShell() {
   if (gated) return <Navigate to="/install" replace />
 
   return (
-    <>
+    <ModuleLightsProvider>
       <main>
         <TransitionOutlet />
       </main>
@@ -75,6 +76,6 @@ export function AppShell() {
       <ToastHost bottomOffset="calc(var(--tabbar-clearance) + 12px)" />
       <UpdatePrompt />
       <ScrollRestoration />
-    </>
+    </ModuleLightsProvider>
   )
 }

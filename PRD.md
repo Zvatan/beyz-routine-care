@@ -414,19 +414,19 @@ Kabul: 08:00 ve 20:00 programlı ilaç için 08:00'de "alındı" işaretlenince 
 
 ### M13 — Kafein takibi (+ X05)
 
-**İçecek kütüphanesi** (varsayılan değerler yaklaşık, düzenlenebilir; Faz 1'de USDA FoodData Central kayıtlarıyla
-kesinleştirilecek [R15]):
+**İçecek kütüphanesi** (varsayılan değerler kaynaklı ve düzenlenebilir; Faz 1'de birincil kaynaklarla kesinleşti [R15]).
+USDA FoodData Central SR Legacy değerleri 100 g başınadır; içeceklerde 100 g ≈ 100 ml alındı ve sonuç tam mg'ye yuvarlandı.
 
 | İçecek | Varsayılan porsiyon | Varsayılan kafein | Not |
 |---|---|---|---|
-| Türk kahvesi | 65 ml | 75 mg | Çalışmalar arasında geniş aralık (≈50–110 mg) [R15] |
-| Filtre kahve | 240 ml | 95 mg | ≈40 mg/100 ml |
-| Espresso (tek) | 30 ml | 63 mg | ≈212 mg/100 ml |
-| Americano / latte / cappuccino | shot sayısına göre | 63 mg × shot | |
-| Siyah çay (ince belli bardak) | 100 ml | 20–35 mg (varsayılan 25) | ≈20 mg/100 ml; demleme koyuluğuna göre artar |
-| Yeşil çay | 200 ml | 25 mg | ≈12 mg/100 ml |
-| Kola | 330 ml | 32 mg | Ürün etiketine göre değişir |
-| Enerji içeceği | 250 ml | 80 mg | Ürün etiketine göre değişir |
+| Türk kahvesi | 65 ml | 56 mg | 858 mg/L (HPLC, Türkiye'de satılan kahveler) [R15b]; telve, öğütme ve kahve miktarına göre değişir, kullanıcı düzenleyebilir |
+| Filtre kahve | 240 ml | 96 mg | 40 mg/100 g (FDC 171890) [R15a] |
+| Espresso (tek) | 30 ml | 64 mg | 212 mg/100 g (FDC 171891) [R15a] |
+| Americano / latte / cappuccino | shot sayısına göre | 64 mg × shot | Espresso değerinden [R15a] |
+| Siyah çay (ince belli bardak) | 100 ml | 20 mg | 20 mg/100 g (FDC 173227) [R15a]; Türk usulü koyu demlemede artar, kullanıcı düzenleyebilir |
+| Yeşil çay | 200 ml | 24 mg | 12 mg/100 g (FDC 171917) [R15a] |
+| Kola | 330 ml | 30 mg | 9 mg/100 g (FDC 174852) [R15a]; ürün etiketine göre değişir |
+| Enerji içeceği | 250 ml | 75 mg | 30 mg/100 g (FDC 171870) [R15a]; ürün etiketine göre değişir |
 
 **Hesaplar:**
 
@@ -698,7 +698,8 @@ Kabul: yedek → tüm verileri sil → geri yükle döngüsünden sonra tüm tab
 | R12 | Wittmann M ve ark. (2006). Social jetlag. *Chronobiol Int* 23(1–2):497–509 | Sosyal jetlag |
 | R13 | Institute of Medicine (2001). *Caffeine for the Sustainment of Mental Task Performance* (NBK223808) | Yarı ömür ≈5 saat (1,5–9,5) |
 | R14 | Bull FC ve ark. (2020). WHO 2020 guidelines on physical activity and sedentary behaviour. *Br J Sports Med* 54:1451–1462 | Haftalık egzersiz hedefi |
-| R15 | USDA FoodData Central (kafein değerleri) + Türk kahvesi kafein içeriği literatürü | İçecek kütüphanesi (Faz 1'de kesinleşecek) |
+| R15a | USDA ARS FoodData Central, SR Legacy (FDC 171890, 171891, 173227, 171917, 174852, 171870; API ile erişim 18.12.2026) | İçecek kütüphanesi: filtre kahve, espresso, çay, kola, enerji içeceği |
+| R15b | Hancı M, Bayram S, Karahan S, Kaya E, Bakırcı S (2013). Türk kahvesi ve Türkiye'de satılan bazı içeceklerdeki kafein miktarları. *Düzce Tıp Fakültesi Dergisi* 15(3):34–38 | Türk kahvesi 858 mg/L |
 | R16 | WebKit — "Add to Home Screen apps don't share storage with Safari" (bug 181849); "Updates to Storage Policy" (webkit.org) | Kurulum kapısı, kalıcılık |
 | R17 | WebKit bug 254545 — Wake Lock ana ekran uygulamalarında (iOS 18.4'te düzeltildi) | Pomodoro ekranı açık tutma |
 | R18 | Benjamini Y, Hochberg Y (1995). Controlling the false discovery rate. *J R Stat Soc B* 57(1):289–300 | Çoklu test düzeltmesi |

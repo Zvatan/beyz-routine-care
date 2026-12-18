@@ -32,6 +32,8 @@ export const routes: RouteObject[] = [
               { path: 'about', lazy: () => import('../features/profile/AboutScreen').then((m) => ({ Component: m.AboutScreen })) },
             ],
           },
+          // Module screens (lazy; ARCHITECTURE §5). Modules of later phases fall through to the placeholder below.
+          { path: 'm/water/*', lazy: () => import('../modules/water/routes').then((m) => ({ Component: m.Screen })) },
           { path: 'm/:moduleId/*', lazy: () => import('../features/modules/ModuleScreen').then((m) => ({ Component: m.ModuleScreen })) },
           // Development-only component gallery; dead code (and no chunk) in production builds
           ...(import.meta.env.DEV
