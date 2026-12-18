@@ -42,7 +42,7 @@ export function RouteError() {
 }
 
 /** For module areas rendered inside a screen (each module gets its own boundary — ARCHITECTURE §20). */
-export class ErrorBoundary extends Component<{ children: ReactNode; context?: string }, { failed: boolean }> {
+export class ErrorBoundary extends Component<{ children: ReactNode; context?: string; fallback?: ReactNode }, { failed: boolean }> {
   state = { failed: false }
 
   static getDerivedStateFromError() {
@@ -54,6 +54,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; context?: st
   }
 
   render() {
-    return this.state.failed ? <ErrorMessage /> : this.props.children
+    if (!this.state.failed) return this.props.children
+    return this.props.fallback ?? <ErrorMessage />
   }
 }

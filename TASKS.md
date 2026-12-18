@@ -163,19 +163,19 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
   (`ChartFrame`, tembel `TimeSeriesChart`, `theme.ts`) ve `design/sortable` (`SortableList`, `SortableItem`, `moveItem`).
 - [ ] F1-02 Onboarding (M01): adımlar, modül seçimi hazır setleri, atlanabilir alanlar, Profil'den düzenleme.
 - [x] F1-03 Su alan mantığı: `computeWaterGoal` + kaynak dökümü + hedef geçmişi + testler.
-- [ ] F1-04 Su modülü (M07): kayıt, bardaklar, modül ekranı, grafik, widget'lar, hızlı eylemler, NLP eşleştiricileri, hatırlatma sağlayıcısı.
+- [x] F1-04 Su modülü (M07): kayıt, bardaklar, modül ekranı, grafik, widget'lar, hızlı eylemler, NLP eşleştiricileri, hatırlatma sağlayıcısı.
 - [x] F1-05 Uyku alan mantığı: süre, uyanış gününe atama, uyanıklık, çakışma, dairesel düzen, sosyal jetlag + testler.
-- [ ] F1-06 Uyku modülü (M08): elle kayıt, Uyuyorum/Uyandım, ekran, grafik, widget, NLP.
-- [ ] F1-07 Ruh hali ve enerji (M10): ölçek seçici, duygular/bağlamlar, ekran, haftalık grafik, widget, NLP.
-- [~] F1-08 Kafein alan mantığı: kalan miktar, son kahve saati + testler; içecek kütüphanesi değerlerini USDA FoodData Central ve Türk kahvesi literatürüyle kesinleştir (PRD R15 güncellenir).
-- [ ] F1-09 Kafein modülü (M13 + X05): kayıt, içecek yönetimi, eğri grafiği, widget, NLP.
-- [ ] F1-10 Ritim Kadranı: geometri, saat işaretleri, şimdi ibresi, uyku ve kafein katmanları, su merkezi (dokun / uzun bas), erişilebilir özet, ilk açılış animasyonu, azaltılmış hareket. **Skill:** frontend-design.
-- [ ] F1-11 Bugün ekranı (M02): başlık, öne çıkan kart (X04 temel), widget ızgarası S/M/L, düzenleme modu, düzen kalıcılığı.
-- [ ] F1-12 Hızlı Ekle paneli: doğal dil alanı, çip önizlemesi, hızlı eylemler, son kullanılanlar, geri al.
-- [ ] F1-13 `core/nlp`: normalleştirme, Türkçe ek ayırma, tarih/saat ifadeleri, eşleştirici çerçevesi + ≥40 cümlelik test seti.
-- [ ] F1-14 Zaman çizelgesi (X03): sağlayıcı birleştirme, kaydırarak sil + geri al, düzenleme, süzme.
-- [ ] F1-15 Check-in (X01): sabah ve akşam akışı, yarıda kalma / devam.
-- [ ] F1-16 Hatırlatma motoru: oluşumlar, zamanı gelen / kaçırılan, üst bant, sessiz saatler, içeriği gizle; su ve check-in sağlayıcıları.
+- [x] F1-06 Uyku modülü (M08): elle kayıt, Uyuyorum/Uyandım, ekran, grafik, widget, NLP.
+- [x] F1-07 Ruh hali ve enerji (M10): ölçek seçici, duygular/bağlamlar, ekran, haftalık grafik, widget, NLP.
+- [x] F1-08 Kafein alan mantığı: kalan miktar, son kahve saati + testler; içecek kütüphanesi değerlerini USDA FoodData Central ve Türk kahvesi literatürüyle kesinleştir (PRD R15 güncellenir).
+- [x] F1-09 Kafein modülü (M13 + X05): kayıt, içecek yönetimi, eğri grafiği, widget, NLP.
+- [x] F1-10 Ritim Kadranı: geometri, saat işaretleri, şimdi ibresi, uyku ve kafein katmanları, su merkezi (dokun / uzun bas), erişilebilir özet, ilk açılış animasyonu, azaltılmış hareket. **Skill:** frontend-design.
+- [x] F1-11 Bugün ekranı (M02): başlık, öne çıkan kart (X04 temel), widget ızgarası S/M/L, düzenleme modu, düzen kalıcılığı.
+- [x] F1-12 Hızlı Ekle paneli: doğal dil alanı, çip önizlemesi, hızlı eylemler, son kullanılanlar, geri al.
+- [x] F1-13 `core/nlp`: normalleştirme, Türkçe ek ayırma, tarih/saat ifadeleri, eşleştirici çerçevesi + ≥40 cümlelik test seti.
+- [x] F1-14 Zaman çizelgesi (X03): sağlayıcı birleştirme, kaydırarak sil + geri al, düzenleme, süzme.
+- [x] F1-15 Check-in (X01): sabah ve akşam akışı, yarıda kalma / devam.
+- [x] F1-16 Hatırlatma motoru: oluşumlar, zamanı gelen / kaçırılan, üst bant, sessiz saatler, içeriği gizle; su ve check-in sağlayıcıları.
 - [ ] F1-17 Temel grafikler (M20): su/kafein çubuk, uyku süresi, ruh hali haftası, dönem seçici, tablo alternatifi.
 - [ ] F1-18 Profil: bilgileri düzenle, görünüm, gün başlangıcı, Kaynaklar sayfası (R1–R21).
 - [ ] F1-19 **Faz kapısı** → v0.2.0 (iPhone'da bir günlük gerçek kullanım dahil).

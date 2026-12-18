@@ -70,9 +70,38 @@
     "setupBackup": "İlk yedeğini al",
     "setupBackupHint": "Şifreli dosya, iCloud Drive'a kaydedilir",
     "stepDone": "Tamamlandı",
-    "yourModules": "Modüllerin",
-    "moduleSoon": "Ekranı hazırlanıyor",
-    "allSet": "Hazırsın. Seçtiğin modüllerin kayıt ekranları geldikçe burada görünecek."
+    "dialDetails": "Günün akışı",
+    "dialWaterAdd": "{{action}}. Miktar seçmek için basılı tut.",
+    "dialWaterOf": "/ {{goal}}",
+    "cardsTitle": "Kartların",
+    "edit": "Düzenle",
+    "done": "Bitti",
+    "addCard": "Kart ekle",
+    "removeCard": "{{name}} kartını kaldır",
+    "cardRemoved": "{{name}} kartı kaldırıldı",
+    "cardAdded": "{{name}} kartı eklendi",
+    "size": "Boyut",
+    "sizes": {
+      "S": "Küçük",
+      "M": "Geniş",
+      "L": "Büyük"
+    },
+    "dragHint": "Sırayı değiştirmek için tutamaktan tutup sürükle.",
+    "catalogEmpty": "Eklenecek başka kart yok.",
+    "preparing": "Hazırlanan modüller",
+    "featured": {
+      "morningTitle": "Sabah check-in",
+      "morningBody": "Uykun, enerjin ve günün niyeti. Yarım dakika sürer.",
+      "eveningTitle": "Akşam check-in",
+      "eveningBody": "Ruh halin, enerjin ve bir şükran notu.",
+      "start": "Başla",
+      "resume": "Devam et",
+      "bedtimeTitle": "Yatma saatine {{duration}}",
+      "bedtimeBody": "Yattığında Uyuyorum'a dokunursan uykun kendiliğinden kaydedilir.",
+      "bedtimeAction": "Uyuyorum"
+    },
+    "cardFailed": "Bu kart şu an açılamadı. Sorun sürerse uygulamayı yeniden başlat.",
+    "noCardsEdit": "Burada kart yok. Eklemek için Düzenle'ye dokun."
   },
   "calendar": {
     "title": "Takvim",
@@ -115,7 +144,6 @@
   },
   "quickAdd": {
     "title": "Hızlı ekle",
-    "intro": "Yakında buraya cümleyle yazacaksın; uygulama ne demek istediğini anlayıp doğru yere kaydedecek.",
     "examplesTitle": "Böyle yazabileceksin",
     "examples": {
       "water": "2 bardak su",
@@ -124,7 +152,16 @@
       "mood": "Ruh halim 4, biraz yorgunum",
       "planner": "Yarın 10'da diş hekimi"
     },
-    "comingSoon": "Hızlı ekleme, su ve uyku kayıtlarıyla birlikte açılacak."
+    "placeholder": "Ne eklemek istersin?",
+    "inputLabel": "Doğal dille ekle",
+    "save": "Kaydet",
+    "preview": "Şunu kaydedeceğim",
+    "alternatives": "Ya da",
+    "notUnderstood": "Bunu henüz anlayamadım. Aşağıdaki gibi yazabilir ya da bir kısayola dokunabilirsin.",
+    "taskLater": "Tarihli görev eklemek 2. aşamada geliyor.",
+    "actions": "Kısayollar",
+    "noModules": "Modüllerini seçtiğinde kısayollar burada görünür.",
+    "chooseModules": "Modülleri seç"
   },
   "profile": {
     "title": "Profil",
@@ -211,7 +248,40 @@
   "reminders": {
     "title": "Hatırlatmalar",
     "honestNote": "Hatırlatmalar yalnızca uygulama açıkken görünür. Uygulama kapalıyken bildirim gelmez.",
-    "comingSoon": "Hatırlatma kategorileri ve sessiz saatler ilgili modüllerle birlikte gelir."
+    "banner": {
+      "generic": "Bir hatırlatman var",
+      "open": "Aç",
+      "snooze": "15 dk ertele",
+      "dismiss": "Kapat",
+      "snoozed": "15 dakika sonra yeniden gösterilecek"
+    },
+    "missedTitle": "Kaçırılan hatırlatmalar",
+    "missedAt": "{{time}}",
+    "missedDismiss": "Tamam",
+    "categoriesTitle": "Türler",
+    "categoriesHint": "Yalnızca açık modüllerin hatırlatmaları listelenir.",
+    "categories": {
+      "meds": "İlaçlar",
+      "water": "Su",
+      "routines": "Rutinler",
+      "habits": "Alışkanlıklar",
+      "tasks": "Görevler",
+      "checkins": "Check-in",
+      "backup": "Yedek",
+      "recommendations": "Öneriler"
+    },
+    "hideContent": "İçeriği gizle",
+    "hideContentHint": "Açıkken üst bantta yalnızca \"Bir hatırlatman var\" yazar; ayrıntı uygulamada görünür.",
+    "quietTitle": "Sessiz saatler",
+    "quietStart": "Başlangıç",
+    "quietEnd": "Bitiş",
+    "quietHint": "Bu saatlerde bant gösterilmez; zamanı geçenler Kaçırılanlar'a düşer.",
+    "checkinMorning": "Sabah check-in zamanı",
+    "checkinEvening": "Akşam check-in zamanı",
+    "checkinWindows": "Check-in aralıkları",
+    "checkinWindowsHint": "Sabah check-in'i gün başından sabah bitişine, akşamki akşam başlangıcından gün sonuna kadar önerilir.",
+    "checkinMorningEnd": "Sabah bitişi",
+    "checkinEveningStart": "Akşam başlangıcı"
   },
   "data": {
     "title": "Veri ve yedekleme",
@@ -326,5 +396,30 @@
   "week": {
     "title": "Bu hafta",
     "day": "Gün"
+  },
+  "timeline": {
+    "title": "Günün akışı",
+    "empty": "Bugün henüz kayıt yok. Hızlı Ekle'den ya da kartlardan ekleyebilirsin.",
+    "all": "Tümü",
+    "filterLabel": "Modüle göre süz",
+    "delete": "Sil",
+    "deleteLabel": "{{title}} kaydını sil",
+    "deleted": "{{title}} silindi",
+    "hour": "{{hour}}:00"
+  },
+  "checkin": {
+    "morning": "Sabah check-in",
+    "evening": "Akşam check-in",
+    "progress": "{{total}} adımdan {{current}}.",
+    "close": "Kapat",
+    "next": "İleri",
+    "skip": "Atla",
+    "doneTitle": "Bitti, teşekkürler",
+    "doneBody": "Kaydettiklerin günün akışında.",
+    "intention": "Bugünün niyeti ne?",
+    "intentionHint": "Tek satır yeter. Akşam hatırlarsın.",
+    "gratitude": "Bugün neye minnettarsın?",
+    "gratitudeHint": "İsteğe bağlı, yalnızca sende kalır.",
+    "noSteps": "Bu check-in için açık modül yok. Niyetini yazabilirsin."
   }
 }

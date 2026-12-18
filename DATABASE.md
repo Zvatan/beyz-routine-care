@@ -103,7 +103,7 @@ Tüm tablolar v1'de tanımlanır (modül sonradan açılsa da şema değişmez);
 | `settings` | `id: 'settings'`, `theme` (`system\|light\|dark`), `dayStartMinutes` (240), `weekStartsOn` (1), `locale` (`tr`), `hideNotificationContent` (true), `quietHours` `{start,end}`, `reminderCategories` `{meds,water,routines,habits,tasks,checkins,backup,recommendations}`, `backupReminderDays` (7), `checkin` `{morningEnd:'12:00', eveningStart:'18:00'}`, `weeklyReview` `{weekday:0, time:'18:00'}`, `caffeine` `{halfLifeHours:5, dailyLimitMg:400, cutoffHoursBeforeBed:8.8}`, `water` `{reminderIntervalMin, defaultContainerId, autoExerciseBonus:true}`, `body` `{hideNumbers:false}` | Tekil kayıt |
 | `profile` | `id: 'profile'`, `displayName?`, `birthDate?`, `gender?` (`female\|male\|other\|unspecified`), `heightCm?`, `activityLevel?` (`sedentary\|light\|moderate\|high`), `usualSleep?` `{bedtime, wake}`, `work?` `{days[], start, end} \| 'irregular'`, `personalGoals[]`, `specialStatus` (`none\|pregnant\|breastfeeding`) | Tekil kayıt; tüm alanlar isteğe bağlı |
 | `modules` | `id` (ModuleId), `enabled`, `enabledAt?`, `config` (modüle özel JSON) | Döngü onboarding bilgisi `cycle.config` içinde: `{lastPeriodStart, avgPeriodLength, avgCycleLength, regularity, hormonalContraception}` |
-| `dashboardLayouts` | `id` (`default`; ileride `morning\|day\|evening`), `widgets[]` `{instanceId, widgetType, moduleId, size: 'S'\|'M'\|'L'}` | Dizi sırası = görünüm sırası |
+| `dashboardLayouts` | `id` (`default`; ileride `morning\|day\|evening`), `widgets[]` `{instanceId, widgetType, moduleId, size: 'S'\|'M'\|'L'}`, `placedModules?[]` | Dizi sırası = görünüm sırası. Kapalı modülün widget'ı kayıtta kalır ama gösterilmez (modül yeniden açılınca geri gelir). `placedModules`: varsayılan widget'ı bir kez yerleştirilmiş modüller; yeni açılan modülün widget'ı bir kez sona eklenir, kullanıcı kaldırırsa geri gelmez |
 | `errorLog` | `seq`, `at`, `message`, `stack?`, `context?` | En fazla 200 kayıt; yedeğe girmez |
 
 ### 3.2 Bugün ve ortak
@@ -111,7 +111,7 @@ Tüm tablolar v1'de tanımlanır (modül sonradan açılsa da şema değişmez);
 | Tablo | Alanlar | Not |
 |---|---|---|
 | `dayFlags` | `dayKey` (tekil), `hardDay`, `sick`, `restDay`, `note?` | Zor gün modu (X10) |
-| `checkins` | `kind` (`morning\|evening`), `dayKey`, `startedAt`, `completedAt?`, `steps` `{sleepSessionId?, moodEntryId?, intention?, priorityTaskIds?, gratitude?, summaryJournalId?, tomorrowTaskId?}` | Yarıda kalan check-in devam eder |
+| `checkins` | `kind` (`morning\|evening`), `dayKey`, `startedAt`, `completedAt?`, `steps` `{sleepSessionId?, moodEntryId?, intention?, priorityTaskIds?, gratitude?, summaryJournalId?, tomorrowTaskId?}`, `passedSteps?[]` (geçilen veya atlanan adım kimlikleri) | Yarıda kalan check-in, `passedSteps` dışındaki ilk adımdan devam eder |
 | `reminderStates` | `id` = `moduleId:refId:scheduledAt`, `moduleId`, `refId`, `scheduledAt`, `status` (`shown\|done\|dismissed\|snoozed`), `snoozeUntil?` | Oluşumlar saklanmaz, hesaplanır; yalnızca durumları saklanır |
 
 ### 3.3 Sağlık modülleri

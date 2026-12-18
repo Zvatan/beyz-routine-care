@@ -79,7 +79,7 @@ export function DevGallery() {
       </ChartFrame>
 
       <section className="flex flex-col gap-2">
-        <SectionTitle>{t('today.yourModules')}</SectionTitle>
+        <SectionTitle>{t('today.cardsTitle')}</SectionTitle>
         <SortableList ids={order} itemLabel={label} onReorder={setOrder}>
           <ul className="flex flex-col gap-2">
             {order.map((id, index) => {

@@ -349,6 +349,15 @@
   font-size: 4.1cqw;
   line-height: 1.25;
 }
+/* Water amount in the centre vessel and the count badge on clustered dial markers */
+@utility text-dial-value {
+  font-size: 8.6cqw;
+  line-height: 1;
+}
+@utility text-dial-badge {
+  font-size: 3.4cqw;
+  line-height: 1;
+}
 
 /* Reduced motion (§8): position/scale animations become a short fade; CSS transitions shortened */
 @media (prefers-reduced-motion: reduce) {

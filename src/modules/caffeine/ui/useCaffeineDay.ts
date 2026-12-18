@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect } from 'react'
 import { db } from '../../../core/db/db'
 import { useSettings } from '../../../core/hooks/useToday'
 import { dayKeyToDate, parseClock, type DayKey } from '../../../core/time'
@@ -17,8 +18,11 @@ export function bedtimeAt(dayKey: DayKey, bedtime: string, dayStartMinutes: numb
 /** Everything the caffeine screens show for one day, computed from the logs (X05). */
 export function useCaffeineDay(dayKey: DayKey, now: number) {
   const settings = useSettings()
+  // Seeding writes, and live queries are read-only: seed outside, the query below picks the rows up
+  useEffect(() => {
+    void ensureDrinks(db)
+  }, [])
   const data = useLiveQuery(async () => {
-    await ensureDrinks(db)
     const [logs, drinks, profile] = await Promise.all([dayLogs(db, dayKey), listDrinks(db), db.profile.get('profile')])
     return { logs, drinks, bedtime: profile?.usualSleep?.bedtime ?? '23:00', pregnant: profile?.specialStatus === 'pregnant' }
   }, [dayKey])

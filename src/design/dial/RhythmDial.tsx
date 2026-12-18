@@ -1,8 +1,11 @@
-import { Moon, Sun } from 'lucide-react'
-import { memo, type CSSProperties, type ReactNode } from 'react'
+import { Moon, Plus, Sun } from 'lucide-react'
+import { memo, useMemo, type CSSProperties, type ReactNode } from 'react'
+import type { DialMarkerKind } from '../../core/modules/types'
+import { VesselShape } from '../components/WaterVessel'
 import { cx } from '../cx'
 import { petalPath } from '../shapes'
 import { minutesToDegrees, polar } from './geometry'
+import { clusterMarkers, type DialMarker } from './markers'
 import { isDaytime, petalColor, petalOrder, petalState } from './petals'
 
 /** Geometry is drawn on a D-unit square with an 8-unit margin for the now marker (DESIGN_SYSTEM §6.1). */
@@ -12,6 +15,7 @@ const C = D / 2
 const R_CENTER = 0.19 * D
 const R_PETAL_IN = 0.215 * D
 const R_PETAL_OUT = 0.4 * D
+const R_MARK = 0.37 * D
 const R_LABEL = 0.465 * D
 const MARKER_R = 11
 const LABEL_HOURS = [0, 6, 12, 18] as const
@@ -20,6 +24,8 @@ const LABEL_CLEARANCE = 12
 
 const PETAL = petalPath(R_PETAL_IN, R_PETAL_OUT, 2.5, 11.5)
 const PETAL_NOW = petalPath(R_PETAL_IN, R_PETAL_OUT + 7, 2.5, 12.5)
+/** A slept hour: the petal closes to 60 % of its length (§6.1 "Uyku") */
+const PETAL_SLEPT = petalPath(R_PETAL_IN, R_PETAL_IN + 0.6 * (R_PETAL_OUT - R_PETAL_IN), 2.5, 9)
 
 interface RhythmDialProps {
   /** Clock minutes since midnight */
@@ -29,27 +35,100 @@ interface RhythmDialProps {
   label: string
   /** Play the once-a-day bloom (§6.3) */
   bloom?: boolean
-  /** Centre content (Phase 1: water vessel; until then the time) */
+  /** Hours slept as a bit mask (`hoursToMask`): their petals close */
+  sleptMask?: number
+  /** Events on the petals (caffeine; later meds, routines, timed tasks) */
+  markers?: readonly DialMarker[]
+  /** Water share of the goal when the water module is on (the centre becomes a vessel); null keeps the daisy heart */
+  waterLevel?: number | null
+  /** Tap on the flower: the day's timeline (§6.2). Pointer-only; the list under the dial is the accessible equivalent. */
+  onFlowerTap?: () => void
+  /** Tap on a closed (slept) petal */
+  onSleepTap?: () => void
+  /** Centre content: the time, or the water amount and its button */
   children?: ReactNode
 }
 
 /**
  * 24 petals, one per hour, in the sky colour of that hour. Hours behind are in full colour, the hour being lived
- * is a little longer, hours ahead rest faintly. Memoised on the hour: nothing here changes within an hour.
+ * is a little longer, hours ahead rest faintly, slept hours close. Memoised: nothing here changes within an hour.
  */
-const Petals = memo(function Petals({ hourStart, dayStartMinutes, bloom }: { hourStart: number; dayStartMinutes: number; bloom: boolean }) {
+const Petals = memo(function Petals({
+  hourStart,
+  dayStartMinutes,
+  bloom,
+  sleptMask,
+  onSleepTap,
+}: {
+  hourStart: number
+  dayStartMinutes: number
+  bloom: boolean
+  sleptMask: number
+  onSleepTap?: () => void
+}) {
   return (
     <g>
       {Array.from({ length: 24 }, (_, h) => {
+        const slept = (sleptMask & (1 << h)) !== 0
         const state = petalState(h, hourStart, dayStartMinutes)
-        const style = { fill: petalColor(h), '--i': petalOrder(h, dayStartMinutes) } as CSSProperties
+        const style = { fill: slept ? 'var(--c-lavender-ink)' : petalColor(h), '--i': petalOrder(h, dayStartMinutes) } as CSSProperties
         return (
-          <g key={h} transform={`rotate(${h * 15 + 7.5})`}>
+          <g
+            key={h}
+            transform={`rotate(${h * 15 + 7.5})`}
+            onClick={
+              slept && onSleepTap
+                ? (e) => {
+                    e.stopPropagation()
+                    onSleepTap()
+                  }
+                : undefined
+            }
+          >
             <path
-              d={state === 'now' ? PETAL_NOW : PETAL}
-              className={cx('petal', state === 'rest' && 'petal-rest', bloom && 'petal-bloom')}
+              d={slept ? PETAL_SLEPT : state === 'now' ? PETAL_NOW : PETAL}
+              className={cx('petal', !slept && state === 'rest' && 'petal-rest', bloom && 'petal-bloom')}
               style={style}
             />
+          </g>
+        )
+      })}
+    </g>
+  )
+})
+
+/** One event shape on a `surface` disc (§6.1 "Olay işaretleri"); ≥ 8 units, coloured with the family ink. */
+function MarkerShape({ kind }: { kind: DialMarkerKind }) {
+  switch (kind) {
+    case 'caffeine':
+      return <path d="M 0 -4.6 L 4.4 3.2 L -4.4 3.2 Z" className="fill-sand-ink" strokeLinejoin="round" />
+    case 'med':
+      return <circle r={3.6} className="fill-none stroke-sage-ink" strokeWidth={2} />
+    case 'routine':
+      return <rect x={-4} y={-4} width={8} height={8} rx={2.5} className="fill-sage-ink" />
+    case 'task':
+      return <rect x={-3.5} y={-3.5} width={7} height={7} rx={1} className="fill-ink" />
+  }
+}
+
+const Markers = memo(function Markers({ markers }: { markers: readonly DialMarker[] }) {
+  const clusters = useMemo(() => clusterMarkers(markers), [markers])
+  return (
+    <g>
+      {clusters.map((m) => {
+        const p = polar(0, R_MARK, minutesToDegrees(m.minutes))
+        return (
+          <g key={`${m.minutes}-${m.kind}`} transform={`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)})`}>
+            <circle r={8} className="fill-surface" />
+            <MarkerShape kind={m.kind} />
+            {m.count > 1 && (
+              <g transform="translate(7.5 -7.5)">
+                <circle r={6.5} className="fill-ink" />
+                <text textAnchor="middle" dominantBaseline="central" className="fill-surface font-rounded text-dial-badge font-bold tabular">
+                  {m.count}
+                </text>
+              </g>
+            )}
           </g>
         )
       })}
@@ -91,21 +170,51 @@ function NowAndLabels({ minutes }: { minutes: number }) {
   )
 }
 
-/** Gün Çiçeği — the Ritim Kadranı's face and the app's signature (DESIGN_SYSTEM §6). Data layers arrive with modules. */
-export function RhythmDial({ minutes, dayStartMinutes, label, bloom = false, children }: RhythmDialProps) {
+const NO_MARKERS: readonly DialMarker[] = []
+
+/** Gün Çiçeği — the Ritim Kadranı's face and the app's signature (DESIGN_SYSTEM §6). */
+export function RhythmDial({
+  minutes,
+  dayStartMinutes,
+  label,
+  bloom = false,
+  sleptMask = 0,
+  markers = NO_MARKERS,
+  waterLevel = null,
+  onFlowerTap,
+  onSleepTap,
+  children,
+}: RhythmDialProps) {
   return (
     <div className="@container relative mx-auto aspect-square w-[min(312px,calc(100vw-48px))]">
-      <svg viewBox={`${-PAD} ${-PAD} ${D + 2 * PAD} ${D + 2 * PAD}`} role="img" aria-label={label} className="absolute inset-0 size-full">
+      <svg
+        viewBox={`${-PAD} ${-PAD} ${D + 2 * PAD} ${D + 2 * PAD}`}
+        role="img"
+        aria-label={label}
+        onClick={onFlowerTap}
+        className={cx('absolute inset-0 size-full', onFlowerTap && 'cursor-pointer')}
+      >
         <g transform={`translate(${C} ${C})`}>
-          <Petals hourStart={Math.floor(minutes / 60) * 60} dayStartMinutes={dayStartMinutes} bloom={bloom} />
-          {/* The daisy's heart */}
-          <circle r={R_CENTER} className="fill-sun-fill" />
+          <Petals hourStart={Math.floor(minutes / 60) * 60} dayStartMinutes={dayStartMinutes} bloom={bloom} sleptMask={sleptMask} onSleepTap={onSleepTap} />
+          <Markers markers={markers} />
+          {waterLevel === null ? (
+            // The daisy's heart
+            <circle r={R_CENTER} className="fill-sun-fill" />
+          ) : (
+            <>
+              <VesselShape cx={0} cy={0} r={R_CENTER} level={waterLevel} clipId="dial-water" rise={bloom} />
+              {waterLevel > 1 && (
+                <g transform={`translate(${(R_CENTER * 0.72).toFixed(2)} ${(-R_CENTER * 0.72).toFixed(2)})`}>
+                  <circle r={10} className="fill-sky-ink" />
+                  <Plus x={-7} y={-7} size={14} strokeWidth={3} className="text-surface" />
+                </g>
+              )}
+            </>
+          )}
           <NowAndLabels minutes={minutes} />
         </g>
       </svg>
-      <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-center">
-        {children}
-      </div>
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">{children}</div>
     </div>
   )
 }

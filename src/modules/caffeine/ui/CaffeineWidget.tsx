@@ -30,9 +30,9 @@ export default function CaffeineWidget({ size, dayKey }: WidgetProps) {
   return (
     <WidgetCard family="sand" icon={Coffee} title={t('title')} to="/m/caffeine" size={size}>
       <div className="flex flex-1 flex-col justify-between gap-2">
-        <p className="flex items-baseline gap-1.5">
-          <span className="font-display text-num-display-m text-ink">{t('mg', { value: day?.total ?? 0 })}</span>
-          <span className="text-footnote text-ink-2">{t('ofLimit', { limit: day?.limit ?? 400 })}</span>
+        <p className="flex flex-wrap items-baseline gap-x-1.5">
+          <span className="whitespace-nowrap font-display text-num-display-m text-ink">{t('mg', { value: day?.total ?? 0 })}</span>
+          <span className="whitespace-nowrap text-footnote text-ink-2">{t('ofLimit', { limit: day?.limit ?? 400 })}</span>
         </p>
         {day && (
           <p className="text-footnote text-ink-2">

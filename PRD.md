@@ -150,6 +150,8 @@ Bu yüzden:
 | Görünme aralığı (varsayılan) | Gün başlangıcı – 12:00 | 18:00 – gün sonu |
 | Adımlar | Uyku (alışkanlık saatleriyle önceden dolu) → enerji (1–5) → ruh hali (isteğe bağlı) → günün niyeti (tek satır) → bugünün 3 önceliği → bugün alınacak ilaçlar | Ruh hali + enerji → günün özeti (günlüğe yazılır) → şükran (isteğe bağlı) → yarının tek önceliği (görev olur) → işaretlenmemiş alışkanlıklar |
 | Kural | Her adım atlanabilir; hedef süre ≤ 30 sn; yalnızca etkin modüllerin adımları görünür | Aynı |
+| Hatırlatma (uygulama açıkken) | Alışılmış uyanma + 30 dk (sabah aralığı içinde kalırsa) | Alışılmış yatış − 90 dk, en erken akşam aralığının başı |
+| Faz 1 kapsamı | Uyku → enerji → ruh hali → niyet (öncelikler F2, ilaçlar F3) | Ruh hali + enerji → şükran (özet günlüğü, yarının önceliği ve alışkanlıklar ilgili fazlarda) |
 
 Kabul: check-in yarıda bırakılırsa girilen adımlar kaydedilmiş olur; aynı gün tekrar açılınca kaldığı yerden devam eder.
 

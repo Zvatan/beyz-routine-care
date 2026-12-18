@@ -55,3 +55,25 @@ export const isDaytime = (clockMinutes: number) => {
   const h = Math.floor(clockMinutes / 60) % 24
   return h >= 6 && h < 19
 }
+
+const HOUR_MS = 3_600_000
+
+/**
+ * Clock hours (0–23) mostly slept — at least 30 minutes of that hour inside one of the intervals. These petals are
+ * drawn closed (DESIGN_SYSTEM §6.1 "Uyku").
+ */
+export function sleptHours(intervals: readonly { start: number; end: number }[]): Set<number> {
+  const minutes = new Map<number, number>()
+  for (const { start, end } of intervals) {
+    let t = start
+    while (t < end) {
+      const d = new Date(t)
+      const nextHour = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours() + 1).getTime()
+      const slice = Math.min(end, nextHour) - t
+      minutes.set(d.getHours(), (minutes.get(d.getHours()) ?? 0) + slice / 60_000)
+      t = Math.min(end, nextHour)
+      if (slice <= 0) t += HOUR_MS
+    }
+  }
+  return new Set([...minutes].filter(([, m]) => m >= 30).map(([h]) => h))
+}

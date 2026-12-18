@@ -133,6 +133,8 @@ export type WidgetSize = 'S' | 'M' | 'L'
 export interface DashboardLayoutRecord extends BaseRecord {
   id: 'default' | 'morning' | 'day' | 'evening'
   widgets: { instanceId: string; widgetType: string; moduleId: ModuleId | null; size: WidgetSize }[]
+  /** Modules whose default widget was placed once: a removed widget never comes back by itself */
+  placedModules?: ModuleId[]
 }
 
 /** Not a BaseRecord: append-only, auto-increment key, max 200 rows, never backed up. */
@@ -168,6 +170,8 @@ export interface CheckinRecord extends BaseRecord {
     summaryJournalId?: string
     tomorrowTaskId?: string
   }
+  /** Step ids passed or skipped: a check-in left halfway resumes at the first step not in here */
+  passedSteps?: string[]
 }
 
 export interface ReminderStateRecord extends BaseRecord {

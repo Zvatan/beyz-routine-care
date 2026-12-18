@@ -105,6 +105,12 @@
     animation-delay: calc(var(--stagger-petal) * var(--i, 0));
   }
 
+  /* After the petals, the water rises once (§6.3): starts as the last petals open, total ≤ 900 ms */
+  .water-rise {
+    animation: water-rise var(--duration-slow) --theme(--ease-spring) both;
+    animation-delay: calc(var(--stagger-petal) * 22);
+  }
+
   /* Quick Add flower (§7): one petal-turn on press — 8 petals, so 45° lands on the same shape */
   .bloom-spin {
     transition: transform var(--duration-base) --theme(--ease-spring);
@@ -118,7 +124,8 @@
     .page-pop {
       animation-name: page-fade;
     }
-    .petal-bloom {
+    .petal-bloom,
+    .water-rise {
       animation: none;
     }
     .group:active .bloom-spin {
@@ -141,6 +148,11 @@
 @keyframes page-fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes water-rise {
+  from {
+    transform: translateY(var(--water-empty));
   }
 }
 @keyframes petal-bloom {

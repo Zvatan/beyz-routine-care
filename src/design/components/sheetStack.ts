@@ -43,7 +43,20 @@ interface SheetHistoryState {
 
 const currentState = (): SheetHistoryState => (window.history.state as SheetHistoryState | null) ?? {}
 
+/**
+ * Pops are deferred by one task: a sheet that unmounts and mounts again at once (StrictMode's double effect, an
+ * immediate reopen) cancels its pending pop and keeps its entry, instead of racing an asynchronous history.back() —
+ * WebKit resolved that traversal past the re-pushed entry, which closed the freshly reopened sheet.
+ */
+const pendingPops = new Map<string, ReturnType<typeof setTimeout>>()
+
 export function pushSheetHistory(id: string) {
+  const pending = pendingPops.get(id)
+  if (pending !== undefined) {
+    clearTimeout(pending)
+    pendingPops.delete(id)
+    if (isSheetInHistory(id)) return
+  }
   const state = currentState()
   window.history.pushState({ ...state, __sheets: [...(state.__sheets ?? []), id] }, '')
 }
@@ -54,6 +67,12 @@ export function isSheetInHistory(id: string): boolean {
 
 /** Called when a sheet closes from the UI: drop its history entry if it is still the current one. */
 export function popSheetHistory(id: string) {
-  const sheets = currentState().__sheets ?? []
-  if (sheets[sheets.length - 1] === id) window.history.back()
+  pendingPops.set(
+    id,
+    setTimeout(() => {
+      pendingPops.delete(id)
+      const sheets = currentState().__sheets ?? []
+      if (sheets[sheets.length - 1] === id) window.history.back()
+    }, 0),
+  )
 }

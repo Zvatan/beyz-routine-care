@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HOUR_ANCHORS, isDaytime, petalColor, petalOrder, petalState } from './petals'
+import { HOUR_ANCHORS, isDaytime, petalColor, petalOrder, petalState, sleptHours } from './petals'
 
 describe('Gün Çiçeği petals', () => {
   it('anchors cover the whole day in order', () => {
@@ -48,5 +48,16 @@ describe('Gün Çiçeği petals', () => {
     expect(isDaytime(6 * 60)).toBe(true)
     expect(isDaytime(18 * 60 + 59)).toBe(true)
     expect(isDaytime(19 * 60)).toBe(false)
+  })
+})
+
+describe('sleptHours', () => {
+  const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).getTime()
+  it('closes the hours mostly slept, across midnight', () => {
+    // 23:40 → 07:10: 23 has only 20 min, 07 has 10 min
+    expect([...sleptHours([{ start: at(17, 23, 40), end: at(18, 7, 10) }])].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6])
+    expect([...sleptHours([{ start: at(17, 22, 30), end: at(18, 6, 30) }])].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 22, 23])
+    expect(sleptHours([{ start: at(18, 14, 0), end: at(18, 14, 20) }]).size).toBe(0)
+    expect(sleptHours([])).toEqual(new Set())
   })
 })

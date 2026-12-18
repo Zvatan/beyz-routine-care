@@ -7,7 +7,9 @@ import { isStandalone, requestPersistenceOnce, shouldShowInstallGate } from '../
 import { cx } from '../design/cx'
 import { TabBar } from '../design/components/TabBar'
 import { ToastHost } from '../design/components/ToastHost'
+import { CheckinSheet } from '../features/checkin/CheckinSheet'
 import { QuickAddSheet } from '../features/quick-add/QuickAddSheet'
+import { ReminderBanner } from '../features/reminders/ReminderBanner'
 import { reportError } from './errorReporting'
 import { applyThemePreference } from '../design/theme'
 import { ModuleLightsProvider } from './ModuleLights'
@@ -73,6 +75,8 @@ export function AppShell() {
       </main>
       <TabBar onQuickAdd={() => setQuickAddOpen(true)} />
       <QuickAddSheet open={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
+      <CheckinSheet />
+      <ReminderBanner />
       <ToastHost bottomOffset="calc(var(--tabbar-clearance) + 12px)" />
       <UpdatePrompt />
       <ScrollRestoration />
