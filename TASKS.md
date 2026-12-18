@@ -230,7 +230,7 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 | # | Adım (ROADMAP §5) | Sonuç |
 |---|---|---|
 | 1 | Görevler | ✅ F1-01…F1-18; F1-19 iPhone günü bekliyor |
-| 2 | lint · typecheck · test · build | ✅ yerelde; 213 test (26 dosya), kapsam %93,7 (eşikler ✅); CI push sonrası |
+| 2 | lint · typecheck · test · build | ✅ yerelde ve CI'da (`8bef4e7`, Actions yeşil, Pages yayını); 213 test (26 dosya), kapsam %93,7 |
 | 3 | Playwright duman testi (iPhone 15, WebKit, 393×659, üretim derlemesi) | ✅ aşağıdaki akışlar; açık + koyu; konsol hatası 0 |
 | 4 | Faz 0 regresyonu | ✅ kurulum kapısı, 5 sekme, Profil alt sayfaları, tema; yedek döngüsü otomatik testte |
 | 5 | Gerçek iPhone kontrol listesi | ⏳ kullanıcı (aşağıdaki liste + bir günlük kullanım) |
