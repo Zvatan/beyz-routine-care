@@ -205,7 +205,7 @@ export function RhythmDial({
               <VesselShape cx={0} cy={0} r={R_CENTER} level={waterLevel} clipId="dial-water" rise={bloom} />
               {waterLevel > 1 && (
                 <g transform={`translate(${(R_CENTER * 0.72).toFixed(2)} ${(-R_CENTER * 0.72).toFixed(2)})`}>
-                  <circle r={10} className="fill-sky-ink" />
+                  <circle r={10} strokeWidth={2} className="fill-sky-ink stroke-surface" />
                   <Plus x={-7} y={-7} size={14} strokeWidth={3} className="text-surface" />
                 </g>
               )}

@@ -13,6 +13,7 @@ import { SectionTitle } from '../../../design/components/SectionTitle'
 import { SegmentedControl } from '../../../design/components/SegmentedControl'
 import { toast } from '../../../design/components/toast'
 import { WaterVessel } from '../../../design/components/WaterVessel'
+import { cx } from '../../../design/cx'
 import { ICON_SIZE } from '../../../design/icon'
 import { addWater, dayLogs, goalFor, listContainers } from '../data/repo'
 import { NS } from '../i18n'
@@ -43,10 +44,12 @@ export function WaterScreen() {
     <Page title={t('title')} variant="sub" backLabel={tc('tabs.today')} backTo="/">
       <section className="flex flex-col items-center gap-4 rounded-lg bg-sky-fill px-4 pt-5 pb-4">
         <WaterVessel id="water-screen" level={goalMl ? ml / goalMl : 0} className="w-44" trackClass="fill-surface">
-          <span className="font-display text-num-display-l text-ink">{formatVolume(ml)}</span>
-          <span className="rounded-full bg-surface px-2.5 py-0.5 text-footnote font-semibold text-sky-ink">
-            {t('ofGoal', { goal: formatVolume(goalMl) })}
-          </span>
+          {(over) => (
+            <>
+              <span className={cx('font-display text-num-display-l', over ? 'text-surface' : 'text-ink')}>{formatVolume(ml)}</span>
+              <span className="rounded-full bg-surface px-2.5 py-0.5 text-footnote font-semibold text-sky-ink">{t('ofGoal', { goal: formatVolume(goalMl) })}</span>
+            </>
+          )}
         </WaterVessel>
         <p className="text-callout font-semibold text-sky-ink">{left > 0 ? t('left', { amount: formatVolume(left) }) : t('goalReached')}</p>
         <div className="flex w-full flex-wrap justify-center gap-2">

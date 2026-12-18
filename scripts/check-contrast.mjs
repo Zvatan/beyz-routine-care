@@ -61,6 +61,8 @@ const PAIRS = [
   ['bg', 'ink', TEXT, 'toast text'],
   ['accent-fill', 'ink', TEXT, 'toast action'],
   ['on-period', 'period', TEXT, 'logged period day'],
+  ['surface', 'ink', TEXT, 'count badge on clustered dial markers'],
+  ['surface', 'sky-ink', TEXT, 'water amount under the water, over-goal badge'],
   ...FAMILIES.flatMap((f) => [
     [`${f}-ink`, `${f}-fill`, TEXT, 'text / progress arc on pastel'],
     ['ink', `${f}-fill`, TEXT],

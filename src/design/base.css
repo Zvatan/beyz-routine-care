@@ -110,6 +110,11 @@
     animation: water-rise var(--duration-slow) --theme(--ease-spring) both;
     animation-delay: calc(var(--stagger-petal) * 22);
   }
+  /* The text layer under the water rises with it */
+  .water-rise-clip {
+    animation: water-rise-clip var(--duration-slow) --theme(--ease-spring) both;
+    animation-delay: calc(var(--stagger-petal) * 22);
+  }
 
   /* Quick Add flower (§7): one petal-turn on press — 8 petals, so 45° lands on the same shape */
   .bloom-spin {
@@ -125,7 +130,8 @@
       animation-name: page-fade;
     }
     .petal-bloom,
-    .water-rise {
+    .water-rise,
+    .water-rise-clip {
       animation: none;
     }
     .group:active .bloom-spin {
@@ -148,6 +154,11 @@
 @keyframes page-fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes water-rise-clip {
+  from {
+    clip-path: inset(100% 0 0 0);
   }
 }
 @keyframes water-rise {

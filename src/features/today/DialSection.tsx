@@ -5,6 +5,8 @@ import { formatDuration, formatPercent, formatTime, formatVolume } from '../../c
 import { openModuleSheet, useModuleLights } from '../../core/modules/lights'
 import type { WriteResult } from '../../core/nlp/types'
 import { toast } from '../../design/components/toast'
+import { LiquidText } from '../../design/components/WaterVessel'
+import { cx } from '../../design/cx'
 import { dayElapsed, MINUTES_PER_DAY } from '../../design/dial/geometry'
 import { RhythmDial } from '../../design/dial/RhythmDial'
 import type { DialLayers } from './useDayLayers'
@@ -19,7 +21,7 @@ function report(t: (k: 'common.undo') => string, result: WriteResult | void) {
 }
 
 /** Water centre: tap adds the default glass, a long press opens the amount sheet. A real button, labelled. */
-function WaterCentre({ water }: { water: { ml: number; goalMl: number } }) {
+function WaterCentre({ water, rise }: { water: { ml: number; goalMl: number }; rise: boolean }) {
   const { t } = useTranslation()
   const { lights } = useModuleLights()
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -51,8 +53,14 @@ function WaterCentre({ water }: { water: { ml: number; goalMl: number } }) {
       }}
       className="pointer-events-auto flex size-[36%] select-none flex-col items-center justify-center rounded-full text-center [-webkit-touch-callout:none]"
     >
-      <span className="font-display text-dial-value font-semibold tabular text-ink">{formatVolume(water.ml)}</span>
-      <span className="text-dial-note text-ink-2 tabular">{t('today.dialWaterOf', { goal: formatVolume(water.goalMl) })}</span>
+      <LiquidText level={water.ml / Math.max(1, water.goalMl)} rise={rise}>
+        {(over) => (
+          <>
+            <span className={cx('font-display text-dial-value font-semibold tabular', over ? 'text-surface' : 'text-ink')}>{formatVolume(water.ml)}</span>
+            <span className={cx('text-dial-note tabular', over ? 'text-surface' : 'text-ink-2')}>{t('today.dialWaterOf', { goal: formatVolume(water.goalMl) })}</span>
+          </>
+        )}
+      </LiquidText>
     </button>
   )
 }
@@ -81,7 +89,7 @@ export function DialSection({ now, dayStart, bloom, layers, onDetails }: { now: 
         onSleepTap={() => navigate('/m/sleep')}
       >
         {water ? (
-          <WaterCentre water={water} />
+          <WaterCentre water={water} rise={bloom} />
         ) : (
           <span aria-hidden className="font-display text-dial-time font-semibold tabular text-sun-ink">
             {time}
