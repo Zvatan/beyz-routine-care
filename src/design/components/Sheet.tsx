@@ -198,15 +198,15 @@ function SheetPanel({ onClose, title, detent = 'content', children, footer }: Om
           onPointerCancel={onPointerUp}
         >
           <div aria-hidden className="mx-auto mt-1.5 h-1.25 w-9 rounded-full bg-hairline" />
-          <div className="flex items-center gap-2 ps-4 pe-1.5 pt-1">
-            <h2 id={titleId} className="flex-1 text-title-3 text-ink">
+          <div className="flex items-center gap-2 ps-5 pe-2 pt-2">
+            <h2 id={titleId} className="flex-1 font-display text-title-2 text-ink">
               {title}
             </h2>
             <IconButton icon={X} label={t('common.close')} tone="muted" onClick={onClose} />
           </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-4">{children}</div>
-        {footer && <div className="shrink-0 px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">{footer}</div>}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-2 pb-5">{children}</div>
+        {footer && <div className="shrink-0 px-5 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">{footer}</div>}
         {!footer && <div aria-hidden className="pb-safe" />}
       </m.div>
     </div>

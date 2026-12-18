@@ -7,7 +7,7 @@ import type { ModuleDefinition, ModuleId } from './types'
 export const MODULES: readonly ModuleDefinition[] = [
   { id: 'water', code: 'M07', family: 'sky', group: 'health', icon: 'glass-water', phase: 1, tables: ['waterLogs', 'waterContainers', 'waterGoals'] },
   { id: 'sleep', code: 'M08', family: 'lavender', group: 'health', icon: 'moon', phase: 1, tables: ['sleepSessions'] },
-  { id: 'mood', code: 'M10', family: 'lavender', group: 'health', icon: 'face-slightly-smiling', phase: 1, tables: ['moodEntries'] },
+  { id: 'mood', code: 'M10', family: 'sun', group: 'health', icon: 'face-slightly-smiling', phase: 1, tables: ['moodEntries'] },
   { id: 'caffeine', code: 'M13', family: 'sand', group: 'health', icon: 'coffee', phase: 1, tables: ['caffeineLogs', 'caffeineDrinks'] },
   { id: 'cycle', code: 'M09', family: 'rose', group: 'health', icon: 'flower-2', phase: 3, tables: ['periods', 'cycleDays'] },
   { id: 'meds', code: 'M12', family: 'sage', group: 'health', icon: 'pill', phase: 4, tables: ['meds', 'medLogs'] },
@@ -18,7 +18,7 @@ export const MODULES: readonly ModuleDefinition[] = [
   { id: 'planner', code: 'M03', family: 'neutral', group: 'planning', icon: 'calendar-clock', phase: 2, tables: [], dependsOn: ['tasks'] },
   { id: 'routines', code: 'M05', family: 'sage', group: 'planning', icon: 'list-checks', phase: 2, tables: ['routines', 'routineRuns'] },
   { id: 'habits', code: 'M06', family: 'sage', group: 'planning', icon: 'repeat', phase: 2, tables: ['habits', 'habitLogs'] },
-  { id: 'goals', code: 'M17', family: 'sage', group: 'planning', icon: 'target', phase: 5, tables: ['goals'] },
+  { id: 'goals', code: 'M17', family: 'sun', group: 'planning', icon: 'target', phase: 5, tables: ['goals'] },
   { id: 'focus', code: 'M18', family: 'lavender', group: 'planning', icon: 'timer', phase: 5, tables: ['focusSessions'] },
   { id: 'journal', code: 'M16', family: 'lavender', group: 'reflection', icon: 'notebook-pen', phase: 5, tables: ['journalEntries'] },
 ]

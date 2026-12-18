@@ -32,7 +32,7 @@ export function ToastHost({ bottomOffset }: { bottomOffset: string }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: DURATION.base, ease: EASE.standard }}
-            className="pointer-events-auto flex min-h-12 w-full max-w-150 items-center gap-3 rounded-md bg-ink py-2 ps-4 pe-2 text-bg"
+            className="pointer-events-auto flex min-h-12 w-full max-w-150 items-center gap-3 rounded-md bg-ink py-2 ps-5 pe-2 text-bg"
           >
             <p className="flex-1 text-subhead">{current.message}</p>
             {current.action && (
@@ -42,7 +42,7 @@ export function ToastHost({ bottomOffset }: { bottomOffset: string }) {
                   current.action?.onPress()
                   dismiss(current.id)
                 }}
-                className="h-11 shrink-0 rounded-sm px-3 text-subhead font-semibold text-lavender-fill"
+                className="h-11 shrink-0 rounded-full px-3 text-subhead font-semibold text-accent-fill"
               >
                 {current.action.label}
               </button>

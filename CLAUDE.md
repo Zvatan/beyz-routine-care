@@ -12,7 +12,7 @@ yalnızca çeviri dosyalarında.
 | Dosya | Ne söyler | Ne zaman bakılır |
 |---|---|---|
 | [PRD.md](PRD.md) | Ne yapılacak: modüller (M01–M23, X01–X14), kurallar, kabul maddeleri, sağlık kaynakları | Her özellik öncesi |
-| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Nasıl görünür: token'lar, Ritim Kadranı, bileşenler, hareket, metin dili | Her arayüz işi öncesi |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Nasıl görünür: token'lar, Gün Çiçeği (Ritim Kadranı), bileşenler, hareket, metin dili | Her arayüz işi öncesi |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Nasıl kurulur: klasörler, modül sözleşmesi, veri akışı, PWA, yedek, test | Her kod işi öncesi |
 | [DATABASE.md](DATABASE.md) | Veri: Dexie şeması, tablolar, sorgular, göçler | Veriye dokunan her iş |
 | [ROADMAP.md](ROADMAP.md) | Ne zaman: fazlar, bitiş kriterleri, faz kapısı | Faz başı ve sonu |
@@ -40,12 +40,14 @@ Karar değişirse **önce ilgili dokümanı güncelle, sonra kodu yaz.**
   `dayKey` yalnızca `core/time/toDayKey()` ile (asla `toISOString().slice(0, 10)`). Silme yumuşak. Her şema değişikliği
   yeni Dexie sürümü + fikstürlü göç testi.
 - **Alan mantığı** saf fonksiyon + Vitest; alan klasörlerinde kapsam ≥ %90.
-- **Tasarım:** yalnızca token'lar (ham hex, px font, keyfi süre yok). Pastel = yüzey/iz, aile `ink` tonu = metin/ikon/
-  ilerleme yayı, `mid` = grafik serisi. Emoji ikon yok; Lucide. Azaltılmış hareket ve iOS metin boyutu her bileşende.
+- **Tasarım:** yalnızca token'lar (ham hex, px font, keyfi süre yok). Pastel `fill` = yüzey/iz, aile `ink` tonu = metin/ikon/
+  ilerleme yayı, `mid` = grafik serisi, `pop` = yalnızca büyük dekoratif şekil (üstünde `on-pop`). Marka `accent`
+  (ahududu) ekran başına az kullanılır; renk modül ailelerinden gelir. Başlık yazısı Fraunces (`font-display`, ≥20 pt),
+  gövde sistem yazısı. Emoji ikon yok; Lucide. Azaltılmış hareket ve iOS metin boyutu her bileşende.
 - **Sağlık dili:** teşhis/tedavi/doz önerisi yok; ilişkiler neden-sonuç diliyle yazılmaz; tahminler "tahmini" ve aralıkla;
   döngü tahminleri doğum kontrolü için değildir (sabit uyarı metni PRD M09).
-- **Gizlilik:** çalışma anında ağ isteği yok; üçüncü taraf betik/yazı tipi/analitik yok; kullanıcı verisini `console`'a
-  yazma; bildirim metinleri varsayılan olarak genel.
+- **Gizlilik:** çalışma anında ağ isteği yok; üçüncü taraf betik/analitik yok; yazı tipleri pakete gömülü (dış sunucudan
+  yükleme yok); kullanıcı verisini `console`'a yazma; bildirim metinleri varsayılan olarak genel.
 - **Performans:** modül ekranları, Recharts ve `@dnd-kit/react` tembel parçalarda; ilk sayfa JS ≤ 250 KB gzip.
 - **Dürüst arayüz:** uygulama kapalıyken bildirim yok; bunu ima eden metin veya arayüz yazma.
 
@@ -101,8 +103,8 @@ Statik SPA — **Next.js değil, sunucu yok.** Faz 0'dan önce yalnızca Vite + 
 
 1. **`frontend-design` ↔ `ui-ux-pro-max`:** biri "özgün ve cesur" der, diğeri hazır stil/palet önerir →
    `ui-ux-pro-max` kısıt ve UX/a11y kuralları için, nihai görsel karar DESIGN_SYSTEM ve `frontend-design`'da.
-2. **Skill önerisi ↔ DESIGN_SYSTEM:** onaylı tasarım sistemi (Ritim Kadranı, palet, sistem yazı tipleri) kazanır.
-   `ui-ux-pro-max`'in önerdiği Lora/Raleway ve fuşya palet bu yüzden kullanılmıyor.
+2. **Skill önerisi ↔ DESIGN_SYSTEM:** onaylı tasarım sistemi (DESIGN_SYSTEM 2.0: Gün Çiçeği, bahar
+   bahçesi paleti, Fraunces + sistem yazısı) kazanır. `ui-ux-pro-max`'in önerdiği Lora/Raleway ve hazır paletler kullanılmıyor.
 3. **`vercel-react-best-practices` Next.js odaklıdır:** RSC, Server Actions, `next/dynamic`, `after()` ve sunucu önbelleği
    kuralları uygulanmaz; istemci kuralları geçerlidir.
 4. **`ui-ux-pro-max` dokümanı `python3` kullanır:** bu makinede `python3` çalışmaz; `python` kullan:

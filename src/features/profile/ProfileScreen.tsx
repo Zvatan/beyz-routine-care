@@ -6,6 +6,7 @@ import { getMeta } from '../../core/db/repo'
 import { formatDateTime } from '../../core/i18n/format'
 import { trUpper } from '../../core/i18n/text'
 import { getEnabledModuleIds } from '../../core/modules/repo'
+import { Bloom } from '../../design/components/Bloom'
 import { ListGroup, ListRow } from '../../design/components/ListGroup'
 import { Page } from '../../design/components/Page'
 import { ICON_SIZE, ICON_STROKE } from '../../design/icon'
@@ -25,19 +26,21 @@ export function ProfileScreen() {
 
   return (
     <Page title={t('profile.title')}>
-      <section className="flex items-center gap-4 rounded-lg bg-surface p-4">
-        <span
-          aria-hidden
-          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-lavender-fill font-rounded text-title-1 text-lavender-ink"
-        >
-          {initial ?? <UserRound size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} />}
-        </span>
-        <div className="flex min-w-0 flex-col">
-          <h2 className="truncate text-title-3 text-ink">{data?.name ?? t('profile.guest')}</h2>
-          {!data?.name && <p className="text-footnote text-ink-3">{t('profile.guestHint')}</p>}
+      <section className="flex items-center gap-4 rounded-lg bg-lavender-fill p-4">
+        <Bloom className="size-18" fillClass="fill-accent">
+          {initial ? (
+            <span aria-hidden className="font-display text-title-1 text-on-accent">
+              {initial}
+            </span>
+          ) : (
+            <UserRound aria-hidden size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} className="text-on-accent" />
+          )}
+        </Bloom>
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 className="truncate font-display text-title-2 text-ink">{data?.name ?? t('profile.guest')}</h2>
+          {!data?.name && <p className="text-footnote text-ink-2">{t('profile.guestHint')}</p>}
         </div>
       </section>
-
 
       <ListGroup header={t('profile.sections.app')}>
         <ListRow
@@ -47,7 +50,7 @@ export function ProfileScreen() {
           title={t('profile.items.modules')}
           subtitle={data?.modules ? t('profile.modulesOn', { count: data.modules }) : t('profile.modulesNone')}
         />
-        <ListRow to="/profile/appearance" icon={SunMoon} family="sand" title={t('profile.items.appearance')} />
+        <ListRow to="/profile/appearance" icon={SunMoon} family="sun" title={t('profile.items.appearance')} />
         <ListRow to="/profile/reminders" icon={Bell} family="sage" title={t('profile.items.reminders')} />
       </ListGroup>
       <ListGroup header={t('profile.sections.data')}>
@@ -64,8 +67,8 @@ export function ProfileScreen() {
         />
       </ListGroup>
       <ListGroup header={t('profile.sections.info')}>
-        <ListRow to="/profile/sources" icon={BookOpen} family="neutral" title={t('profile.items.sources')} />
-        <ListRow to="/profile/about" icon={Info} family="neutral" title={t('profile.items.about')} />
+        <ListRow to="/profile/sources" icon={BookOpen} family="sand" title={t('profile.items.sources')} />
+        <ListRow to="/profile/about" icon={Info} family="rose" title={t('profile.items.about')} />
       </ListGroup>
     </Page>
   )

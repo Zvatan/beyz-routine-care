@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Sürüm | 1.0 (planlama) |
-| Tarih | 17 Aralık 2026 |
-| Yön | **Ritim Kadranı** (onaylandı) |
-| Uygulama | Tailwind CSS v4 token'ları — `src/design/tokens.css` (Faz 0) |
+| Sürüm | 2.0 |
+| Tarih | 18 Aralık 2026 |
+| Yön | **Gün Çiçeği** — cıvıl cıvıl yeniden tasarım (kullanıcı kararı, 18 Ara). 1.0'ın "sessiz, native, lavanta" yönü bırakıldı |
+| Uygulama | Tailwind CSS v4 token'ları — `src/design/tokens.css` |
 
 > Bu dosya görsel ve etkileşim kararlarının tek kaynağıdır. Bileşenlerde ham hex, sabit px font boyutu veya rastgele
 > süre kullanılmaz; her şey buradaki token'lardan gelir.
@@ -14,23 +14,32 @@
 
 ## 1. Tasarım yönü
 
-**Fikir:** Gün bir daire, beden bir ritim. Uygulamanın tek cesur öğesi Bugün ekranındaki **Ritim Kadranı**dır:
-uyku, ilaç, rutin, kafein, su ve döngüyü tek bakışta 24 saatlik bir kadranda gösterir. Geri kalan her şey sessiz,
-native ve disiplinlidir: Apple'ın sistem yazı tipleri, iOS tarzı gruplanmış listeler, alt paneller.
+**Kullanıcı kararı (18 Ara):** "Tasarım banal, basmakalıp ve yapay zekâyla yapıldığı belli. Kadınlara yönelik bir uygulama;
+cıvıl cıvıl ve güzel olsun." 1.0'ın gri-lila zemin + beyaz iOS listeleri + soluk lavanta yönü bu yüzden bırakıldı.
+
+**Fikir:** Gün bir çiçek. Her saat bir taç yaprağıdır; yaşanan saatler o saatin gökyüzü rengiyle açar — gece leylak,
+şafak pembe, sabah kayısı ve ayçiçeği, öğle nane ve gök mavisi, gün batımı yine pembe. Bugün ekranındaki **Gün Çiçeği**
+(Ritim Kadranı'nın görünümü) uygulamanın imzasıdır. Renkler bir bahar bahçesidir: ahududu vurgu, leylak, nane, gök,
+kayısı, ayçiçeği; zemin allık pembesi bir beyaz, metin mürdüm (koyu erik). Başlıklar yumuşak, dolgun bir serifle
+(Fraunces, yumuşak eksen) yazılır — 70'lerin güneşli çiçek afişleri; gövde metni iOS'un sistem yazısıdır.
 
 **İlkeler**
 
-1. **Cesaret tek yerde.** Kadran dışında dekoratif gradyan, doku veya süs yok.
-2. **Pastel yüzeydir, mürekkep bilgidir.** Pasteller zemin, dolgu ve izdir; metin, ikon ve anlam taşıyan çizgiler
-   ölçülmüş koyu tonlardadır.
-3. **Native önce.** iOS'un yazı tipleri, büyük başlıkları, alt panelleri ve kaydırma davranışları taklit değil,
-   doğrudan kullanılır (`-apple-system`, `ui-rounded`, `ui-serif`).
-4. **Hareket bir şeyi açıklar.** Kullanıcı eylemine yanıt veren hareket serbesttir; kendiliğinden hareket yalnızca
-   günün ilk açılışında kadranın çizilmesidir.
-5. **Rakamlar kahramandır.** Ölçüm uygulamasında sayılar yuvarlak, sakin ve büyük; etiketler küçük ve ikincil.
+1. **Cıvıl cıvıl ama düzenli.** Renk bilgi taşır: her modülün kendi rengi vardır ve kartlar o renkle boyanır. Zemin
+   sakin, düzen ızgaralı; renk karmaşa değil, kimlik ve yön.
+2. **Tek motif: çiçek.** Yuvarlak taç yapraklı biçim yalnızca beş yerde görünür: Gün Çiçeği, Hızlı Ekle düğmesi, profil
+   avatarı, takvimde seçili gün, boş durum rozeti. Başka süs, doku veya dekoratif gradyan yok.
+3. **Pastel yüzeydir, mürekkep bilgidir.** Pastel (`fill`) zemin ve izdir; metin, ikon ve anlam taşıyan çizgiler ölçülmüş
+   koyu tonlardadır (`ink`). Parlak tonlar (`pop`) yalnızca büyük dekoratif şekillerdir (taç yaprakları, rozetler).
+4. **Native iskelet.** Gövde metni iOS sistem yazısı ve Dinamik Metin; alt paneller, güvenli alanlar, iOS 26'daki gibi
+   yüzen kapsül sekme çubuğu.
+5. **Hareket bir şeyi açıklar.** Kendiliğinden hareket tek: günün ilk açılışında çiçeğin açması. Dokunuşa verilen
+   tepkiler hafif yaylıdır (küçük bir sekme); kaydırınca belirme, sürekli titreşen öğe yok.
+6. **Rakamlar kahramandır.** Büyük değerler başlık yazısıyla, veri ve tablolardaki rakamlar SF Pro Rounded ile.
 
 **Ayrışma notu:** Kadran Apple Watch aktivite halkalarına benzememelidir: üç renkli iç içe kapanan halkalar, neon renkler
-ve "halkayı kapat" metaforu kullanılmaz. Kadran bir saat kadranıdır: 24 saat işaretleri, yaylar ve işaretçiler.
+ve "halkayı kapat" metaforu kullanılmaz. Gün Çiçeği bir saat kadranıdır: 24 yaprak = 24 saat, 00/06/12/18 etiketleri ve
+şimdi işareti.
 
 ## 2. Renk
 
@@ -38,102 +47,104 @@ ve "halkayı kapat" metaforu kullanılmaz. Kadran bir saat kadranıdır: 24 saat
 
 | Token | Açık | Koyu | Rol |
 |---|---|---|---|
-| `bg` | `#F7F6FB` | `#14121B` | Uygulama zemini (lila tonlu kırık beyaz / gece moru) |
-| `surface` | `#FFFFFF` | `#1E1B27` | Liste grupları, widget'lar, alt paneller |
-| `surface-2` | `#EFEDF6` | `#2A2635` | İkincil yüzey, giriş alanları, seçili satır |
-| `ink` | `#2C2838` | `#F2F0F7` | Birincil metin ve ikon |
-| `ink-2` | `#5E596E` | `#BDB8CC` | İkincil metin |
-| `ink-3` | `#716C82` | `#9A94AC` | Üçüncül metin, eksen etiketleri, pasif ikon |
-| `hairline` | `#DEDBE8` | `#3A3547` | Ayırıcı çizgiler, kenarlıklar |
-| `danger` | `#B3261E` | `#F2B8B5` | Silme, geri alınamaz eylemler |
-| `warning` | `#8A5A00` | `#F3C97A` | Dikkat notları (sağlık uyarısı değil) |
-| `scrim` | `rgba(20,18,27,.32)` | `rgba(0,0,0,.48)` | Alt panel arka perdesi |
-| `on-accent` | `#FFFFFF` | `#14121B` | Dolu vurgu zeminindeki metin/ikon (birincil düğme, Hızlı Ekle, kaydırma eylemi). Koyu temada vurgu tonları açık olduğundan koyu metin |
+| `bg` | `#FFF6F8` | `#1A0F1D` | Uygulama zemini (allık pembesi beyaz / gece mürdümü) |
+| `surface` | `#FFFFFF` | `#26182B` | Liste grupları, kartlar, alt paneller |
+| `surface-2` | `#FBE8EF` | `#34223B` | İkincil yüzey: giriş alanı, bölümlü seçici izi, nötr ikon zemini |
+| `ink` | `#2E1432` | `#FFF0F6` | Birincil metin ve ikon (mürdüm) |
+| `ink-2` | `#67475F` | `#E5CADC` | İkincil metin |
+| `ink-3` | `#80627A` | `#C2A3B9` | Üçüncül metin, eksen etiketleri, pasif ikon |
+| `hairline` | `#F3D9E3` | `#412D48` | Ayırıcı çizgiler, kenarlıklar |
+| `accent` | `#BE1456` | `#FF8FBA` | **Marka: ahududu.** Birincil düğme, Hızlı Ekle, etkin sekme, bağlantı, odak halkası, bugün |
+| `accent-fill` | `#FFDEEA` | `#4F1A36` | Vurgu yüzeyi: etkin sekme hapı, takvim gezinme düğmeleri |
+| `on-accent` | `#FFFFFF` | `#2A0B1C` | `accent`, `danger` ve `sage-ink` dolgusu üstündeki metin ve ikon |
+| `on-pop` | `#2E1432` | `#2E1432` | `pop` dolgusu üstündeki metin ve ikon (iki temada da koyu) |
+| `danger` | `#C0262D` | `#FFB3B0` | Yalnızca geri alınamaz eylemler |
+| `warning` | `#8A5A00` | `#F7CF7E` | Dikkat notları (sağlık uyarısı değil) |
+| `scrim` | `rgb(46 20 50 / .32)` | `rgb(0 0 0 / .55)` | Alt panel arka perdesi |
 
 ### 2.2 Renk aileleri
 
-Her aile üç tondan oluşur: **fill** (yüzey/iz), **mid** (grafik serisi, ≥3:1), **ink** (metin, ikon, ilerleme yayı, ≥4,5:1).
+Her aile dört tondan oluşur: **fill** (pastel yüzey/iz), **mid** (grafik serisi, ≥3:1), **ink** (metin, ikon, ilerleme
+yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki temada aynı).
 
-| Aile | fill (açık / koyu) | mid (açık / koyu) | ink (açık / koyu) |
-|---|---|---|---|
-| Lavanta (`lavender`) | `#D9D1F3` / `#3B3360` | `#7B68C8` / `#9C8BE6` | `#5B4BA0` / `#C9BEF5` |
-| Adaçayı (`sage`) | `#CFE0CC` / `#2C4535` | `#5A8A66` / `#7FB08B` | `#36613F` / `#AFD3B4` |
-| Gökyüzü (`sky`) | `#CFE4F4` / `#24405A` | `#3E7DB3` / `#6FA6D6` | `#2A6391` / `#A9CFEE` |
-| Gül kurusu (`rose`) | `#EECDD0` / `#4F2E37` | `#B5566B` / `#D9879A` | `#8C3B4F` / `#F0B9C2` |
-| Kum (`sand`) — kırık beyazın koyu tonu | `#EFE4D2` / `#3D3326` | `#9C7535` / `#D2AE72` | `#6B4E1F` / `#EBD3A8` |
+| Aile (token — ad) | fill (açık / koyu) | mid (açık / koyu) | ink (açık / koyu) | pop |
+|---|---|---|---|---|
+| `lavender` — Leylak | `#E9DCFF` / `#3A2766` | `#8559E8` / `#A688FF` | `#5A28B8` / `#D9C9FF` | `#A98BFF` |
+| `sage` — Nane | `#C6F1DA` / `#123F2D` | `#17996A` / `#43C98F` | `#0A6644` / `#A4EECB` | `#4FD89F` |
+| `sky` — Gök | `#CBE8FF` / `#123A5E` | `#1A84D6` / `#4FA9F0` | `#0B5A9E` / `#AEDBFF` | `#5CB9FF` |
+| `rose` — Gül | `#FFD6E5` / `#521A34` | `#DB3A78` / `#F2669E` | `#A8164F` / `#FFBBD5` | `#FF73A8` |
+| `sand` — Kayısı | `#FFE0C2` / `#4A2A10` | `#C9640A` / `#F0913E` | `#8F4300` / `#FFD2A6` | `#FFA052` |
+| `sun` — Ayçiçeği | `#FFEDA0` / `#5A3F06` | `#A88000` / `#E0B428` | `#6E5200` / `#FFE58F` | `#FFCE3A` |
 
-**Marka birincil rengi:** `lavender-ink` (`#5B4BA0` / `#C9BEF5`). Birincil düğmeler, bağlantılar, etkin sekme.
+> Token adları (`lavender`, `sage`, `sand`…) veritabanında saklanan `ColorFamily` değerleridir; göç gerektirmemek için
+> korunur. Arayüzde ve dokümanda Türkçe adlar geçer. `sun` 2.0'da eklendi (birleşim tipine yeni değer; göç gerekmez).
 
 ### 2.3 Modül → aile eşlemesi
 
 | Aile | Modüller | Gerekçe |
 |---|---|---|
-| Gökyüzü | Su, Egzersiz | Su, hareket, nefes |
-| Lavanta | Uyku, Ruh hali ve enerji, Günlük, Odak | Zihin ve dinlenme |
-| Adaçayı | Alışkanlık, Rutin, İlaç ve vitamin, Hedef | Bakım ve süreklilik |
-| Gül kurusu | Döngü, Kilo ve ölçüler | Beden |
-| Kum | Kafein, Beslenme | Yiyecek ve içecek |
+| Gök | Su, Egzersiz | Su, hareket, nefes |
+| Leylak | Uyku, Günlük ve notlar, Odak | Gece, zihin, dinlenme |
+| Ayçiçeği | Ruh hali ve enerji, Hedefler | Neşe, enerji, umut |
+| Nane | Alışkanlıklar, Rutinler, İlaç ve vitamin | Bakım ve süreklilik |
+| Gül | Döngü, Kilo ve ölçüler | Beden |
+| Kayısı | Kafein, Beslenme | Yiyecek ve içecek |
 | Nötr (`ink`) | Görevler, Planlayıcı, Takvim | Planlama; renk dikkat dağıtmasın |
 
 ### 2.4 Kullanım kuralları
 
-1. **Metin ve ikon** yalnızca `ink`, `ink-2`, `ink-3` veya bir ailenin `ink` tonuyla yazılır. Pastel `fill` üzerinde metin
-   her zaman `ink` veya aynı ailenin `ink` tonudur.
-2. **İlerleme yayı** (halka, kadran yayı) pastel iz üzerinde **aile `ink` tonu**yla çizilir (≥4,8:1). `mid` ton pastel
-   iz üzerinde yetersiz kalabilir (adaçayı 2,89:1).
-3. **Grafik serileri** `surface`/`bg` üzerinde **`mid`** tonlarla çizilir (≥3,7:1). İkinci ve sonraki seriler ayrıca
-   farklı işaret şekli veya çizgi deseni kullanır.
-4. **Renk tek başına bilgi taşımaz:** durumlar ikon, desen veya metinle de ayrışır.
-5. `danger` yalnızca geri alınamaz eylemlerde; gecikmiş görev, eksik su gibi durumlarda **kullanılmaz** (suçlamayan ton).
+1. **Metin ve ikon** yalnızca `ink`, `ink-2`, `ink-3`, `accent` veya bir ailenin `ink` tonuyla yazılır. Pastel `fill`
+   üzerinde metin `ink`, `ink-2` veya aynı ailenin `ink` tonudur; `pop` üzerinde yalnızca `on-pop`.
+2. **İlerleme yayı** pastel iz üzerinde **aile `ink` tonu**yla çizilir (≥5,5:1).
+3. **Grafik serileri** `surface`/`bg` üzerinde **`mid`** tonlarla çizilir (≥3,4:1). İkinci ve sonraki seriler ayrıca
+   farklı işaret şekli veya çizgi deseni kullanır. `pop` tonları veri serisi olarak kullanılmaz.
+4. **`pop`** yalnızca büyük dekoratif şekillerde: Gün Çiçeği yaprakları, şimdi işareti, tamamlanan adım rozeti.
+5. **Renk tek başına bilgi taşımaz:** durumlar ikon, desen veya metinle de ayrışır.
+6. `danger` yalnızca geri alınamaz eylemlerde; gecikmiş görev, eksik su gibi durumlarda **kullanılmaz** (suçlamayan ton).
+7. **Ahududu her yere dökülmez:** ekran başına bir birincil eylem, etkin sekme, Hızlı Ekle ve bugün işareti. Ekranın
+   rengi modül ailelerinden gelir; bütün arayüzü pembeye boğmak yasak.
 
 ### 2.5 Ölçülmüş kontrast (WCAG 2.x)
 
 | Çift | Açık | Koyu | Eşik |
 |---|---|---|---|
-| `ink` / `bg` | 13,31 | 16,41 | 4,5 |
-| `ink-2` / `surface` | 6,71 | 8,77 | 4,5 |
-| `ink-3` / `surface` | 5,04 | 5,81 | 4,5 |
-| `lavender-ink` / `surface` | 7,10 | 9,80 | 4,5 |
-| `lavender-ink` / `lavender-fill` | 4,85 | 6,65 | 4,5 |
-| `sage-ink` / `sage-fill` | 5,17 | 6,37 | 4,5 |
-| `sky-ink` / `sky-fill` | 4,88 | 6,57 | 4,5 |
-| `rose-ink` / `rose-fill` | 5,00 | 6,99 | 4,5 |
-| `sand-ink` / `sand-fill` | 6,11 | 8,48 | 4,5 |
-| `ink` / herhangi bir `fill` | ≥9,73 | ≥9,25 | 4,5 |
-| `mid` tonlar / `bg` (grafik) | ≥3,71 | ≥5,84 | 3,0 |
-| Beyaz / regl dolgusu `#A84860` | 5,58 | — | 4,5 |
-| `#1E1B27` / koyu regl dolgusu `#D9879A` | — | 6,35 | 4,5 |
-| `on-accent` / `lavender-ink` (birincil düğme) | 7,10 | 10,75 | 4,5 |
-| `on-accent` / `danger` · `on-accent` / `sage-ink` | 6,54 · 7,15 | 10,86 · 11,31 | 4,5 |
-| `bg` / `ink` (bildirim metni) · `lavender-fill` / `ink` (bildirim eylemi) | 13,31 · 9,79 | 16,41 · 10,16 | 4,5 |
-| `ink-2` / `surface-2` (giriş alanı ipucu metni) | 5,79 | 7,63 | 4,5 |
+| `ink` / `bg` | 15,68 | 16,86 | 4,5 |
+| `ink-2` / `surface` · `ink-2` / `surface-2` | 7,94 · 6,77 | 11,07 · 9,61 | 4,5 |
+| `ink-3` / `surface` · `ink-3` / `bg` | 5,32 · 5,02 | 7,40 · 8,17 | 4,5 |
+| `accent` / `surface` · `accent` / `accent-fill` | 6,13 · 4,93 | 7,93 · 6,45 | 4,5 |
+| `on-accent` / `accent` (birincil düğme, Hızlı Ekle) | 6,13 | 8,50 | 4,5 |
+| `on-accent` / `danger` · `on-accent` / `sage-ink` | 5,90 · 7,01 | 10,60 · 13,47 | 4,5 |
+| aile `ink` / aynı aile `fill` | ≥5,53 | ≥7,85 | 4,5 |
+| `ink` / herhangi bir `fill` · `ink-2` / herhangi bir `fill` | ≥12,68 · ≥6,05 | ≥8,87 · ≥6,43 | 4,5 |
+| `on-pop` / herhangi bir `pop` | ≥6,20 | ≥6,20 | 4,5 |
+| `mid` tonlar / `bg` (grafik) | ≥3,41 | ≥6,34 | 3,0 |
+| `on-period` / `period` | 6,33 | 5,75 | 4,5 |
+| `bg` / `ink` (bildirim metni) · `accent-fill` / `ink` (bildirim eylemi) | 15,68 · 13,38 | 16,86 · 12,42 | 4,5 |
 
-> `ink-3` / `surface-2` açık temada **4,34** — eşiğin altında; `surface-2` üzerinde ikincil metin `ink-2` olur.
-> Tüm çiftler `npm run check:contrast` ile `tokens.css`'ten okunup doğrulanır (84 denetim, Faz 0).
-
-> Yeni bir renk çifti eklenirken aynı ölçüm yapılır ve bu tabloya yazılır (Faz 0'da `npm run check:contrast` betiği).
+> Tüm çiftler `npm run check:contrast` ile `tokens.css`'ten okunup doğrulanır. Yeni bir renk çifti eklenirken aynı
+> ölçüm yapılır ve bu tabloya yazılır.
 
 ### 2.6 Döngü renk dili
 
 | Durum | Görünüm (açık) | Görünüm (koyu) | Ekran okuyucu |
 |---|---|---|---|
-| Regl — kayıtlı | Dolu `#A84860`, beyaz rakam | Dolu `#D9879A`, koyu rakam | "Regl, kayıtlı" |
+| Regl — kayıtlı | Dolu `#B3245A` (`period`), beyaz rakam | Dolu `#F2669E`, koyu rakam | "Regl, kayıtlı" |
 | Lekelenme — kayıtlı | Rakam altında küçük `rose-ink` nokta | Aynı | "Lekelenme, kayıtlı" |
 | Regl — tahmini (en olası günler) | `rose-fill` + 1,5 px **kesikli** `rose-ink` kenar | Koyu eşdeğer | "Tahmini regl" |
 | Tahmin aralığı (belirsiz uzantı) | Dolgu yok, `rose-ink` %25 **çapraz çizgi deseni** | Aynı | "Tahmini regl aralığı, belirsiz" |
 | Doğurganlık penceresi — tahmini | `sky-fill` + **noktalı** `sky-ink` kenar | Koyu eşdeğer | "Tahmini doğurganlık penceresi" |
 | Ovülasyon — tahmini | Rakam altında küçük `sky-ink` eşkenar dörtgen | Aynı | "Tahmini ovülasyon" |
 | Gecikme | Kesikli `ink-3` kenar | Aynı | "Regl beklenen aralığı geçti" |
-| Bugün | 2 px `ink` halka | Aynı | "Bugün" |
+| Bugün | 2 px `accent` halka | Aynı | "Bugün" |
 
 Gerçek ve tahmin **her zaman** dolu/kesikli farkıyla ayrışır; yalnızca renk tonu farkı kullanılmaz. Gösterge (legend)
 takvimin altında her zaman erişilebilir.
 
 ### 2.7 Sıralı ölçek (ısı haritaları)
 
-Ruh hali (1–5) lavanta ölçeği: `#EDE9F9` → `#D9D1F3` → `#B3A6E6` → `#7B68C8` → `#5B4BA0`.
-Alışkanlık tutarlılığı adaçayı ölçeği aynı yapıda üretilir. Kayıt olmayan gün: `surface-2` + ince çapraz çizgi.
-Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da aynı yöntemle ölçülerek eklenir.
+Ruh hali (1–5) ayçiçeği, alışkanlık tutarlılığı nane ölçeğiyle çizilir: beş basamak aile `fill` → `mid` → `ink`
+arasında üretilir ve Faz 6'da iki tema için ölçülerek buraya yazılır. Kayıt olmayan gün: `surface-2` + ince çapraz
+çizgi. Hücreye dokununca değer metinle gösterilir.
 
 ## 3. Tipografi
 
@@ -141,39 +152,47 @@ Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da ay
 
 | Token | Yığın | Apple cihazında | Diğer platformlarda |
 |---|---|---|---|
+| `font-display` | `"Fraunces Variable", ui-serif, Georgia, serif` + `font-variation-settings: "SOFT" 100, "WONK" 1` | Fraunces (gömülü) | Fraunces (gömülü) |
 | `font-sans` | `-apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif` | SF Pro | Sistem yazı tipi |
 | `font-rounded` | `ui-rounded, "Nunito Variable", -apple-system, system-ui, sans-serif` | SF Pro Rounded | Nunito (gömülü) |
 | `font-serif` | `ui-serif, "Literata Variable", Georgia, serif` | New York | Literata (gömülü) |
 
-- **SF Pro**: tüm arayüz metni. **SF Pro Rounded**: ölçüm rakamları, kadran merkezi, widget değerleri, zamanlayıcı.
-  **New York**: yalnızca Günlük modülü başlıkları ve haftalık yansıma metni.
-- Yedek yazı tipleri (`@fontsource-variable/nunito`, `@fontsource-variable/literata`) **latin + latin-ext** alt
-  kümeleriyle (Türkçe ğ, ş, ı, İ için) uygulamaya gömülür; çalışma anında dış sunucudan yüklenmez.
-  Tarayıcı bunları yalnızca sistem yazı tipi yoksa indirir.
+- **Fraunces** (Undercase Type, OFL): yumuşak eksen (`SOFT` 100) dolgun, şekerleme gibi yuvarlak uçlar verir; `WONK` 1
+  n, m, h harflerine hafif bir neşe katar; optik boyut (`opsz`) yazı boyutuna göre kendiliğinden ayarlanır. Yalnızca
+  **20 pt ve üstü başlıklarda ve büyük rakamlarda**: sekme başlıkları, bölüm başlıkları, alt panel başlıkları, Gün
+  Çiçeği'nin merkezi, profil adı, ay adı. Gövde, etiket, düğme ve liste satırında **kullanılmaz**.
+- **SF Pro**: tüm arayüz metni. **SF Pro Rounded**: veri rakamları (widget değeri, takvim günleri, zamanlayıcı, tablolar).
+  **New York**: yalnızca Günlük modülünün gövde metni.
+- Gömülü yazı tipleri `@fontsource-variable/*` paketlerinden **latin + latin-ext** alt kümeleriyle (Türkçe ğ, ş, ı, İ)
+  uygulamaya paketlenir ve service worker önbelleğine girer; çalışma anında dış sunucudan yüklenmez. Fraunces tüm
+  eksenleri taşıyan `full` dosyalarıyla (~105 + 121 KB) gelir ve her platformda indirilir; Nunito ve Literata yalnızca
+  sistem yazı tipi yoksa indirilir.
 - Değişen sayılarda `font-variant-numeric: tabular-nums` (zamanlayıcı, toplamlar); diğer yerlerde orantılı rakam.
 
 ### 3.2 Ölçek (iOS varsayılan metin boyutu "Büyük" referans)
 
-| Token | Boyut / satır | Ağırlık | Kullanım |
-|---|---|---|---|
-| `text-large-title` | 34 / 41 | 700 | Sekme başlıkları ("Bugün") |
-| `text-title-1` | 28 / 34 | 700 | Modül ekranı başlığı |
-| `text-title-2` | 22 / 28 | 700 | Bölüm başlıkları |
-| `text-title-3` | 20 / 25 | 600 | Alt panel başlıkları |
-| `text-headline` | 17 / 22 | 600 | Liste satırı başlığı (vurgulu) |
-| `text-body` | 17 / 22 | 400 | Gövde metni, giriş alanları |
-| `text-callout` | 16 / 21 | 400 | Açıklamalar |
-| `text-subhead` | 15 / 20 | 400 | Widget başlıkları, ikincil satırlar |
-| `text-footnote` | 13 / 18 | 400 | Notlar, zaman etiketleri |
-| `text-caption` | 12 / 16 | 400 | Grafik eksenleri, rozetler |
-| `text-tab` | 11 / 13 | 500 | Sekme çubuğu etiketi |
-| `num-display-xl` | 56 / 60 | 600, rounded | Kadran merkezi tek büyük değer |
-| `num-display-l` | 40 / 44 | 600, rounded | Modül ekranı özet değeri |
-| `num-display-m` | 28 / 32 | 600, rounded | Widget değeri |
+| Token | Boyut / satır | Ağırlık | Yazı tipi | Kullanım |
+|---|---|---|---|---|
+| `text-large-title` | 36 / 42 | 700 | display | Sekme başlıkları ("Günaydın", "Takvim") |
+| `text-title-1` | 28 / 34 | 700 | display | Modül ekranı başlığı, kurulum başlığı |
+| `text-title-2` | 22 / 28 | 650 | display | Alt panel başlıkları, ay adı, profil adı |
+| `text-title-3` | 20 / 26 | 600 | display | Bölüm başlıkları ("Başlarken", "Modüllerin") |
+| `text-headline` | 17 / 22 | 600 | sans | Liste satırı başlığı (vurgulu), kart adı |
+| `text-body` | 17 / 22 | 400 | sans | Gövde metni, giriş alanları |
+| `text-callout` | 16 / 21 | 400 | sans | Açıklamalar |
+| `text-subhead` | 15 / 20 | 400 | sans | İkincil satırlar, çipler |
+| `text-footnote` | 13 / 18 | 400 | sans | Notlar, zaman etiketleri |
+| `text-caption` | 12 / 16 | 400 | sans | Grafik eksenleri, rozetler |
+| `text-tab` | 11 / 13 | 600 | sans | Sekme çubuğu etiketi |
+| `num-display-xl` | 56 / 60 | 600 | display | Tek büyük değer |
+| `num-display-l` | 40 / 44 | 600 | display | Modül ekranı özet değeri |
+| `num-display-m` | 28 / 32 | 600 | rounded | Widget değeri |
 
+- Yazı tipi token'ı ölçek token'ından ayrıdır: başlıklar `font-display` sınıfıyla birlikte kullanılır.
 - **Dinamik metin boyutu:** iOS metin boyutu ayarı, `font: -apple-system-body` uygulanmış gizli bir ölçüm öğesinden okunur;
   oran `--type-scale` değişkenine yazılır ve tüm metin token'ları bu oranla ölçeklenir (0,88–1,6 aralığında sınırlanır).
-  Boşluk token'ları ölçeklenmez. Davranış Faz 0'da gerçek iPhone'da doğrulanır.
+  Boşluk token'ları ölçeklenmez. İstisna: Gün Çiçeği'nin merkezindeki saat ve not kadranla birlikte ölçeklenir
+  (`cqw`, §6.1), çünkü kadranın içine sığmak zorundadır; aynı bilgi kadranın erişilebilir etiketinde de vardır.
 - Giriş alanlarında yazı boyutu **en az 16 px** (iOS otomatik yakınlaştırmasını önler).
 - Satır uzunluğu en fazla ~70 karakter (günlük metni serif olduğunda satır yüksekliği 1,55).
 - Tümü büyük harfli etiket, başlıklarda tek kelimeyi renk/italikle vurgulama, başlık üstü küçük "eyebrow" etiketleri
@@ -198,12 +217,14 @@ Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da ay
 
 - İki sütun; sütun genişliği `(393 − 2×16 − 12) / 2 ≈ 174,5`.
 - Widget boyutları: **S** 1×1 (≈174×174), **M** 2×1 (361×174), **L** 2×2 (361×360).
-- Kadran: çap `min(312, ekran genişliği − 64)`.
+- Gün Çiçeği: genişlik `min(312, ekran genişliği − 48)`, ortalı.
 
 ### 4.3 Güvenli alanlar ve iOS ekranı
 
 - `viewport-fit=cover`; üst/alt boşluklar `env(safe-area-inset-*)` ile.
-- Sekme çubuğu yüksekliği 49 + alt güvenli alan; büyük başlık alanı 52 + üst güvenli alan.
+- **Sekme çubuğu yüzen bir kapsüldür** (iOS 26 gibi): yükseklik 64, yanlardan 12, alttan `max(12, alt güvenli alan)`.
+  İçerik altında kapsül + boşluk + 24 pay bırakılır (`pb-tabbar`); bildirimler kapsülün 12 üstünde durur.
+- Büyük başlık alanı 44 + üst güvenli alan, ardından büyük başlık.
 - Yükseklik hesaplarında `100vh` yerine `100dvh` / `100svh`.
 - Kaydırma kapsayıcılarında `overscroll-behavior: contain`; yalnızca ana içerik kaydırılır, kabuk sabittir.
 
@@ -219,42 +240,47 @@ Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da ay
 
 | Token | Değer | Kullanım |
 |---|---|---|
-| `radius-xs` | 8 | Çip, küçük rozet |
-| `radius-sm` | 12 | Düğme, giriş alanı |
-| `radius-md` | 16 | Liste grubu |
-| `radius-lg` | 22 | Widget kartı |
-| `radius-xl` | 28 | Alt panel üst köşeleri |
-| `radius-full` | 9999 | Hap düğmeler, halkalar |
+| `radius-xs` | 10 | Liste satırı ikon çipi, küçük rozet |
+| `radius-sm` | 14 | Giriş alanı, küçük not kutusu |
+| `radius-md` | 22 | Liste grubu, bilgi kartı |
+| `radius-lg` | 28 | Modül kartı, renk bloklu öne çıkan kart, takvim kartı |
+| `radius-xl` | 34 | Alt panel üst köşeleri |
+| `radius-full` | 9999 | **Tüm düğmeler** (hap), çipler, bölümlü seçici, sekme kapsülü |
 
 - **Hiyerarşi kuralı:** iç içe öğelerde `dış yarıçap = iç yarıçap + iç boşluk`. Her öğeye aynı yarıçap verilmez.
-- **Gölge yalnızca yüzen öğelerde:** alt panel `0 -8px 32px rgba(44,40,56,.12)`; Hızlı Ekle düğmesi
-  `0 6px 16px rgba(91,75,160,.28)`. Kartlar ve liste grupları gölgesizdir; zemin–yüzey farkı ve gerekirse `hairline`
-  ile ayrışır. Koyu temada gölge yok, yüzey basamakları var.
-- **Malzeme (blur):** yalnızca sekme çubuğu ve kaydırınca küçülen başlık:
-  `backdrop-filter: blur(20px) saturate(180%)`, zemin %72 opak `bg`. Başka yerde blur kullanılmaz (performans).
+- **Çiçek biçimi** (`Bloom`): sinüs kenarlı 8 yapraklı daire, yaprak arası derinlik %20 (`design/shapes.ts`). Yalnızca §1'deki beş yerde.
+- **Gölge yalnızca yüzen öğelerde**, mürdüm tonlu: sekme kapsülü `0 10px 30px rgb(46 20 50 / .14)`, alt panel
+  `0 -10px 40px rgb(46 20 50 / .16)`, Hızlı Ekle `drop-shadow(0 6px 10px rgb(190 20 86 / .32))` (çiçek biçimini izler), bölümlü seçici göstergesi
+  `0 1px 3px rgb(46 20 50 / .14)`. Kartlar ve liste grupları gölgesizdir; renk bloğu ve zemin–yüzey farkıyla ayrışır.
+  Koyu temada yalnızca sekme kapsülü koyu bir gölge alır; diğerleri yüzey basamaklarıyla ayrışır.
+- **Malzeme (blur):** yalnızca sekme kapsülü (`material-bar`: %80 opak `surface`) ve kaydırınca küçülen başlık
+  (`material`: %80 opak `bg`): `backdrop-filter: blur(20px) saturate(180%)`. Başka yerde blur kullanılmaz (performans).
 
-## 6. İmza öğesi: Ritim Kadranı
+## 6. İmza öğesi: Gün Çiçeği (Ritim Kadranı)
 
 ### 6.1 Geometri
 
-- SVG, çap `D`; 24 saat = 360°, saat başına 15°. **00:00 üstte**, saat yönünde.
+- SVG; geometri `D = 312` birimlik kare üzerinde, görünüm kutusu her yandan 8 birim payla (`-8 -8 328 328`).
+  24 saat = 360°, saat başına 15°. **00:00 üstte**, saat yönünde. Saat `h`'nin yaprağı `h:00–h:59` aralığıdır ve
+  merkez açısı `(h + 0,5) × 15°`'dir; böylece 00/06/12/18 etiketleri yaprak aralarına düşer.
 - Katmanlar dıştan içe:
 
 | Yarıçap | Katman | Modül | Görünüm |
 |---|---|---|---|
-| 0,48 D | **Döngü bandı** | M09 | 4 px bant. Saat değil, **döngü ilerlemesi**: üstten başlayıp döngü günü / tahmini uzunluk oranında dolar (`rose-ink`). Doğurganlık penceresi noktalı `sky-ink` segment, tahmini regl bölgesi kesikli `rose-ink`. |
-| 0,44 D | **Saat işaretleri** | — | 24 kısa çizgi (`ink-3`, hairline); 00, 06, 12, 18 etiketli (`text-caption`). |
-| 0,38 D | **Uyku izi** | M08 | 14 px iz. Planlanan uyku penceresi `lavender-fill`; dün geceki gerçek uyku `lavender-ink` yay; uyanıklıklar yayda boşluk; gündüz uykuları aynı izde kısa yaylar. |
-| 0,31 D | **Olay işaretleri** | M12, M05, M04, M13 | İlaç: adaçayı daire (dolu = alındı, içi boş = sırada, çarpı = atlandı). Rutin: adaçayı yuvarlak kare. Saatli görev: `ink` küçük kare. Kafein: kum üçgen. Görsel boyut ≥ 8 px. |
-| 0,22 D–0,46 D | **Şimdi ibresi** | — | 2 px `ink` çizgi, yuvarlak uçlu, dış ucunda 4 px nokta. Dakikada bir güncellenir, animasyonsuz. |
-| 0–0,20 D | **Merkez: su kabı** | M07 | Daire içinde `sky-fill` → `sky-mid` su seviyesi = hedef yüzdesi (görselde en fazla %100, aşınca "+" rozeti). Ortada `num-display-m` "1,2 L", altında `text-footnote` "/ 2,1 L". |
+| 0,465 D | **Saat etiketleri ve şimdi işareti** | — | 00, 06, 12, 18 (`text-caption`, `ink-3`). Şimdi işareti tam dakika açısında 11 birim yarıçaplı rozet: 06:00–18:59 `sun-pop` + güneş, diğer saatlerde `lavender-pop` + ay (ikon `on-pop`). İşarete 12°'den yakın etiket gizlenir. |
+| 0,44 D | **Döngü bandı** | M09 (Faz 3) | 3 birimlik bant. Saat değil, **döngü ilerlemesi**: üstten başlayıp döngü günü / tahmini uzunluk oranında dolar (`rose-ink`). Doğurganlık penceresi noktalı `sky-ink`, tahmini regl bölgesi kesikli `rose-ink`. |
+| 0,215–0,40 D | **Taç yaprakları** | — | 24 yaprak. Taban yarı genişliği 2,5, en geniş yarı genişlik 11,5, yuvarlak uç. Renk: saatin gökyüzü rengi (aşağıda). Gün başlangıcından (04:00) bu yana geçen saatler tam renk; içinde bulunulan saatin yaprağı tam renk ve 7 birim uzun; kalan saatler aynı renkte `--petal-rest-opacity` (%34). |
+| yaprak üstünde | **Uyku** | M08 (Faz 1) | Dün geceki gerçek uykuya denk gelen yapraklar **kapanır**: boyları %60'a iner ve `lavender-ink` ile dolar; uyanıklıklar açık yaprak kalır. Planlanan uyku penceresi gelecek yapraklarda kesikli `lavender-ink` kenar. |
+| 0,37 D | **Olay işaretleri** | M12, M05, M04, M13 | Tam saat açısında, yaprağın üstünde `surface` zeminli işaretler: ilaç nane kenarlı daire (dolu = alındı, içi boş = sırada, çarpı = atlandı), rutin nane yuvarlak kare, saatli görev `ink` küçük kare, kafein kayısı üçgen. Görsel boyut ≥ 8 birim. |
+| 0–0,19 D | **Merkez: papatya göbeği** | — / M07 | `sun-fill` daire. Su modülü yokken: saat (`font-display`, 11,5 cqw) + "X sa Y dk kaldı" (4,2 cqw, `ink-2`). Su açıkken (Faz 1) merkez `surface` olur ve su kabına dönüşür: `sky-fill` → `sky-mid` seviye = hedef yüzdesi (en fazla %100, aşınca "+" rozeti); ortada "1,2 L" ve "/ 2,1 L". |
 
-- **Günün geçen kısmı:** saat işareti yarıçapında, gün başlangıcından (04:00) şimdiye kadar 14 px `lavender-fill` iz;
-  geçen saatlerin işaretleri `ink-2`, kalanlar `hairline`. Kapanan halka değil, açık bir yaydır (Faz 0 kararı).
-- Merkez (su modülü gelene kadar): saat `num-display-m` + selamlama (`text-footnote`); kadranın altında
-  "Gün bitimine X sa Y dk".
-- Kapalı modülün katmanı çizilmez; boşluk yeniden dağıtılmaz (kadran tutarlı kalır).
-- Su modülü kapalıysa merkezde tarih ve sıradaki tek öğe yazar. Tüm modüller kapalıysa kadran yerine sade tarih başlığı.
+- **Saatin gökyüzü rengi:** çapalar 00 leylak · 04 leylak · 06 gül · 09 kayısı · 11 ayçiçeği · 13 nane · 15 gök ·
+  18 gül · 21 leylak (`pop` tonları). Aradaki saatler iki çapa arasında `color-mix(in oklch, …)` ile karışır
+  (yaprak rengi `h + 0,5` anına göre). Hesap saf fonksiyondur: `design/dial/petals.ts` + test.
+- Merkez metni kadranın genişliğiyle ölçeklenir (`container-type: inline-size`, `cqw`); Dinamik Metin bu iki satırı
+  büyütmez, çünkü taşar. Aynı bilgi erişilebilir etikette ve sayfanın başlığında vardır.
+- Kapalı modülün katmanı çizilmez; boşluk yeniden dağıtılmaz (çiçek tutarlı kalır).
+- Tüm modüller kapalıysa da çiçek görünür (saat ve günün geçen kısmı modülsüz bilgidir).
 
 ### 6.2 Etkileşim
 
@@ -262,61 +288,68 @@ Hücreye dokununca değer metinle gösterilir. Koyu tema ölçekleri Faz 6'da ay
 |---|---|
 | Merkeze dokun | Varsayılan bardak eklenir; su seviyesi yay (spring) ile yükselir; "Geri al" bildirimi |
 | Merkeze uzun bas | Miktar alt paneli (bardaklar, özel miktar) |
-| Uyku yayına dokun | Uyku ayrıntısı |
+| Kapanmış (uyku) yapraklara dokun | Uyku ayrıntısı |
 | İşaretçiye dokun | Öğe paneli: ilaç için *Alındı / Atla / Ertele*, rutin için *Başlat* |
-| Kadranın boş bölgesine dokun | Günün zaman çizelgesi alt paneli |
+| Çiçeğin boş bölgesine dokun | Günün zaman çizelgesi alt paneli |
 
-Üst üste binen işaretçiler kümelenir (sayı rozeti); dokununca liste açılır. İşaretçi dokunma alanı 32 px, kadranın altındaki
+Üst üste binen işaretçiler kümelenir (sayı rozeti); dokununca liste açılır. İşaretçi dokunma alanı 32 px, çiçeğin altındaki
 liste her öğenin erişilebilir eşdeğeridir.
 
 ### 6.3 Hareket
 
-- **Günün ilk açılışı (tek orkestre an):** döngü bandı çizilir → uyku yayı çizilir → işaretçiler belirir → su yükselir;
-  toplam ≤ 900 ms. Gün içindeki sonraki açılışlarda giriş animasyonu yoktur.
+- **Günün ilk açılışı (tek orkestre an):** yapraklar gün başlangıcından (04:00) başlayarak saat sırasıyla tabanlarından
+  açar: her yaprak `duration-medium` (320 ms), `ease-spring`, yapraklar arası `stagger-petal` (18 ms); toplam ≈ 730 ms.
+  Faz 1'de ardından su yükselir; toplam ≤ 900 ms. Gün içindeki sonraki açılışlarda giriş animasyonu yoktur (son açılış
+  günü `localStorage`'da `beyz:bloomDay`; yalnızca arayüz kolaylığı, okunamazsa çiçek yine açar).
+- Şimdi işareti dakikada bir yer değiştirir, animasyonsuz.
 - Su ekleme: seviye yayla yükselir (`spring-water`), yüzeyde tek bir küçük dalga.
 - Azaltılmış hareket açıksa: tüm katmanlar anında çizilir, su seviyesi 150 ms opaklık geçişiyle güncellenir, dalga yok.
 
 ### 6.4 Erişilebilirlik
 
-- Kadran `role="img"` ve özet etiketi taşır: *"Ritim kadranı. Uyku 23:40–07:10, 7 saat 30 dakika. Su 1,2 / 2,1 litre.
-  Sıradaki: 20:00 D vitamini. Döngünün 12. günü."*
-- Altında "Ayrıntılar" düğmesi ve tam liste vardır; kadran içindeki işaretçiler tek tek odaklanmaz.
-- Döngü bandı ve uyku yayı renk yanında desenle de ayrışır (kesikli/noktalı/dolu).
+- Çiçek `role="img"` ve özet etiketi taşır: *"Gün çiçeği. Saat 09:41, günün yüzde 23'ü geride kaldı. Uyku 23:40–07:10,
+  7 saat 30 dakika. Su 1,2 / 2,1 litre. Sıradaki: 20:00 D vitamini. Döngünün 12. günü."*
+- Altında "Ayrıntılar" düğmesi ve tam liste vardır; çiçek içindeki işaretçiler tek tek odaklanmaz.
+- Döngü bandı ve uyku yaprakları renk yanında biçim ve desenle de ayrışır (kapanmış yaprak, kesikli/noktalı/dolu).
 
 ### 6.5 Performans
 
-En fazla ~150 SVG düğümü; katmanlar ayrı bileşenlerde ve verileri değişmedikçe yeniden çizilmez; dakikalık güncelleme
-yalnızca ibreyi etkiler.
+En fazla ~120 SVG düğümü; yapraklar yalnızca saat değişince yeniden hesaplanır (`memo`), dakikalık güncelleme yalnızca
+şimdi işaretini ve merkezi etkiler. Yaprak renkleri CSS `color-mix` ile tarayıcıda karışır; JS'te renk hesabı yok.
 
 ## 7. Bileşenler
 
 | Bileşen | Özellikler |
 |---|---|
-| **Uygulama kabuğu** | Büyük başlık (34 pt) kaydırınca 17 pt satır içi başlığa küçülür; sağda eylemler. Sekme çubuğu: 5 öğe, etkin sekme `lavender-ink` + dolu ikon, pasif `ink-3`; etiket 11 pt. |
-| **Hızlı Ekle düğmesi** | 56 px daire, `lavender-ink` zemin, beyaz artı, sekme çubuğundan 8 px yükseltilmiş; basınca 0,96 ölçek. |
-| **Alt panel** | Konumlar: içerik kadar / orta (%50) / büyük (%92). Tutamak 36×5. Aşağı sürükleyerek veya hızla kapatma. Klavye açıkken `visualViewport` ile yukarı taşınır. Odak panel içinde tutulur, arka plan `inert`. En fazla 2 panel üst üste. |
-| **Liste grubu / satır** | iOS gruplanmış liste. Satır min 44 (iki satırlıda 52). Önde 28 px yuvarlak kare içinde aile `fill` zemin + `ink` ikon. Sağda değer / ok / anahtar. |
-| **Kaydırma eylemleri** | Sağa: tamamla/alındı (`sage-ink` zemin, beyaz metin). Sola: ertele (`surface-2`), sil (`danger`). Eylem genişliği 72; %60'tan fazla kaydırma birincil eylemi tetikler. Uzun bas menüsü erişilebilir eşdeğerdir. |
+| **Uygulama kabuğu** | Büyük başlık (`font-display` 36) kaydırınca 17 pt `font-display` satır içi başlığa küçülür; sağda eylemler. Bugün'de büyük başlık selamlamadır ("Günaydın" / "Günaydın, Beyz"), satır içi başlık "Bugün". |
+| **Sekme çubuğu** | Yüzen kapsül (§4.3): `material-bar` + `shadow-bar` + `hairline` kenar, `radius-full`. 4 sekme + ortada Hızlı Ekle. Etkin sekme: `accent-fill` hap içinde `accent` ikon (2,25 çizgi, %18 dolgu) + 11 pt etiket; pasif `ink-3`. |
+| **Hızlı Ekle düğmesi** | 56 px **çiçek** (`Bloom`), `accent` dolgu, `on-accent` artı, `drop-fab` gölgesi; kapsülün içinde. Basınca 0,92 ölçek + 45° dönüş (`ease-spring`, `duration-base`); azaltılmış harekette yalnızca opaklık. |
+| **Alt panel** | Konumlar: içerik kadar / orta (%50) / büyük (%92). Üst köşe `radius-xl`; başlık `font-display` `text-title-2`. Tutamak 36×5. Aşağı sürükleyerek veya hızla kapatma. Klavye açıkken `visualViewport` ile yukarı taşınır. Odak panel içinde tutulur, arka plan `inert`. En fazla 2 panel üst üste. |
+| **Bölüm başlığı** | `SectionTitle`: `font-display` `text-title-3` `ink`, içerikle 8 pt aralık. Başlık üstü etiket yok. |
+| **Liste grubu / satır** | `surface`, `radius-md`. Satır min 44 (iki satırlıda 52). Önde 32 px `radius-xs` çip: aile `fill` zemin + aile `ink` ikon (20 px). Satır ayırıcısı metin sütunundan başlar. Sağda değer / ok / anahtar. |
+| **Kaydırma eylemleri** | Sağa: tamamla/alındı (`sage-ink` zemin, `on-accent` metin). Sola: ertele (`surface-2`), sil (`danger`). Eylem genişliği 72; %60'tan fazla kaydırma birincil eylemi tetikler. Uzun bas menüsü erişilebilir eşdeğerdir. |
 | **İlerleme halkası** | Boyutlar 32 / 56 / 96 / 160; kalınlık 3 / 6 / 10 / 14; iz `fill`, yay aile `ink`, yuvarlak uç; ortada rounded rakam. Tamamlanınca bir kez yumuşak nabız. |
-| **Widget kartı** | S / M / L; `radius-lg`; `surface`; başlık satırı (ikon + `text-subhead` `ink-2`); dokununca modül. Düzenleme modunda sürükleme tutamacı ve kaldır düğmesi (sallanma animasyonu yok). |
-| **Düğmeler** | Birincil: `lavender-ink` zemin, beyaz metin. İkincil: `surface-2`, `ink`. Metin düğmesi: `lavender-ink`. Yıkıcı: `danger`. Yükseklik 50 (tam genişlik) / 44 / 32 (çip; dokunma alanı 44'e genişletilir). Basınca 0,97 ölçek. Metne ok (→) eklenmez. |
+| **Modül kartı / widget** | Renk bloklu: zemin aile `fill`, `radius-lg`, gölgesiz. Üstte 44 px `surface` daire içinde aile `ink` ikon; altta ad (`text-headline` `ink`) ve durum (`text-footnote` `ink-2`). S / M / L; dokununca modül. Düzenleme modunda sürükleme tutamacı ve kaldır düğmesi (sallanma animasyonu yok). |
+| **Öne çıkan kart** | Bugün'deki tek renk bloklu kart (ör. "Başlarken" `sun-fill`): `radius-lg`, içinde bölüm başlığı + ilerleme hapı ("1/3") + satırlar; ayırıcı `ink` %10. Adım numarası 32 px `surface` daire, `font-display`; tamamlanan adım `sage-pop` daire + onay (`on-pop`). |
+| **Düğmeler** | Hepsi hap (`radius-full`). Birincil: `accent` zemin, `on-accent` metin. İkincil: `surface-2`, `ink`. Metin düğmesi: `accent`. Yıkıcı: `danger`. Yükseklik 52 (tam genişlik) / 44 / 32 (çip; dokunma alanı 44'e genişletilir). Basınca 0,96 ölçek (`ease-spring`). Metne ok (→) eklenmez. |
 | **Adımlayıcı ve hızlı miktarlar** | −/+ adımlayıcı; "+150", "+250", "+500" çipleri; özel bardaklar. |
-| **Bölümlü seçici** | Gün / Hafta / Ay / Yıl; iOS tarzı kayan seçim göstergesi. |
-| **Anahtar (toggle)** | Safari 17.4+ `<input type="checkbox" switch>` (native görünüm); diğer tarayıcılarda aynı görünümlü özel anahtar. Açık rengi `sage-ink`. |
+| **Bölümlü seçici** | Hap biçimli iz (`surface-2`, 40 yükseklik); seçili öğe `surface` hap + `shadow-thumb`, kayan gösterge. |
+| **Anahtar (toggle)** | Safari 17.4+ `<input type="checkbox" switch>` (native görünüm); diğer tarayıcılarda aynı görünümlü özel anahtar. Açık rengi `sage-mid` (beyaz üstünde ≥3:1, arayüz bileşeni eşiği). |
 | **Ölçek seçici (1–5)** | Ruh hali, enerji, açlık/tokluk, kalite: 5 büyük düğme, Lucide ikon + metin etiketi; seçili olan aile `fill` + `ink` kenar. |
-| **Çip / etiket** | Seçilince onay ikonu da çıkar (yalnızca renk değil). |
-| **Sayı girişi** | `inputmode="decimal"`; virgül ve nokta kabul; birim soneki; ≥16 px. |
+| **Çip / etiket** | Hap; aile `fill` zemin + aile `ink` ikon ve metin. Seçilince onay ikonu da çıkar (yalnızca renk değil). |
+| **Sayı girişi** | `inputmode="decimal"`; virgül ve nokta kabul; birim soneki; ≥16 px; `surface-2`, `radius-sm`. |
 | **Tarih / saat** | Native `type="date"` / `type="time"` (iOS çarkları); hazır seçenekler: "Şimdi", "15 dk önce", "Dün". |
-| **Bildirim (toast)** | Sekme çubuğunun üstünde; 4 sn; tek seferde bir tane; "Geri al" eylemi; `aria-live="polite"`. |
+| **Bildirim (toast)** | Kapsülün 12 üstünde; `ink` zemin, `bg` metin, eylem `accent-fill`; `radius-md`; 4 sn; tek seferde bir tane; "Geri al" eylemi; `aria-live="polite"`. |
 | **Üst bant (hatırlatma)** | Uygulama açıkken üstte; dokununca ilgili eylem; yukarı kaydırarak kapatma. |
-| **Boş durum** | Aile `fill` daire içinde 40 px Lucide ikon + tek cümle + birincil eylem. |
+| **Boş durum** | 88 px **çiçek** rozet (aile `fill`) içinde 40 px aile `ink` ikon + tek cümle + birincil eylem. |
+| **Not kutusu** | Dürüstlük ve uyarı notları: aile `fill` zemin + aile `ink` metin ve ikon, `radius-sm`. |
 | **İskelet** | Yalnızca 150 ms'den uzun süren yüklemelerde (modül parçası, analiz hesabı); yuvarlak bloklar, 1,2 sn yavaş opaklık nabzı; azaltılmış harekette sabit. |
 | **Grafik kabı** | Başlık + dönem seçici; yalnızca yatay en fazla 3 kılavuz çizgisi (`hairline`); eksen `ink-3` 12 pt; seriler `mid`; dokununca değer kartı; "Tablo olarak göster" seçeneği. |
-| **Takvim hücresi** | Min 44×44; bugün `ink` halka; seçili `ink` dolu; en fazla 3 modül noktası + "+"; döngü katmanı §2.6. |
+| **Takvim** | `surface` kart, `radius-lg`; ay adı `font-display` `text-title-2`; gezinme düğmeleri `accent-fill` daire + `accent` ok. Hafta sonu başlıkları `accent`. Hücre min 44×44, rakam `font-rounded`; bugün 2 px `accent` halka + `accent` rakam; seçili gün `accent` **çiçek** + `on-accent` rakam; en fazla 3 modül noktası + "+"; döngü katmanı §2.6. |
 | **Yıllık ısı haritası** | 31 sütun × 12 satır; hücre 9 px, aralık 2 px (361 pt'ye sığar); §2.7 ölçeği. |
 | **Zaman çizelgesi öğesi** | Saat (`text-footnote`, tabular, `ink-3`) + modül ikon çipi + metin + değer; dikey `hairline` bağlantı. |
 | **Check-in akışı** | Büyük alt panel; adım noktaları (gerçek bir sıra olduğu için); her adımda "Atla". |
-| **Kurulum rehberi** | Tarayıcıda açılınca tam ekran; Safari paylaş ikonu (Lucide `share`) ile 3 adım. |
+| **Kurulum rehberi** | Tarayıcıda açılınca tam ekran; uygulama ikonu, `font-display` başlık, Safari paylaş ikonu (Lucide `share`) ile 3 numaralı adım. |
 | **Onay sayfası** | Yıkıcı eylemler için iOS eylem sayfası tarzı; tüm verileri silmede `SİL` yazma kutusu. |
 
 ## 8. Hareket
@@ -324,19 +357,21 @@ yalnızca ibreyi etkiler.
 | Token | Değer | Kullanım |
 |---|---|---|
 | `duration-fast` | 120 ms | Basma geri bildirimi, sekme değişimi (çapraz geçiş) |
-| `duration-base` | 200 ms | Anahtar, çip, küçük durum değişimi |
-| `duration-medium` | 320 ms | Sayfa geçişi |
+| `duration-base` | 200 ms | Anahtar, çip, küçük durum değişimi, Hızlı Ekle dönüşü |
+| `duration-medium` | 320 ms | Sayfa geçişi, tek yaprağın açılması |
 | `duration-slow` | 500 ms | Grafik ilk çizimi |
+| `stagger-petal` | 18 ms | Gün Çiçeği yaprakları arası gecikme |
 | `ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Genel |
 | `ease-decelerate` | `cubic-bezier(0, 0, 0, 1)` | Giriş |
 | `ease-accelerate` | `cubic-bezier(0.3, 0, 1, 1)` | Çıkış |
+| `ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` | Dokunuş tepkisi ve yaprak açılması: hafif sekme |
 | `spring-sheet` | stiffness 380, damping 36 | Alt panel |
 | `spring-press` | stiffness 600, damping 30 | Düğme basma |
 | `spring-water` | stiffness 120, damping 18 | Su seviyesi |
 
 - **Sayfa geçişi:** iOS tarzı yatay itme (yeni sayfa sağdan, önceki %30 paralaks). Sekmeler arası yalnızca çapraz geçiş.
 - **Kutlama:** hedef tamamlanınca halkada tek yumuşak nabız + bildirim. Konfeti yok.
-- **Azaltılmış hareket:** tüm konum/ölçek animasyonları 150 ms opaklık geçişine dönüşür; kadran çizimi ve dalga yok.
+- **Azaltılmış hareket:** tüm konum/ölçek/dönüş animasyonları 150 ms opaklık geçişine dönüşür; çiçek açılması ve dalga yok.
 - Her bölümün kaydırınca "yukarı kayarak belirme" animasyonu ve her kartta hover geçişi **kullanılmaz**.
 
 ## 9. Etkileşim ve jestler
@@ -361,8 +396,9 @@ yalnızca ibreyi etkiler.
 
 ## 11. İkonografi
 
-- **Lucide React**, çizgi kalınlığı 1,75; boyutlar 16 / 20 / 24 / 28. İkonlar metin rengini (`currentColor`) alır.
-- Etkin sekme ikonu: Lucide'de dolu varyant olmadığından aynı ikon `currentColor` ile %18 opak dolgu + 2 çizgi kalınlığı.
+- **Lucide React**, çizgi kalınlığı **2** (Fraunces'in dolgun başlıklarıyla dengeli); boyutlar 16 / 20 / 24 / 28. İkonlar
+  metin rengini (`currentColor`) alır.
+- Etkin sekme ikonu: Lucide'de dolu varyant olmadığından aynı ikon `currentColor` ile %18 opak dolgu + 2,25 çizgi kalınlığı.
 - Emoji ikon olarak **kullanılmaz**.
 - Ruh hali ölçeği: Lucide yüz ikonları (`face-angry`, `face-slightly-frowning`, `face-neutral`, `face-slightly-smiling`,
   `face-grinning`) + metin etiketi. (lucide-react 1.94'te eski `angry/frown/meh/smile/laugh` adları kaldırıldı.)
@@ -370,13 +406,14 @@ yalnızca ibreyi etkiler.
   beslenme `utensils`, ilaç `pill`, kilo `scale`, alışkanlık `repeat`, rutin `list-checks`, görev `circle-check`,
   planlayıcı `calendar-clock`, günlük `notebook-pen`, hedef `target`, odak `timer`. Adlar lucide-react 1.94'te doğrulandı
   (Faz 0); eşleme `src/design/moduleIcons.ts`. Uyarı ikonu: `triangle-exclamation-point`, çöp: `trash`.
+- Gün Çiçeği şimdi işareti: `sun` / `moon`.
 
 ## 12. Erişilebilirlik kontrol listesi
 
 - [ ] Metin kontrastı ≥4,5:1, büyük metin ve anlamlı grafik öğeleri ≥3:1 (§2.5 tablosu)
 - [ ] Dokunma alanları ≥44×44
 - [ ] Tüm ikon düğmelerinde erişilebilir ad
-- [ ] Odak görünür (`lavender-ink` 2 px halka, 2 px boşluk)
+- [ ] Odak görünür (`accent` 2 px halka, 2 px boşluk)
 - [ ] Alt panellerde odak tuzağı ve kapatınca odağın geri dönmesi
 - [ ] Azaltılmış hareket ve iOS metin boyutu
 - [ ] Renk tek bilgi taşıyıcısı değil (döngü, ısı haritası, grafik serileri)
@@ -403,12 +440,17 @@ Doğurganlık penceresi (tahmini), Eğilim.
 ## 14. Kaçınılacaklar
 
 - Apple aktivite halkalarına benzeyen üçlü renkli kapanan halkalar
+- **1.0'ın görünümüne dönüş:** gri-lila zemin üstünde renksiz beyaz iOS ayar listeleri, küçük gri bölüm başlıkları,
+  her şeyi tek soluk lavantayla boyamak
+- Bütün arayüzü pembeye boğmak; ahududu vurgu, renk modül ailelerinden gelir (§2.4 kural 7)
+- Çiçek motifini §1'deki beş yerin dışına taşımak; kalp, kelebek, yıldız gibi ek süsler
+- Çocuksu öğeler: maskot, balon yazı, emoji, konfeti
 - Sıcak krem zemin + yüksek kontrastlı serif + kiremit vurgu kombinasyonu
 - Dekoratif gradyan yıkamaları, dokular, rastgele blur
-- Aynı yarıçap ve aynı gölgeli birbirinin aynı kart ızgarası
+- Aynı yarıçap ve aynı gri gölgeli birbirinin aynı beyaz kart ızgarası
 - Tümü büyük harf etiketler, başlık üstü küçük etiketler, ortası noktalı meta dizileri, düğme metnine ok
 - Her bölümde kendiliğinden giriş animasyonu
-- Emoji ikonlar, kırmızı "başarısız" vurguları, utandırıcı dil
+- Kırmızı "başarısız" vurguları, utandırıcı dil
 
 ## 15. Tailwind v4 eşlemesi
 
@@ -422,4 +464,10 @@ Doğurganlık penceresi (tahmini), Eğilim.
   denetlenir (`scripts/check-structure.mjs`, Faz 0).
 - Tailwind'in varsayılan renk paleti kaldırılmıştır (`--color-*: initial`); yalnızca bu dosyadaki renkler sınıf üretir.
 - Süreler `duration-fast|base|medium|slow` yardımcılarıyla; JS animasyonları `src/design/motion.ts` token'larını kullanır.
-- Güvenli alan: `pt-safe`, `pb-safe`; malzeme: `material`; sayılar: `tabular`.
+- Güvenli alan: `pt-safe`, `pb-safe`; sekme kapsülü payı: `pb-tabbar`, `--tabbar-clearance`; malzeme: `material`,
+  `material-bar`; sayılar: `tabular`.
+- Yazı: `font-display` (Fraunces; `SOFT`/`WONK` ayarları `--font-display--font-variation-settings` ile sınıfa gömülü),
+  `font-sans`, `font-rounded`, `font-serif`.
+- Renk: `bg-accent`, `text-accent`, `bg-accent-fill`, `text-on-accent`, `text-on-pop`, aile başına `*-fill`, `*-mid`,
+  `*-ink`, `*-pop` (ör. `bg-sun-fill`, `fill-rose-pop`). Statik sınıf eşlemesi `src/design/family.ts`.
+- Çiçek biçimi: `src/design/shapes.ts` (`bloomPath`, `petalPath`) ve `Bloom` bileşeni.

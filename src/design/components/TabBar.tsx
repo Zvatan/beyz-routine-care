@@ -2,7 +2,8 @@ import { Calendar, ChartLine, CircleUser, Plus, Sun, type LucideIcon } from 'luc
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router'
 import { cx } from '../cx'
-import { ICON_SIZE, ICON_STROKE } from '../icon'
+import { ICON_SIZE } from '../icon'
+import { Bloom } from './Bloom'
 
 interface Tab {
   to: string
@@ -20,9 +21,6 @@ const RIGHT: Tab[] = [
   { to: '/profile', labelKey: 'tabs.profile', icon: CircleUser },
 ]
 
-/** Tab bar height without the safe area (DESIGN_SYSTEM §4.3). */
-export const TAB_BAR_HEIGHT = 49
-
 function TabLink({ tab }: { tab: Tab }) {
   const { t } = useTranslation()
   const Icon = tab.icon
@@ -32,8 +30,8 @@ function TabLink({ tab }: { tab: Tab }) {
       end={tab.end}
       className={({ isActive }) =>
         cx(
-          'flex h-12.25 flex-col items-center justify-center gap-0.5 transition-colors duration-fast',
-          isActive ? 'text-lavender-ink' : 'text-ink-3',
+          'mx-0.5 flex h-13 flex-col items-center justify-center gap-0.5 rounded-full transition-colors duration-fast',
+          isActive ? 'bg-accent-fill text-accent' : 'text-ink-3 active:text-ink-2',
         )
       }
     >
@@ -43,37 +41,39 @@ function TabLink({ tab }: { tab: Tab }) {
           <Icon
             aria-hidden
             size={ICON_SIZE.l}
-            strokeWidth={isActive ? 2 : ICON_STROKE}
+            strokeWidth={isActive ? 2.25 : 2}
             fill={isActive ? 'currentColor' : 'none'}
             fillOpacity={isActive ? 0.18 : 0}
           />
-          <span className="text-tab font-medium">{t(tab.labelKey)}</span>
+          <span className="text-tab">{t(tab.labelKey)}</span>
         </>
       )}
     </NavLink>
   )
 }
 
-/** Five slots: two tabs, the raised Quick Add button, two tabs (PRD §5.1). */
+/**
+ * Floating capsule (DESIGN_SYSTEM §4.3, §7): two tabs, the Quick Add flower, two tabs (PRD §5.1).
+ * Its height and gap are tokens (--tabbar-*), so pages and toasts keep clear of it.
+ */
 export function TabBar({ onQuickAdd }: { onQuickAdd: () => void }) {
   const { t } = useTranslation()
   return (
-    <nav aria-label={t('tabs.label')} className="material fixed inset-x-0 bottom-0 z-30 border-t border-hairline pb-safe">
-      <div className="mx-auto grid max-w-150 grid-cols-5">
+    <nav aria-label={t('tabs.label')} className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-tabbar-gap">
+      <div className="pointer-events-auto mx-auto grid h-16 max-w-110 grid-cols-5 items-center rounded-full border border-hairline px-1 shadow-bar material-bar">
         {LEFT.map((tab) => (
           <TabLink key={tab.to} tab={tab} />
         ))}
-        <div className="flex items-start justify-center">
+        <div className="flex justify-center">
           <button
             type="button"
             onClick={onQuickAdd}
             aria-label={t('tabs.quickAdd')}
-            className={cx(
-              'flex size-14 -translate-y-2 items-center justify-center rounded-full bg-lavender-ink text-on-accent shadow-fab',
-              'transition-transform duration-fast ease-standard active:scale-96',
-            )}
+            className="group flex size-14 items-center justify-center rounded-full drop-fab"
           >
-            <Plus aria-hidden size={ICON_SIZE.xl} strokeWidth={2.25} />
+            <Bloom className="size-14" fillClass="fill-accent" shapeClassName="bloom-spin">
+              <Plus aria-hidden size={ICON_SIZE.xl} strokeWidth={2.5} className="text-on-accent" />
+            </Bloom>
           </button>
         </div>
         {RIGHT.map((tab) => (

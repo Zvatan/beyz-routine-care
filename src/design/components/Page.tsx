@@ -5,11 +5,14 @@ import { cx } from '../cx'
 import { ICON_SIZE, ICON_STROKE } from '../icon'
 
 interface PageProps {
+  /** Navigation title: the collapsed inline title, and the large title unless `largeTitle` is given */
   title: string
+  /** Large title text when it differs from the navigation title (Today greets: "Günaydın") */
+  largeTitle?: string
   /** Small line under the large title (e.g. today's date) */
   subtitle?: string
   /**
-   * Tab roots show a 34 pt large title that collapses into a 17 pt inline title on scroll.
+   * Tab roots show a 36 pt display-face large title that collapses into a 17 pt inline title on scroll.
    * Sub-pages show the inline title only, with a back button (standalone mode has no browser back).
    */
   variant?: 'tab' | 'sub'
@@ -22,7 +25,7 @@ interface PageProps {
 }
 
 /** Large-title header + content column (DESIGN_SYSTEM §7, §4.3). The document is the scroller. */
-export function Page({ title, subtitle, variant = 'tab', backLabel, backTo = '/', actions, children }: PageProps) {
+export function Page({ title, largeTitle, subtitle, variant = 'tab', backLabel, backTo = '/', actions, children }: PageProps) {
   const navigate = useNavigate()
   const largeTitleRef = useRef<HTMLHeadingElement>(null)
   const [collapsed, setCollapsed] = useState(variant === 'sub')
@@ -58,7 +61,7 @@ export function Page({ title, subtitle, variant = 'tab', backLabel, backTo = '/'
               <button
                 type="button"
                 onClick={goBack}
-                className="flex h-11 items-center gap-0.5 pe-2 text-body text-lavender-ink transition-opacity duration-fast active:opacity-60"
+                className="flex h-11 items-center gap-0.5 pe-2 text-body text-accent transition-opacity duration-fast active:opacity-60"
               >
                 <ChevronLeft aria-hidden size={ICON_SIZE.xl} strokeWidth={ICON_STROKE} />
                 <span className="max-w-32 truncate">{backLabel}</span>
@@ -66,13 +69,13 @@ export function Page({ title, subtitle, variant = 'tab', backLabel, backTo = '/'
             )}
           </div>
           {variant === 'sub' ? (
-            <h1 className="truncate text-headline text-ink">{title}</h1>
+            <h1 className="truncate font-display text-headline text-ink">{title}</h1>
           ) : (
             // Visual duplicate of the large title; screen readers get the h1 below
             <span
               aria-hidden
               className={cx(
-                'truncate text-headline text-ink transition-opacity duration-base',
+                'truncate font-display text-headline text-ink transition-opacity duration-base',
                 collapsed ? 'opacity-100' : 'opacity-0',
               )}
             >
@@ -83,14 +86,14 @@ export function Page({ title, subtitle, variant = 'tab', backLabel, backTo = '/'
         </div>
       </header>
       {variant === 'tab' && (
-        <div className="px-4 pt-1 pb-2">
-          <h1 ref={largeTitleRef} className="text-large-title text-ink">
-            {title}
+        <div className="px-5 pt-1 pb-3">
+          <h1 ref={largeTitleRef} className="font-display text-large-title text-ink">
+            {largeTitle ?? title}
           </h1>
-          {subtitle && <p className="text-subhead text-ink-2">{subtitle}</p>}
+          {subtitle && <p className="mt-0.5 text-subhead text-ink-2 first-letter:uppercase">{subtitle}</p>}
         </div>
       )}
-      <div className="flex flex-col gap-8 px-4 pt-2 pb-[calc(49px+env(safe-area-inset-bottom)+32px)]">{children}</div>
+      <div className="flex flex-col gap-8 px-4 pt-2 pb-tabbar">{children}</div>
     </div>
   )
 }

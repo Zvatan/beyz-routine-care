@@ -1,10 +1,11 @@
-import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react'
+import { CalendarDays, ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LOCALE } from '../../core/i18n/i18n'
 import { addDays, dayKeyToDate, parseDayKey, startOfWeek, toDayKey, type DayKey } from '../../core/time'
-import { IconButton } from '../../design/components/Button'
+import { Bloom } from '../../design/components/Bloom'
 import { Page } from '../../design/components/Page'
+import { SectionTitle } from '../../design/components/SectionTitle'
 import { cx } from '../../design/cx'
 import { ICON_SIZE, ICON_STROKE } from '../../design/icon'
 
@@ -25,6 +26,20 @@ function shiftMonth(first: DayKey, delta: number): DayKey {
 function monthGrid(first: DayKey): DayKey[] {
   const start = startOfWeek(first, 1)
   return Array.from({ length: 42 }, (_, i) => addDays(start, i))
+}
+
+/** Round accent-fill button: 40 px visual, 44 px hit area. */
+function MonthButton({ icon: Icon, label, onClick }: { icon: LucideIcon; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="relative flex size-10 items-center justify-center rounded-full bg-accent-fill text-accent transition-transform duration-base ease-spring before:absolute before:-inset-0.5 active:scale-92"
+    >
+      <Icon aria-hidden size={ICON_SIZE.m} strokeWidth={2.25} />
+    </button>
+  )
 }
 
 export function CalendarScreen() {
@@ -50,28 +65,32 @@ export function CalendarScreen() {
               setMonth(monthStart(today))
               setSelected(today)
             }}
-            className="h-11 px-3 text-body text-lavender-ink transition-opacity duration-fast active:opacity-60"
+            className="h-11 px-3 text-body font-semibold text-accent transition-opacity duration-fast active:opacity-60"
           >
             {t('calendar.today')}
           </button>
         ) : undefined
       }
     >
-      <section className="rounded-lg bg-surface px-2 pt-2 pb-3">
-        <div className="flex items-center justify-between ps-3">
-          <h2 className="text-title-3 text-ink first-letter:uppercase" aria-live="polite">
+      <section className="rounded-lg bg-surface px-2 pt-4 pb-3">
+        <div className="flex items-center justify-between gap-3 ps-3 pe-1.5">
+          <h2 className="font-display text-title-2 text-ink first-letter:uppercase" aria-live="polite">
             {monthTitle.format(dayKeyToDate(month))}
           </h2>
-          <div className="flex">
-            <IconButton icon={ChevronLeft} label={t('calendar.prevMonth')} onClick={() => setMonth(shiftMonth(month, -1))} />
-            <IconButton icon={ChevronRight} label={t('calendar.nextMonth')} onClick={() => setMonth(shiftMonth(month, 1))} />
+          <div className="flex gap-2">
+            <MonthButton icon={ChevronLeft} label={t('calendar.prevMonth')} onClick={() => setMonth(shiftMonth(month, -1))} />
+            <MonthButton icon={ChevronRight} label={t('calendar.nextMonth')} onClick={() => setMonth(shiftMonth(month, 1))} />
           </div>
         </div>
 
-        <div role="grid" aria-label={monthTitle.format(dayKeyToDate(month))} className="mt-1">
+        <div role="grid" aria-label={monthTitle.format(dayKeyToDate(month))} className="mt-3">
           <div role="row" className="grid grid-cols-7">
-            {weekdays.map((w) => (
-              <span key={w} role="columnheader" className="py-1.5 text-center text-caption font-semibold text-ink-3">
+            {weekdays.map((w, i) => (
+              <span
+                key={w}
+                role="columnheader"
+                className={cx('py-1.5 text-center text-caption font-semibold', i >= 5 ? 'text-accent' : 'text-ink-3')}
+              >
                 {w}
               </span>
             ))}
@@ -93,12 +112,23 @@ export function CalendarScreen() {
                       aria-label={dayTitle.format(dayKeyToDate(k))}
                       aria-current={isToday ? 'date' : undefined}
                       className={cx(
-                        'flex size-11 items-center justify-center rounded-full font-rounded text-body tabular transition-colors duration-fast',
-                        isSelected ? 'bg-ink font-semibold text-bg' : isToday ? 'font-semibold text-ink ring-2 ring-ink ring-inset' : '',
-                        !isSelected && !isToday && (outside ? 'text-ink-3 opacity-60' : 'text-ink active:bg-surface-2'),
+                        'relative flex size-11 items-center justify-center rounded-full font-rounded text-body tabular transition-colors duration-fast',
+                        isSelected
+                          ? 'font-semibold text-on-accent'
+                          : isToday
+                            ? 'font-semibold text-accent ring-2 ring-accent ring-inset'
+                            : outside
+                              ? 'text-ink-3 opacity-60'
+                              : 'text-ink active:bg-surface-2',
                       )}
                     >
-                      {Number(k.slice(8))}
+                      {isSelected ? (
+                        <Bloom className="size-11" fillClass="fill-accent">
+                          {Number(k.slice(8))}
+                        </Bloom>
+                      ) : (
+                        Number(k.slice(8))
+                      )}
                     </button>
                   </div>
                 )
@@ -108,13 +138,15 @@ export function CalendarScreen() {
         </div>
       </section>
 
-      <section aria-live="polite" className="flex flex-col gap-1.5">
-        <h2 className="px-4 text-footnote text-ink-3 first-letter:uppercase">{dayTitle.format(dayKeyToDate(selected))}</h2>
-        <div className="flex items-start gap-3 rounded-md bg-surface px-4 py-3.5">
-          <CalendarDays aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="mt-0.5 shrink-0 text-ink-3" />
-          <div className="flex flex-col">
-            <p className="text-body text-ink">{t('calendar.dayEmpty')}</p>
-            <p className="text-footnote text-ink-3">{t('calendar.dayEmptyHint')}</p>
+      <section aria-live="polite" className="flex flex-col gap-2">
+        <SectionTitle className="first-letter:uppercase">{dayTitle.format(dayKeyToDate(selected))}</SectionTitle>
+        <div className="flex items-start gap-3 rounded-md bg-surface p-4">
+          <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lavender-fill">
+            <CalendarDays size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="text-lavender-ink" />
+          </span>
+          <div className="flex flex-col gap-0.5">
+            <p className="text-headline text-ink">{t('calendar.dayEmpty')}</p>
+            <p className="text-subhead text-ink-2">{t('calendar.dayEmptyHint')}</p>
           </div>
         </div>
       </section>

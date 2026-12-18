@@ -7,7 +7,7 @@ export function NotFoundScreen() {
   const { t } = useTranslation()
   return (
     <Page title={t('app.shortName')} variant="sub" backLabel={t('tabs.today')} backTo="/">
-      <EmptyState icon={Compass} family="neutral" body={t('errors.notFound')} />
+      <EmptyState icon={Compass} family="sky" body={t('errors.notFound')} />
     </Page>
   )
 }

@@ -222,10 +222,11 @@ sonradan düzenlenebilir.
 
 ### M02 — Özelleştirilebilir günlük dashboard (Bugün)
 
-- **Başlık:** büyük başlık "Bugün", tarih, saate göre selamlama (Günaydın / İyi günler / İyi akşamlar).
-- **Ritim Kadranı (imza öğesi):** 24 saatlik gün kadranı — dış ince halka döngü ilerlemesi (M09),
+- **Başlık:** büyük başlık saate göre selamlama (Günaydın / İyi günler / İyi akşamlar; ad biliniyorsa "Günaydın, Beyz"),
+  altında tarih; kaydırınca satır içi başlık "Bugün".
+- **Ritim Kadranı (imza öğesi, görünümü "Gün Çiçeği"):** 24 yapraklı gün çiçeği — dış ince halka döngü ilerlemesi (M09),
   gece uyku yayı (M08), ilaç/rutin/görev işaretleri (M12/M05/M04), kafein işaretleri (M13), merkezde su dolumu (M07),
-  "şimdi" ibresi. Kapalı modüllerin katmanı çizilmez. Ayrıntılı tasarım: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.
+  "şimdi" işareti. Kapalı modüllerin katmanı çizilmez. Ayrıntılı tasarım: [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) §6.
 - **Öne çıkan kart (X04):** saate göre en ilgili tek kart (sabah check-in, sıradaki ilaç, akşam check-in, yatma hazırlığı).
 - **Widget alanı:** iki sütunlu ızgarada S (1×1), M (2×1), L (2×2) boyutlu widget'lar; "Düzenle" moduyla veya uzun basarak
   sürükle-bırak sıralama; widget ekle/çıkar/boyut değiştir. Düzen cihazda saklanır.

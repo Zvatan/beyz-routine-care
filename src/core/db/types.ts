@@ -33,7 +33,8 @@ export interface TimedEntry {
 export type NewRecord<T extends BaseRecord> = Omit<T, 'createdAt' | 'updatedAt' | 'deletedAt' | 'rev'> &
   Partial<Pick<BaseRecord, 'createdAt' | 'updatedAt' | 'deletedAt' | 'rev'>>
 
-export type ColorFamily = 'lavender' | 'sage' | 'sky' | 'rose' | 'sand' | 'neutral'
+/** DESIGN_SYSTEM §2.2. Stored on records (meds, habits…), so ids never change; `sun` added in design 2.0. */
+export type ColorFamily = 'lavender' | 'sage' | 'sky' | 'rose' | 'sand' | 'sun' | 'neutral'
 
 export type ModuleId =
   | 'planner'

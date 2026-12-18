@@ -21,7 +21,7 @@
     var metas = document.querySelectorAll('meta[name="theme-color"]')
     for (var i = 0; i < metas.length; i++) {
       metas[i].removeAttribute('media')
-      metas[i].setAttribute('content', theme === 'dark' ? '#14121B' : '#F7F6FB')
+      metas[i].setAttribute('content', theme === 'dark' ? '#1A0F1D' : '#FFF6F8')
     }
   }
   apply()

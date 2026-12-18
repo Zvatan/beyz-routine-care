@@ -72,7 +72,7 @@ export function AppShell() {
       </main>
       <TabBar onQuickAdd={() => setQuickAddOpen(true)} />
       <QuickAddSheet open={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
-      <ToastHost bottomOffset="calc(49px + env(safe-area-inset-bottom) + 12px)" />
+      <ToastHost bottomOffset="calc(var(--tabbar-clearance) + 12px)" />
       <UpdatePrompt />
       <ScrollRestoration />
     </>

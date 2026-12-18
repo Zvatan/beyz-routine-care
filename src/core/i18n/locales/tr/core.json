@@ -35,9 +35,12 @@
       "day": "İyi günler",
       "evening": "İyi akşamlar"
     },
-    "dialLabel": "Ritim kadranı. Saat {{time}}. Günün {{percent}} kadarı geride kaldı.",
+    "hello": "{{greeting}}, {{name}}",
+    "dialLabel": "Gün çiçeği. Saat {{time}}. Günün {{percent}} kadarı geride kaldı.",
     "dialDayLeft": "Gün bitimine {{duration}}",
     "setupTitle": "Başlarken",
+    "setupProgress": "{{done}}/{{total}}",
+    "setupProgressLabel": "{{total}} adımdan {{done}} tanesi tamam",
     "setupInstall": "Ana ekrana ekle",
     "setupInstallHint": "İnternetsiz açılır, veriler kalıcı olur",
     "setupModules": "Modüllerini seç",
@@ -77,13 +80,13 @@
     "title": "Hızlı ekle",
     "intro": "Yakında buraya cümleyle yazacaksın; uygulama ne demek istediğini anlayıp doğru yere kaydedecek.",
     "examplesTitle": "Böyle yazabileceksin",
-    "examples": [
-      "2 bardak su",
-      "23:30'da yattım 7'de kalktım",
-      "Bir Türk kahvesi",
-      "Ruh halim 4, biraz yorgunum",
-      "Yarın 10'da diş hekimi"
-    ],
+    "examples": {
+      "water": "2 bardak su",
+      "sleep": "23:30'da yattım 7'de kalktım",
+      "caffeine": "Bir Türk kahvesi",
+      "mood": "Ruh halim 4, biraz yorgunum",
+      "planner": "Yarın 10'da diş hekimi"
+    },
     "comingSoon": "Hızlı ekleme, su ve uyku kayıtlarıyla birlikte açılacak."
   },
   "profile": {

@@ -7,16 +7,16 @@ type Variant = 'primary' | 'secondary' | 'text' | 'destructive'
 type Size = 'full' | 'regular' | 'chip'
 
 const VARIANT: Record<Variant, string> = {
-  primary: 'bg-lavender-ink text-on-accent',
+  primary: 'bg-accent text-on-accent',
   secondary: 'bg-surface-2 text-ink',
-  text: 'bg-transparent text-lavender-ink',
+  text: 'bg-transparent text-accent',
   destructive: 'bg-danger text-on-accent',
 }
 
-// DESIGN_SYSTEM §7: heights 50 (full width) / 44 / 32 (chip, hit area extended to 44)
+// DESIGN_SYSTEM §7: every button is a pill; heights 52 (full width) / 44 / 32 (chip, hit area extended to 44)
 const SIZE: Record<Size, string> = {
-  full: 'h-12.5 w-full px-5 text-headline rounded-sm',
-  regular: 'h-11 px-4 text-headline rounded-sm',
+  full: 'h-13 w-full px-6 text-headline rounded-full',
+  regular: 'h-11 px-5 text-headline rounded-full',
   chip: 'h-8 px-3 text-subhead rounded-full before:absolute before:-inset-y-1.5 before:inset-x-0',
 }
 
@@ -41,7 +41,7 @@ export function Button({
       type={type}
       className={cx(
         'relative inline-flex shrink-0 select-none items-center justify-center gap-2 font-semibold',
-        'transition-transform duration-fast ease-standard active:scale-97',
+        'transition-transform duration-base ease-spring active:scale-96',
         'disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100',
         VARIANT[variant],
         SIZE[size],
@@ -62,7 +62,7 @@ export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEle
   tone?: 'ink' | 'accent' | 'muted'
 }
 
-const TONE = { ink: 'text-ink', accent: 'text-lavender-ink', muted: 'text-ink-3' } as const
+const TONE = { ink: 'text-ink', accent: 'text-accent', muted: 'text-ink-3' } as const
 
 /** 44 × 44 hit area around a 24 px icon. */
 export function IconButton({ icon: Icon, label, tone = 'accent', className, type = 'button', ...rest }: IconButtonProps) {
@@ -72,7 +72,7 @@ export function IconButton({ icon: Icon, label, tone = 'accent', className, type
       aria-label={label}
       className={cx(
         'inline-flex size-11 shrink-0 items-center justify-center rounded-full',
-        'transition-transform duration-fast ease-standard active:scale-97 disabled:opacity-40',
+        'transition-transform duration-base ease-spring active:scale-92 disabled:opacity-40',
         TONE[tone],
         className,
       )}

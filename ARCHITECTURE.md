@@ -90,7 +90,7 @@ src/
   design/
     tokens.css            Renk, tipografi, boşluk, yarıçap, hareket token'ları (Tailwind @theme)
     components/           Button, Sheet, ListGroup, ListRow, SwipeRow, ProgressRing, ScalePicker, Toast…
-    dial/                 Ritim Kadranı ve katmanları
+    dial/                 Ritim Kadranı (Gün Çiçeği) ve katmanları
     charts/               Recharts sarmalayıcıları (tembel)
   features/               Modüller arası özellikler
     today/  calendar/  quick-add/  insights/  profile/  onboarding/  checkin/  timeline/
@@ -120,7 +120,7 @@ Faz 0'da lint kuralıyla denetlenir.
 // core/modules/types.ts (taslak — belgeleme amaçlı)
 export interface ModuleDefinition {
   id: ModuleId;                        // 'water' | 'sleep' | 'cycle' | ...
-  family: ColorFamily;                 // 'sky' | 'lavender' | 'sage' | 'rose' | 'sand' | 'neutral'
+  family: ColorFamily;                 // 'sky' | 'lavender' | 'sage' | 'rose' | 'sand' | 'sun' | 'neutral'
   icon: IconName;
   dependsOn?: ModuleId[];              // ör. planner → ['tasks']
   tables: TableName[];                 // yedekleme ve "modül verisini sil" için

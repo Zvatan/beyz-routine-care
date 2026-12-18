@@ -8,7 +8,7 @@ export function SourcesScreen() {
   const { t } = useTranslation()
   return (
     <Page title={t('sources.title')} variant="sub" backLabel={t('profile.title')} backTo="/profile">
-      <EmptyState icon={BookOpen} family="neutral" body={t('sources.intro')} />
+      <EmptyState icon={BookOpen} family="sand" body={t('sources.intro')} />
     </Page>
   )
 }

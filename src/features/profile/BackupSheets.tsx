@@ -117,7 +117,7 @@ function CreateBackupBody({ onDone }: { onDone: () => void }) {
 
   return (
     <form onSubmit={(e) => void create(e)} className="flex flex-col gap-4">
-      <p className="flex gap-2 rounded-md bg-sand-fill px-3 py-2.5 text-subhead text-sand-ink">
+      <p className="flex gap-2 rounded-sm bg-sun-fill px-3 py-2.5 text-subhead text-sun-ink">
         <KeyRound aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="mt-px shrink-0" />
         {t('backup.passwordHint')}
       </p>
@@ -234,7 +234,7 @@ function RestoreBody() {
   const total = Object.values(step.payload.counts).reduce((a, b) => a + b, 0)
   return (
     <div className="flex flex-col gap-4">
-      <dl className="flex flex-col overflow-hidden rounded-md bg-surface-2">
+      <dl className="flex flex-col overflow-hidden rounded-sm bg-surface-2">
         <div className="flex justify-between gap-3 px-4 py-3">
           <dt className="text-body text-ink-2">{t('backup.previewCreatedAt')}</dt>
           <dd className="text-body text-ink">{formatDateTime(step.payload.createdAt)}</dd>

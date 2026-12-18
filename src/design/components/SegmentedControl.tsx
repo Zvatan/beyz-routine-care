@@ -38,14 +38,14 @@ export function SegmentedControl<T extends string>({ options, value, onChange, l
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className="relative grid h-9 rounded-sm bg-surface-2 p-0.5"
+      className="relative grid h-10 rounded-full bg-surface-2 p-1"
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
     >
       <span
         aria-hidden
-        className="absolute inset-y-0.5 start-0.5 rounded-xs bg-surface transition-transform duration-base ease-standard dark:bg-hairline"
+        className="absolute inset-y-1 start-1 rounded-full bg-surface shadow-thumb transition-transform duration-base ease-spring dark:bg-hairline"
         style={{
-          width: `calc((100% - 4px) / ${options.length})`,
+          width: `calc((100% - 8px) / ${options.length})`,
           transform: `translateX(${index * 100}%)`,
         }}
       />
@@ -63,9 +63,9 @@ export function SegmentedControl<T extends string>({ options, value, onChange, l
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cx(
-              'relative z-10 rounded-xs px-2 text-subhead transition-colors duration-base',
-              // 36 px visual height, 44 px hit area
-              'before:absolute before:-inset-y-1 before:inset-x-0',
+              'relative z-10 rounded-full px-2 text-subhead transition-colors duration-base',
+              // 32 px visual height inside the 40 px track, 44 px hit area
+              'before:absolute before:-inset-y-1.5 before:inset-x-0',
               selected ? 'font-semibold text-ink' : 'text-ink-2',
             )}
           >

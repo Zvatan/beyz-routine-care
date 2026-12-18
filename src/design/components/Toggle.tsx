@@ -12,7 +12,7 @@ export interface ToggleProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
 
 /**
  * On/off switch. Native switch where supported; elsewhere a checkbox styled to look the same
- * (`.toggle-fallback` in design/base.css). Accent colour is sage-ink.
+ * (`.toggle-fallback` in design/base.css). Accent colour is sage-mid.
  */
 export function Toggle({ checked, onChange, className, ...rest }: ToggleProps) {
   // `switch` is not in React's attribute types yet; an empty string renders it as a boolean attribute.

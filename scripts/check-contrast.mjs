@@ -34,11 +34,11 @@ function ratio(a, b) {
   return (l1 + 0.05) / (l2 + 0.05)
 }
 
-const FAMILIES = ['lavender', 'sage', 'sky', 'rose', 'sand']
+const FAMILIES = ['lavender', 'sage', 'sky', 'rose', 'sand', 'sun']
 const TEXT = 4.5
 const GRAPHIC = 3
 
-/** [foreground, background, threshold, note] — DESIGN_SYSTEM §2.5 plus pairs introduced in Phase 0 */
+/** [foreground, background, threshold, note] — DESIGN_SYSTEM §2.5 (design 2.0) */
 const PAIRS = [
   ['ink', 'bg', TEXT],
   ['ink', 'surface', TEXT],
@@ -46,24 +46,30 @@ const PAIRS = [
   ['ink-2', 'bg', TEXT],
   ['ink-3', 'surface', TEXT],
   ['ink-3', 'bg', TEXT],
-  // ink-3 on surface-2 is 4.34:1 in light → never used; input placeholders use ink-2
+  // ink-3 is never used on surface-2; secondary text on inputs uses ink-2
   ['ink-2', 'surface-2', TEXT, 'placeholder / secondary text on inputs'],
-  ['lavender-ink', 'surface', TEXT, 'brand: links, active tab'],
-  ['lavender-ink', 'bg', TEXT],
+  ['ink', 'surface-2', TEXT],
+  ['accent', 'surface', TEXT, 'brand: links, back button, today'],
+  ['accent', 'bg', TEXT],
+  ['accent', 'accent-fill', TEXT, 'active tab, month buttons'],
+  ['ink', 'accent-fill', TEXT],
+  ['on-accent', 'accent', TEXT, 'primary button, Quick Add, selected day'],
   ['danger', 'surface', TEXT],
   ['warning', 'surface', TEXT],
-  ['on-accent', 'lavender-ink', TEXT, 'primary button, Quick Add'],
   ['on-accent', 'danger', TEXT, 'destructive button'],
   ['on-accent', 'sage-ink', TEXT, 'swipe action'],
   ['bg', 'ink', TEXT, 'toast text'],
-  ['lavender-fill', 'ink', TEXT, 'toast action'],
+  ['accent-fill', 'ink', TEXT, 'toast action'],
   ['on-period', 'period', TEXT, 'logged period day'],
   ...FAMILIES.flatMap((f) => [
     [`${f}-ink`, `${f}-fill`, TEXT, 'text / progress arc on pastel'],
     ['ink', `${f}-fill`, TEXT],
-    [`${f}-ink`, 'surface', TEXT],
+    ['ink-2', `${f}-fill`, TEXT, 'secondary text on a colour-blocked card'],
+    [`${f}-ink`, 'surface', TEXT, 'icon / text on white (module card icon, pills)'],
+    [`${f}-ink`, 'bg', TEXT],
     [`${f}-mid`, 'bg', GRAPHIC, 'chart series'],
     [`${f}-mid`, 'surface', GRAPHIC, 'chart series'],
+    ['on-pop', `${f}-pop`, TEXT, 'icon / text on a pop shape'],
   ]),
 ]
 

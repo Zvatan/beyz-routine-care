@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Güncelleme | 17 Aralık 2026 |
+| Güncelleme | 18 Aralık 2026 |
 | Aktif faz | **Faz 0 — Temel** (sürüyor: kod tamam; repo/push, cihaz doğrulamaları ve faz kapısı bekliyor) |
 | MVP ilerlemesi | Hazırlık ✅ · Faz 0 🔶 · Faz 1 ⬜ · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
 
@@ -85,6 +85,9 @@
 | `apple-mobile-web-app-status-bar-style: default` | Durum çubuğu tema rengiyle uyumlu (açık/koyu) | — | — |
 | Geri yüklemeden sonra yeniden başlatma | Bugün'e döner, veriler geri gelir | — | — |
 | Yeni sürüm bildirimi ("Yenile") | Dağıtımdan sonra görünür, kendiliğinden yenilemez | — | — |
+| Gün Çiçeği yaprak renkleri (`color-mix(in oklch)`) ve açılma animasyonu | Renk geçişleri ve günde bir kez açılma görünür | Playwright WebKit ✅ (24 animasyon, oklch renkler). iPhone: — | — |
+| Fraunces başlık yazısı (gömülü, `SOFT`/`WONK`) | Türkçe harflerle yumuşak serif başlıklar | Playwright WebKit ✅. iPhone: — | — |
+| Yüzen kapsül sekme çubuğu + güvenli alan | Kapsül ana ekran çubuğunun üstünde, içerik altında kalmaz | Playwright 393 ve 320 px ✅. iPhone: — | — |
 
 ### Faz 0 notları ve kararlar
 
@@ -108,6 +111,20 @@
   haftalık şerit; Hızlı Ekle'de örnek cümleler; Profil'de kimlik başlığı ve satırlarda durum; Modüller'de açıklamalar.
   İlk sayfa JS 213,2 KB gzip.
 - Uygulama ikonu: marka lavantasında basit kadran motifi (`public/favicon.svg`), gerçek logo gelene kadar.
+- **Kullanıcı kararı (18 Ara):** "UI/UX inanılmaz banal, basmakalıp; yapay zekâyla yapıldığı çok belli. Kadınlara yönelik
+  cıvıl cıvıl ve güzel bir tasarım istiyorum." → DESIGN_SYSTEM **2.0 "Gün Çiçeği"** (önce doküman, sonra kod):
+  - Ritim Kadranı 24 yapraklı bir gün çiçeğine dönüştü: her yaprak bir saat, rengi o saatin gökyüzü rengi
+    (`design/dial/petals.ts`, tarayıcıda `color-mix(in oklch)`); yaşanan saatler tam renk, gelecek saatler soluk; şimdi
+    işareti güneş/ay; günün ilk açılışında yapraklar 04:00'ten başlayarak açar (`useFirstBloom`).
+  - Bahar bahçesi paleti: allık pembesi zemin, mürdüm metin, ahududu vurgu (`accent`); aileler canlı pasteller + yeni
+    `pop` tonu; yeni `sun` (ayçiçeği) ailesi — Ruh hali ve Hedefler buna geçti (`ColorFamily` birleşimine ekleme, göç yok).
+  - Başlık yazısı Fraunces (gömülü `@fontsource-variable/fraunces` 5.3.2, `full` eksenler, latin + latin-ext); gövde
+    sistem yazısı kaldı. İkon çizgisi 2. Anahtarların açık rengi `sage-mid`.
+  - Yüzen kapsül sekme çubuğu (iOS 26 gibi), çiçek biçimli Hızlı Ekle (`Bloom`), renk bloklu modül kartları ve
+    "Başlarken" kartı, hap düğmeler, takvimde çiçekle seçili gün, profilde çiçek avatar; uygulama ikonu yeni çiçek.
+  - Ölçümler: ilk sayfa JS **214,4 KB gzip**; önbellek 1,13 MB (Fraunces ~226 KB); kontrast 136/136; testler yeşil;
+    Playwright WebKit 393×659 açık/koyu + 320 px, konsol hatası yok.
+  - Not: güncel Playwright MCP, WebKit 2412 istedi; `npx @playwright/mcp install-browser webkit` ile kuruldu.
 
 ---
 

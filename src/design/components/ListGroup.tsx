@@ -5,17 +5,14 @@ import type { ColorFamily } from '../../core/db/types'
 import { cx } from '../cx'
 import { FAMILY } from '../family'
 import { ICON_SIZE, ICON_STROKE } from '../icon'
+import { SectionTitle } from './SectionTitle'
 
-/** iOS grouped list (DESIGN_SYSTEM §7). */
+/** Grouped list on a white card with a display-face section title (DESIGN_SYSTEM §7). */
 export function ListGroup({ header, footer, children }: { header?: string; footer?: ReactNode; children: ReactNode }) {
   const id = useId()
   return (
-    <section aria-labelledby={header ? id : undefined} className="flex flex-col gap-1.5">
-      {header && (
-        <h2 id={id} className="px-4 text-footnote text-ink-3">
-          {header}
-        </h2>
-      )}
+    <section aria-labelledby={header ? id : undefined} className="flex flex-col gap-2">
+      {header && <SectionTitle id={id}>{header}</SectionTitle>}
       <ul className="list-group overflow-hidden rounded-md bg-surface">{children}</ul>
       {footer && <div className="px-4 text-footnote text-ink-3">{footer}</div>}
     </section>
@@ -44,8 +41,8 @@ type ListRowProps = ListRowBaseProps &
 function Leading({ icon: Icon, family = 'neutral' }: { icon?: LucideIcon; family?: ColorFamily }) {
   if (!Icon) return null
   return (
-    <span aria-hidden className={cx('flex size-7 shrink-0 items-center justify-center rounded-xs', FAMILY[family].fillBg)}>
-      <Icon size={ICON_SIZE.s} strokeWidth={ICON_STROKE} className={FAMILY[family].inkText} />
+    <span aria-hidden className={cx('flex size-8 shrink-0 items-center justify-center rounded-xs', FAMILY[family].fillBg)}>
+      <Icon size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className={FAMILY[family].inkText} />
     </span>
   )
 }
@@ -57,7 +54,7 @@ export function ListRow(props: ListRowProps) {
   const body = (
     <>
       <Leading icon={icon} family={family} />
-      <span className="list-row-body flex min-h-11 flex-1 items-center gap-3 self-stretch py-3 pe-4">
+      <span className="list-row-body flex min-h-13 flex-1 items-center gap-3 self-stretch py-3 pe-4">
         <span className="flex min-w-0 flex-1 flex-col">
           <span className={cx('text-body', destructive ? 'text-danger' : 'text-ink')}>{title}</span>
           {subtitle && <span className="text-footnote text-ink-3">{subtitle}</span>}

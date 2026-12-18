@@ -8,7 +8,7 @@ export function RemindersScreen() {
   const { t } = useTranslation()
   return (
     <Page title={t('reminders.title')} variant="sub" backLabel={t('profile.title')} backTo="/profile">
-      <p className="rounded-md bg-sage-fill px-4 py-3 text-subhead text-sage-ink">{t('reminders.honestNote')}</p>
+      <p className="rounded-sm bg-sage-fill px-4 py-3 text-subhead text-sage-ink">{t('reminders.honestNote')}</p>
       <EmptyState icon={Bell} family="sage" body={t('reminders.comingSoon')} />
     </Page>
   )

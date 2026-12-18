@@ -1,5 +1,5 @@
 /*
- * Design tokens — single source: DESIGN_SYSTEM.md. Raw values live only in this file.
+ * Design tokens — single source: DESIGN_SYSTEM.md (2.0, "Gün Çiçeği"). Raw values live only in this file.
  * Components use the Tailwind utilities generated from @theme below (bg-surface, text-sky-ink, rounded-lg …).
  * Contrast pairs are verified by `npm run check:contrast` (scripts/check-contrast.mjs reads this file).
  */
@@ -8,45 +8,69 @@
 
 /* ---------- Colour: light (DESIGN_SYSTEM §2.1–2.2) ---------- */
 :root {
-  --c-bg: #f7f6fb;
+  /* Blush-white paper, plum ink */
+  --c-bg: #fff6f8;
   --c-surface: #ffffff;
-  --c-surface-2: #efedf6;
-  --c-ink: #2c2838;
-  --c-ink-2: #5e596e;
-  --c-ink-3: #716c82;
-  --c-hairline: #dedbe8;
-  --c-danger: #b3261e;
+  --c-surface-2: #fbe8ef;
+  --c-ink: #2e1432;
+  --c-ink-2: #67475f;
+  --c-ink-3: #80627a;
+  --c-hairline: #f3d9e3;
+  --c-danger: #c0262d;
   --c-warning: #8a5a00;
-  --c-scrim: rgb(20 18 27 / 0.32);
-  /* Text/icons on a solid accent (primary button, FAB, swipe action) */
-  --c-on-accent: #ffffff;
+  --c-scrim: rgb(46 20 50 / 0.32);
 
-  --c-lavender-fill: #d9d1f3;
-  --c-lavender-mid: #7b68c8;
-  --c-lavender-ink: #5b4ba0;
-  --c-sage-fill: #cfe0cc;
-  --c-sage-mid: #5a8a66;
-  --c-sage-ink: #36613f;
-  --c-sky-fill: #cfe4f4;
-  --c-sky-mid: #3e7db3;
-  --c-sky-ink: #2a6391;
-  --c-rose-fill: #eecdd0;
-  --c-rose-mid: #b5566b;
-  --c-rose-ink: #8c3b4f;
-  --c-sand-fill: #efe4d2;
-  --c-sand-mid: #9c7535;
-  --c-sand-ink: #6b4e1f;
+  /* Brand: raspberry */
+  --c-accent: #be1456;
+  --c-accent-fill: #ffdeea;
+  /* Text/icons on a solid accent, danger or sage-ink fill */
+  --c-on-accent: #ffffff;
+  /* Text/icons on a pop fill — dark in both themes */
+  --c-on-pop: #2e1432;
+
+  /* Families: fill (pastel surface) · mid (chart series) · ink (text, icon, progress arc) · pop (decorative shape) */
+  --c-lavender-fill: #e9dcff;
+  --c-lavender-mid: #8559e8;
+  --c-lavender-ink: #5a28b8;
+  --c-lavender-pop: #a98bff;
+  --c-sage-fill: #c6f1da;
+  --c-sage-mid: #17996a;
+  --c-sage-ink: #0a6644;
+  --c-sage-pop: #4fd89f;
+  --c-sky-fill: #cbe8ff;
+  --c-sky-mid: #1a84d6;
+  --c-sky-ink: #0b5a9e;
+  --c-sky-pop: #5cb9ff;
+  --c-rose-fill: #ffd6e5;
+  --c-rose-mid: #db3a78;
+  --c-rose-ink: #a8164f;
+  --c-rose-pop: #ff73a8;
+  --c-sand-fill: #ffe0c2;
+  --c-sand-mid: #c9640a;
+  --c-sand-ink: #8f4300;
+  --c-sand-pop: #ffa052;
+  --c-sun-fill: #ffeda0;
+  --c-sun-mid: #a88000;
+  --c-sun-ink: #6e5200;
+  --c-sun-pop: #ffce3a;
 
   /* Cycle colour language (§2.6) */
-  --c-period: #a84860;
+  --c-period: #b3245a;
   --c-on-period: #ffffff;
 
-  /* Floating elements only (§5); none in dark theme */
-  --shadow-sheet-value: 0 -8px 32px rgb(44 40 56 / 0.12);
-  --shadow-fab-value: 0 6px 16px rgb(91 75 160 / 0.28);
+  /* Floating elements only (§5) */
+  --shadow-sheet-value: 0 -10px 40px rgb(46 20 50 / 0.16);
+  --shadow-bar-value: 0 10px 30px rgb(46 20 50 / 0.14), 0 1px 2px rgb(46 20 50 / 0.06);
+  /* drop-shadow() so it follows the flower outline of Quick Add */
+  --shadow-fab-value: 0 6px 10px rgb(190 20 86 / 0.32);
+  --shadow-thumb-value: 0 1px 3px rgb(46 20 50 / 0.14);
 
-  /* Material: tab bar + collapsed header only */
-  --c-material: rgb(247 246 251 / 0.72);
+  /* Material: collapsed header (bg) and the floating tab bar (surface) */
+  --c-material: rgb(255 246 248 / 0.8);
+  --c-material-bar: rgb(255 255 255 / 0.8);
+
+  /* Gün Çiçeği: petals of hours still ahead (§6.1) */
+  --petal-rest-opacity: 0.34;
 
   /* Dynamic type: written by design/typeScale.ts from iOS text size (clamped 0.88–1.6) */
   --type-scale: 1;
@@ -56,52 +80,72 @@
 
 /* ---------- Colour: dark ---------- */
 [data-theme='dark'] {
-  --c-bg: #14121b;
-  --c-surface: #1e1b27;
-  --c-surface-2: #2a2635;
-  --c-ink: #f2f0f7;
-  --c-ink-2: #bdb8cc;
-  --c-ink-3: #9a94ac;
-  --c-hairline: #3a3547;
-  --c-danger: #f2b8b5;
-  --c-warning: #f3c97a;
-  --c-scrim: rgb(0 0 0 / 0.48);
-  --c-on-accent: #14121b;
+  /* Plum night */
+  --c-bg: #1a0f1d;
+  --c-surface: #26182b;
+  --c-surface-2: #34223b;
+  --c-ink: #fff0f6;
+  --c-ink-2: #e5cadc;
+  --c-ink-3: #c2a3b9;
+  --c-hairline: #412d48;
+  --c-danger: #ffb3b0;
+  --c-warning: #f7cf7e;
+  --c-scrim: rgb(0 0 0 / 0.55);
 
-  --c-lavender-fill: #3b3360;
-  --c-lavender-mid: #9c8be6;
-  --c-lavender-ink: #c9bef5;
-  --c-sage-fill: #2c4535;
-  --c-sage-mid: #7fb08b;
-  --c-sage-ink: #afd3b4;
-  --c-sky-fill: #24405a;
-  --c-sky-mid: #6fa6d6;
-  --c-sky-ink: #a9cfee;
-  --c-rose-fill: #4f2e37;
-  --c-rose-mid: #d9879a;
-  --c-rose-ink: #f0b9c2;
-  --c-sand-fill: #3d3326;
-  --c-sand-mid: #d2ae72;
-  --c-sand-ink: #ebd3a8;
+  --c-accent: #ff8fba;
+  --c-accent-fill: #4f1a36;
+  --c-on-accent: #2a0b1c;
+  --c-on-pop: #2e1432;
 
-  --c-period: #d9879a;
-  --c-on-period: #1e1b27;
+  --c-lavender-fill: #3a2766;
+  --c-lavender-mid: #a688ff;
+  --c-lavender-ink: #d9c9ff;
+  --c-sage-fill: #123f2d;
+  --c-sage-mid: #43c98f;
+  --c-sage-ink: #a4eecb;
+  --c-sky-fill: #123a5e;
+  --c-sky-mid: #4fa9f0;
+  --c-sky-ink: #aedbff;
+  --c-rose-fill: #521a34;
+  --c-rose-mid: #f2669e;
+  --c-rose-ink: #ffbbd5;
+  --c-sand-fill: #4a2a10;
+  --c-sand-mid: #f0913e;
+  --c-sand-ink: #ffd2a6;
+  --c-sun-fill: #5a3f06;
+  --c-sun-mid: #e0b428;
+  --c-sun-ink: #ffe58f;
+  /* pop tones are the same in both themes */
+
+  --c-period: #f2669e;
+  --c-on-period: #26182b;
 
   --shadow-sheet-value: none;
-  --shadow-fab-value: none;
+  --shadow-bar-value: 0 10px 30px rgb(0 0 0 / 0.5);
+  --shadow-fab-value: 0 0 0 transparent;
+  --shadow-thumb-value: none;
 
-  --c-material: rgb(20 18 27 / 0.72);
+  --c-material: rgb(26 15 29 / 0.8);
+  --c-material-bar: rgb(38 24 43 / 0.82);
+
+  --petal-rest-opacity: 0.34;
 
   color-scheme: dark;
 }
 
-/* ---------- Motion (§8) ---------- */
+/* ---------- Motion (§8) and layout constants ---------- */
 :root {
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-medium: 320ms;
   --duration-slow: 500ms;
   --duration-reduced: 150ms;
+  --stagger-petal: 18ms;
+
+  /* Floating tab bar (§4.3): capsule height + gap to the screen edge */
+  --tabbar-height: 64px;
+  --tabbar-gap: max(12px, env(safe-area-inset-bottom));
+  --tabbar-clearance: calc(var(--tabbar-height) + var(--tabbar-gap));
 }
 
 @theme inline {
@@ -119,45 +163,59 @@
   --color-danger: var(--c-danger);
   --color-warning: var(--c-warning);
   --color-scrim: var(--c-scrim);
+  --color-accent: var(--c-accent);
+  --color-accent-fill: var(--c-accent-fill);
   --color-on-accent: var(--c-on-accent);
+  --color-on-pop: var(--c-on-pop);
   --color-material: var(--c-material);
   --color-lavender-fill: var(--c-lavender-fill);
   --color-lavender-mid: var(--c-lavender-mid);
   --color-lavender-ink: var(--c-lavender-ink);
+  --color-lavender-pop: var(--c-lavender-pop);
   --color-sage-fill: var(--c-sage-fill);
   --color-sage-mid: var(--c-sage-mid);
   --color-sage-ink: var(--c-sage-ink);
+  --color-sage-pop: var(--c-sage-pop);
   --color-sky-fill: var(--c-sky-fill);
   --color-sky-mid: var(--c-sky-mid);
   --color-sky-ink: var(--c-sky-ink);
+  --color-sky-pop: var(--c-sky-pop);
   --color-rose-fill: var(--c-rose-fill);
   --color-rose-mid: var(--c-rose-mid);
   --color-rose-ink: var(--c-rose-ink);
+  --color-rose-pop: var(--c-rose-pop);
   --color-sand-fill: var(--c-sand-fill);
   --color-sand-mid: var(--c-sand-mid);
   --color-sand-ink: var(--c-sand-ink);
+  --color-sand-pop: var(--c-sand-pop);
+  --color-sun-fill: var(--c-sun-fill);
+  --color-sun-mid: var(--c-sun-mid);
+  --color-sun-ink: var(--c-sun-ink);
+  --color-sun-pop: var(--c-sun-pop);
   --color-period: var(--c-period);
   --color-on-period: var(--c-on-period);
 
   /* Typography (§3.1) */
   --font-*: initial;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-display--font-variation-settings: 'SOFT' 100, 'WONK' 1;
   --font-sans: -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
   --font-rounded: ui-rounded, 'Nunito Variable', -apple-system, system-ui, sans-serif;
   --font-serif: ui-serif, 'Literata Variable', Georgia, serif;
 
   /* Type scale (§3.2) — iOS "Large" reference, multiplied by --type-scale */
   --text-*: initial;
-  --text-large-title: calc(34px * var(--type-scale));
-  --text-large-title--line-height: calc(41px * var(--type-scale));
+  --text-large-title: calc(36px * var(--type-scale));
+  --text-large-title--line-height: calc(42px * var(--type-scale));
   --text-large-title--font-weight: 700;
   --text-title-1: calc(28px * var(--type-scale));
   --text-title-1--line-height: calc(34px * var(--type-scale));
   --text-title-1--font-weight: 700;
   --text-title-2: calc(22px * var(--type-scale));
   --text-title-2--line-height: calc(28px * var(--type-scale));
-  --text-title-2--font-weight: 700;
+  --text-title-2--font-weight: 650;
   --text-title-3: calc(20px * var(--type-scale));
-  --text-title-3--line-height: calc(25px * var(--type-scale));
+  --text-title-3--line-height: calc(26px * var(--type-scale));
   --text-title-3--font-weight: 600;
   --text-headline: calc(17px * var(--type-scale));
   --text-headline--line-height: calc(22px * var(--type-scale));
@@ -175,6 +233,7 @@
   /* Tab bar label (§7: 11 pt) */
   --text-tab: calc(11px * var(--type-scale));
   --text-tab--line-height: calc(13px * var(--type-scale));
+  --text-tab--font-weight: 600;
   --text-num-display-xl: calc(56px * var(--type-scale));
   --text-num-display-xl--line-height: calc(60px * var(--type-scale));
   --text-num-display-xl--font-weight: 600;
@@ -190,22 +249,24 @@
 
   /* Shape (§5) */
   --radius-*: initial;
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 28px;
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --radius-xl: 34px;
   --radius-full: 9999px;
 
   --shadow-*: initial;
   --shadow-sheet: var(--shadow-sheet-value);
-  --shadow-fab: var(--shadow-fab-value);
+  --shadow-bar: var(--shadow-bar-value);
+  --shadow-thumb: var(--shadow-thumb-value);
 
   /* Easing (§8) */
   --ease-*: initial;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-decelerate: cubic-bezier(0, 0, 0, 1);
   --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   --animate-*: initial;
   --animate-skeleton: skeleton-pulse 1.2s ease-in-out infinite;
@@ -249,15 +310,44 @@
   padding-inline-end: env(safe-area-inset-right);
 }
 
-/* Material (§5): tab bar and collapsed header only */
+/* Room under scrolling content for the floating tab bar (§4.3) */
+@utility pb-tabbar {
+  padding-bottom: calc(var(--tabbar-clearance) + 24px);
+}
+
+/* Material (§5): collapsed header and the floating tab bar only */
 @utility material {
   background-color: var(--c-material);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   backdrop-filter: blur(20px) saturate(180%);
 }
+@utility material-bar {
+  background-color: var(--c-material-bar);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Shaped shadow for the Quick Add flower (§5) */
+@utility drop-fab {
+  filter: drop-shadow(var(--shadow-fab-value));
+}
+
+@utility pb-tabbar-gap {
+  padding-bottom: var(--tabbar-gap);
+}
 
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* Gün Çiçeği centre text scales with the dial, not with Dynamic Type (§3.2, §6.1) */
+@utility text-dial-time {
+  font-size: 12cqw;
+  line-height: 1;
+}
+@utility text-dial-note {
+  font-size: 4.1cqw;
+  line-height: 1.25;
 }
 
 /* Reduced motion (§8): position/scale animations become a short fade; CSS transitions shortened */
