@@ -162,12 +162,12 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - [x] F1-01 `recharts` (3.11.3), `@dnd-kit/react` + `@dnd-kit/dom` (0.5.4), sabit sürüm + sarmalayıcılar: `design/charts`
   (`ChartFrame`, tembel `TimeSeriesChart`, `theme.ts`) ve `design/sortable` (`SortableList`, `SortableItem`, `moveItem`).
 - [ ] F1-02 Onboarding (M01): adımlar, modül seçimi hazır setleri, atlanabilir alanlar, Profil'den düzenleme.
-- [ ] F1-03 Su alan mantığı: `computeWaterGoal` + kaynak dökümü + hedef geçmişi + testler.
+- [x] F1-03 Su alan mantığı: `computeWaterGoal` + kaynak dökümü + hedef geçmişi + testler.
 - [ ] F1-04 Su modülü (M07): kayıt, bardaklar, modül ekranı, grafik, widget'lar, hızlı eylemler, NLP eşleştiricileri, hatırlatma sağlayıcısı.
-- [ ] F1-05 Uyku alan mantığı: süre, uyanış gününe atama, uyanıklık, çakışma, dairesel düzen, sosyal jetlag + testler.
+- [x] F1-05 Uyku alan mantığı: süre, uyanış gününe atama, uyanıklık, çakışma, dairesel düzen, sosyal jetlag + testler.
 - [ ] F1-06 Uyku modülü (M08): elle kayıt, Uyuyorum/Uyandım, ekran, grafik, widget, NLP.
 - [ ] F1-07 Ruh hali ve enerji (M10): ölçek seçici, duygular/bağlamlar, ekran, haftalık grafik, widget, NLP.
-- [ ] F1-08 Kafein alan mantığı: kalan miktar, son kahve saati + testler; içecek kütüphanesi değerlerini USDA FoodData Central ve Türk kahvesi literatürüyle kesinleştir (PRD R15 güncellenir).
+- [~] F1-08 Kafein alan mantığı: kalan miktar, son kahve saati + testler; içecek kütüphanesi değerlerini USDA FoodData Central ve Türk kahvesi literatürüyle kesinleştir (PRD R15 güncellenir).
 - [ ] F1-09 Kafein modülü (M13 + X05): kayıt, içecek yönetimi, eğri grafiği, widget, NLP.
 - [ ] F1-10 Ritim Kadranı: geometri, saat işaretleri, şimdi ibresi, uyku ve kafein katmanları, su merkezi (dokun / uzun bas), erişilebilir özet, ilk açılış animasyonu, azaltılmış hareket. **Skill:** frontend-design.
 - [ ] F1-11 Bugün ekranı (M02): başlık, öne çıkan kart (X04 temel), widget ızgarası S/M/L, düzenleme modu, düzen kalıcılığı.
@@ -194,6 +194,13 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - Geliştirici galerisi `#/dev` (yalnızca dev): Playwright'ta açık/koyu grafikler, dokununca değer kartı, tablo görünümü,
   klavyeyle sıralama + Türkçe duyurular doğrulandı. **Cihazda doğrulanacak:** dokunarak sürükleme (iPhone öykünmesinde
   fare olayları sürüklemeyi başlatmıyor; F1-11 widget düzenleme ile birlikte gerçek iPhone'da denenecek).
+- **F1-03 / F1-05 (18 Ara):** `modules/water/domain/goal.ts` (EFSA/ACSM hedefi, 50 ml yuvarlama, hedef geçmişi) ve
+  `modules/sleep/domain/sleep.ts` (süre, uyanış günü, saatten aralık, doğrulama, dairesel orta nokta, sosyal jetlag); 18 test,
+  PRD M07/M08 kabul örnekleri dahil.
+- **F1-08 araştırma (sürüyor):** USDA FoodData Central (API, mg/100 g) doğrulandı: filtre kahve 40 (FDC 171890), espresso 212
+  (171891), siyah çay 20 (173227), yeşil çay 12 (171917), kola 9 (174852), enerji içeceği 30 (171870, Red Bull şekersiz).
+  Türk kahvesi için birincil değer henüz doğrulanmadı (adaylar: Alpdoğan ve ark. 2002, Turk J Chem 26(2):295–302;
+  Elsahoryi ve ark. 2025, Nutrients 17(5):823 — çalışma hazırlığında 2,8 mg/mL). PRD R15 doğrulama bitince güncellenecek.
 
 ## Faz 2 — Planlama (v0.3.0) · başlarken ayrıntılandırılacak
 
