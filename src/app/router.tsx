@@ -24,6 +24,7 @@ export const routes: RouteObject[] = [
             path: 'profile',
             children: [
               { index: true, lazy: () => import('../features/profile/ProfileScreen').then((m) => ({ Component: m.ProfileScreen })) },
+              { path: 'me', lazy: () => import('../features/profile/ProfileEditScreen').then((m) => ({ Component: m.ProfileEditScreen })) },
               { path: 'modules', lazy: () => import('../features/profile/ModulesScreen').then((m) => ({ Component: m.ModulesScreen })) },
               { path: 'appearance', lazy: () => import('../features/profile/AppearanceScreen').then((m) => ({ Component: m.AppearanceScreen })) },
               { path: 'reminders', lazy: () => import('../features/profile/RemindersScreen').then((m) => ({ Component: m.RemindersScreen })) },

@@ -1,6 +1,8 @@
-import { useId, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
+import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
+import { ChevronDown } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cx } from '../cx'
+import { ICON_SIZE, ICON_STROKE } from '../icon'
 
 const control = 'w-full rounded-sm bg-surface-2 px-3 text-ink placeholder:text-ink-2 transition-shadow duration-fast'
 
@@ -26,6 +28,16 @@ export function Field({ label, hint, children }: FieldProps) {
 
 export function TextInput({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...rest} className={cx(control, 'h-11', className)} />
+}
+
+/** Native select (the iOS wheel picker) styled like the text fields, with its own chevron. */
+export function SelectInput({ className, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <span className="relative flex">
+      <select {...rest} className={cx(control, 'h-11 appearance-none pe-10', className)} />
+      <ChevronDown aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-ink-2" />
+    </span>
+  )
 }
 
 export function TextArea({ className, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {

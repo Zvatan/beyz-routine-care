@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Bell, BookOpen, Database, Info, LayoutGrid, SunMoon, UserRound } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, Database, Info, LayoutGrid, SunMoon, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { db } from '../../core/db/db'
 import { getMeta } from '../../core/db/repo'
 import { formatDateTime } from '../../core/i18n/format'
@@ -26,7 +27,7 @@ export function ProfileScreen() {
 
   return (
     <Page title={t('profile.title')}>
-      <section className="flex items-center gap-4 rounded-lg bg-lavender-fill p-4">
+      <Link to="/profile/me" className="flex items-center gap-4 rounded-lg bg-lavender-fill p-4 transition-transform duration-base ease-spring active:scale-98">
         <Bloom className="size-18" fillClass="fill-accent">
           {initial ? (
             <span aria-hidden className="font-display text-title-1 text-on-accent">
@@ -38,9 +39,10 @@ export function ProfileScreen() {
         </Bloom>
         <div className="flex min-w-0 flex-col gap-0.5">
           <h2 className="truncate font-display text-title-2 text-ink">{data?.name ?? t('profile.guest')}</h2>
-          {!data?.name && <p className="text-footnote text-ink-2">{t('profile.guestHint')}</p>}
+          <p className="text-footnote text-ink-2">{data?.name ? t('me.edit') : t('profile.guestHint')}</p>
         </div>
-      </section>
+        <ChevronRight aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="ms-auto shrink-0 text-lavender-ink" />
+      </Link>
 
       <ListGroup header={t('profile.sections.app')}>
         <ListRow

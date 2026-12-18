@@ -1,7 +1,7 @@
 import type { Table } from 'dexie'
 import type { AppDB, RecordTableName } from './db'
-import { DEFAULT_SETTINGS } from './defaults'
-import type { AppMetaKey, AppMetaRecord, BaseRecord, ErrorLogRecord, SettingsRecord } from './types'
+import { DEFAULT_PROFILE, DEFAULT_SETTINGS } from './defaults'
+import type { AppMetaKey, AppMetaRecord, BaseRecord, ErrorLogRecord, ProfileRecord, SettingsRecord } from './types'
 
 export const SOFT_DELETE_RETENTION_DAYS = 30
 export const ERROR_LOG_LIMIT = 200
@@ -102,6 +102,17 @@ export async function updateSettings(db: AppDB, patch: SettingsPatch): Promise<v
     const existing = await db.settings.get('settings')
     if (existing) await db.settings.update('settings', patch)
     else await db.settings.add({ ...structuredClone(DEFAULT_SETTINGS), ...patch })
+  })
+}
+
+export type ProfilePatch = Partial<Omit<ProfileRecord, keyof BaseRecord | 'id'>>
+
+/** Every profile field is optional (PRD M01); an `undefined` value clears that field. */
+export async function updateProfile(db: AppDB, patch: ProfilePatch): Promise<void> {
+  await db.transaction('rw', db.profile, async () => {
+    const existing = await db.profile.get('profile')
+    if (existing) await db.profile.update('profile', patch)
+    else await db.profile.add({ ...structuredClone(DEFAULT_PROFILE), ...patch })
   })
 }
 

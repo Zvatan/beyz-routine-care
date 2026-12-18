@@ -188,7 +188,7 @@
       "about": "Hakkında"
     },
     "guest": "Profilin",
-    "guestHint": "Adını ve bilgilerini kurulum adımında ekleyeceksin.",
+    "guestHint": "Adını ve bilgilerini buradan ekleyebilirsin.",
     "modulesOn": "{{count}} modül açık",
     "modulesNone": "Henüz modül seçilmedi",
     "backupNever": "Henüz yedek yok",
@@ -351,7 +351,8 @@
   },
   "sources": {
     "title": "Kaynaklar",
-    "intro": "Uygulamadaki hesaplar ve eşikler aşağıdaki kaynaklara dayanır. Ayrıntılar ilgili modüllerle birlikte eklenir."
+    "intro": "Uygulamadaki hesaplar ve eşikler aşağıdaki kaynaklara dayanır. Her hesabın yanında hangi kaynağı kullandığı yazar.",
+    "use": "Kullanım"
   },
   "about": {
     "title": "Hakkında",
@@ -430,5 +431,60 @@
     "gratitude": "Bugün neye minnettarsın?",
     "gratitudeHint": "İsteğe bağlı, yalnızca sende kalır.",
     "noSteps": "Bu check-in için açık modül yok. Niyetini yazabilirsin."
+  },
+  "me": {
+    "title": "Bilgilerim",
+    "edit": "Bilgilerini düzenle",
+    "privacy": "Bu bilgiler yalnızca bu cihazda kalır ve yalnızca kaynaklı hesaplarda (örneğin su hedefi) kullanılır. Hepsi isteğe bağlı.",
+    "name": "Sana nasıl hitap edelim?",
+    "namePlaceholder": "Adın (isteğe bağlı)",
+    "basics": "Temel bilgiler",
+    "birthDate": "Doğum tarihi",
+    "gender": "Cinsiyet",
+    "genders": {
+      "female": "Kadın",
+      "male": "Erkek",
+      "other": "Diğer",
+      "unspecified": "Belirtmek istemiyorum"
+    },
+    "genderNote": "Yalnızca su hedefi gibi kaynaklı önerilerde kullanılır. Belirtmezsen kaynakların orta noktası kullanılır.",
+    "height": "Boy (cm)",
+    "activity": "Hareket düzeyi",
+    "activities": {
+      "sedentary": "Hareketsiz",
+      "light": "Hafif",
+      "moderate": "Orta",
+      "high": "Yüksek"
+    },
+    "special": "Özel durum",
+    "specials": {
+      "none": "Yok",
+      "pregnant": "Hamileyim",
+      "breastfeeding": "Emziriyorum"
+    },
+    "specialNote": "Su hedefi ve kafein sınırı buna göre ayarlanır (EFSA).",
+    "rhythm": "Ritim",
+    "wake": "Uyanma",
+    "bedtime": "Yatma",
+    "work": "Çalışma düzeni",
+    "workRegular": "Düzenli",
+    "workIrregular": "Düzensiz",
+    "workDays": "Çalışma günleri",
+    "workStart": "Başlangıç",
+    "workEnd": "Bitiş",
+    "dayStart": "Gün başlangıcı",
+    "dayStartNote": "Bu saatten önceki kayıtlar bir önceki güne sayılır; gece 02:00'de içtiğin su dünün toplamına eklenir. Geçmiş kayıtlar değişmez.",
+    "goals": "Kişisel hedeflerin",
+    "goalOptions": {
+      "sleep": "Daha iyi uyku",
+      "water": "Daha fazla su",
+      "movement": "Düzenli hareket",
+      "stress": "Stres azaltma",
+      "cycle": "Döngümü anlamak",
+      "focus": "Odaklanma"
+    },
+    "goalCustom": "Kendi hedefin",
+    "goalAdd": "Ekle",
+    "goalRemove": "{{goal}} hedefini kaldır"
   }
 }
