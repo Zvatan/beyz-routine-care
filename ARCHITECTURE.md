@@ -121,32 +121,37 @@ derlemeden sonra `npm run check:bundle` ilk sayfa JS'inde bu kütüphanelerin iz
 ## 5. Modül sistemi
 
 ```ts
-// core/modules/types.ts (taslak — belgeleme amaçlı)
+// core/modules/types.ts (özet; kaynak gerçeği dosyanın kendisi)
 export interface ModuleDefinition {
   id: ModuleId;                        // 'water' | 'sleep' | 'cycle' | ...
+  code: string;                        // PRD izlenebilirliği (M07…)
   family: ColorFamily;                 // 'sky' | 'lavender' | 'sage' | 'rose' | 'sand' | 'sun' | 'neutral'
-  icon: IconName;
+  group: ModuleGroup; icon: ModuleIconName; phase: number;
   dependsOn?: ModuleId[];              // ör. planner → ['tasks']
   tables: TableName[];                 // yedekleme ve "modül verisini sil" için
-  loadLight: () => Promise<ModuleLight>;   // etkinse açılışta yüklenir (küçük)
-  loadRoutes: () => Promise<RouteObject[]>; // ekran açılınca yüklenir
 }
 
-export interface ModuleLight {
+export interface ModuleLight {          // modules/<id>/light.ts — etkinse açılışta yüklenir (küçük)
   widgets?: WidgetDefinition[];        // S / M / L boyutları, bileşenleri tembel
-  quickActions?: QuickAction[];        // Hızlı Ekle düğmeleri
-  nlpMatchers?: NlpMatcher[];          // doğal dil eşleştiricileri
-  dialLayer?: DialLayer;               // kadran katmanı
-  calendarLayer?: CalendarLayer;       // takvim noktaları / döngü katmanı
-  timeline?: TimelineProvider;         // zaman çizelgesi öğeleri
-  reminders?: ReminderProvider;        // hatırlatma oluşumları
-  checkinSteps?: CheckinStep[];        // sabah/akşam check-in adımları
+  quickActions?: QuickAction[];        // Hızlı Ekle düğmeleri (yazar + geri al döndürür)
+  nlpMatchers?: NlpMatcher[];          // doğal dil eşleştiricileri (eşzamanlı)
+  dial?: (ctx) => Promise<DialLayerData>;           // kadran katmanı: uyku, işaretler, su, erişilebilir cümle
+  timeline?: (ctx) => Promise<TimelineItem[]>;      // zaman çizelgesi öğeleri (sil + düzenle)
+  reminders?: (ctx) => Promise<ReminderOccurrence[]>; // hatırlatma oluşumları
+  checkinSteps?: CheckinStep[];        // sabah/akşam check-in adımları (tembel bileşen)
+  sheets?: Record<string, LazyComponent<ModuleSheetProps>>; // openModuleSheet ile açılan paneller
+  insights?: LazyComponent<InsightsProps>;          // Analiz sekmesindeki grafik (dönemli)
+  setup?: LazyComponent<{}>;           // onboarding "Modül kurulumu" adımındaki bölüm (PRD M01 adım 8)
   actions?: Record<string, ModuleAction>; // modüller arası eylemler (ör. 'addLog')
 }
 ```
 
 - **Kayıt defteri** (`core/modules/registry.ts`) tüm `ModuleDefinition`'ları statik içerir (birkaç KB).
-- **Etkin modüller** `modules` tablosundan okunur. Açılışta yalnızca etkin modüllerin `loadLight()` çağrılır (paralel).
+- **Etkin modüller** `modules` tablosundan okunur. Açılışta yalnızca etkin modüllerin ışığı yüklenir (paralel):
+  yükleyiciler `app/ModuleLights.tsx`'tedir (modül koduna dokunabilen tek katman); özellikler ışıklara
+  `useModuleLights()` bağlamıyla ulaşır. Sağlayıcılar düz `async` fonksiyonlardır; `useLiveQuery` içinde çağrılır ve
+  içlerindeki her Dexie sorgusu izlenir (canlı sorgu salt okunurdur: sağlayıcı yazmaz, tohumlama dışarıda yapılır).
+- Modül ekranları `modules/<id>/routes.tsx`'ten tembel yüklenir (`#/m/<id>/*`).
 - **Metrik sağlayıcılar** (`metrics.ts`) yalnızca analiz worker'ında yüklenir.
 - Bir modül kapatılınca verisi **silinmez**, yalnızca gizlenir. "Modül verisini sil" ayrı ve onaylı bir eylemdir.
 - `dependsOn` kuralı: planlayıcı açılırsa görevler de açılır; görevler kapatılmak istenirse planlayıcının da kapanacağı söylenir.
@@ -296,7 +301,8 @@ Akış: **normalleştir** (Türkçe küçük harf, kesme işaretli ekleri ayır:
   modunda `#/install` gösterilir (bkz. [PRD.md](PRD.md) §6.1). iOS 26'da ana ekrana eklenen site varsayılan olarak
   web uygulaması gibi açılır.
 - **Kalıcı depolama:** onboarding sonunda `navigator.storage.persist()`; sonuç ve `storage.estimate()` Profil → Veri'de.
-  (Faz 0'da onboarding olmadığından ilk standalone açılışta bir kez istenir; F1-02 bunu devralır.)
+  Onboarding yalnızca ana ekran uygulamasında (veya iOS dışı tarayıcıda) ve hiç modül kaydı olmayan yeni kurulumda
+  açılır; v0.1.0'dan gelen mevcut kurulum onboarding'i görmeden tamamlanmış sayılır (her alan Profil'den düzenlenir).
 - **Eski parça kurtarma:** dağıtım sonrası eski sürümde açık bir sayfa, yeni SW'nin sildiği tembel parçayı isterse
   `vite:preloadError` ile **bir kez** yeniden yüklenir (10 sn döngü koruması). Faz 0 duman testinde gözlendi.
 - **iOS notları:** standalone modda geri düğmesi yok (her alt sayfada uygulama içi geri); `100dvh`; klavye için

@@ -49,6 +49,12 @@ export const routes: RouteObject[] = [
     ],
   },
   {
+    path: '/welcome',
+    ErrorBoundary: RouteError,
+    HydrateFallback: BootFallback,
+    lazy: () => import('./OnboardingShell').then((m) => ({ Component: m.OnboardingShell })),
+  },
+  {
     path: '/install',
     ErrorBoundary: RouteError,
     HydrateFallback: BootFallback,

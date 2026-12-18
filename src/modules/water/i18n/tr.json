@@ -60,5 +60,10 @@
   },
   "reminder": "Su içme zamanı",
   "dial": "Su {{amount}} / {{goal}}.",
-  "quick": "Su +{{amount}}"
+  "quick": "Su +{{amount}}",
+  "setup": {
+    "title": "Günlük su hedefin",
+    "note": "Profilindeki bilgilere göre önerildi. İstediğin zaman Su ekranından değiştirebilirsin.",
+    "change": "Hedefi değiştir"
+  }
 }

@@ -5,7 +5,7 @@ import type { AppDB } from '../db/db'
 import { parseDayKey } from '../time'
 import { dependentsOf, disableWithDependents, enableWithDependencies, requiredBy } from './dependencies'
 import { MODULES, MODULE_IDS, getModule } from './registry'
-import { deleteModuleData, getEnabledModuleIds, setModuleEnabled } from './repo'
+import { deleteModuleData, getEnabledModuleIds, matchPreset, presetModules, setEnabledModules, setModuleConfig, setModuleEnabled } from './repo'
 
 describe('registry', () => {
   it('lists the 16 selectable modules once each', () => {
@@ -79,5 +79,36 @@ describe('repository', () => {
     await deleteModuleData(db, 'water')
     expect(await db.waterLogs.count()).toBe(0)
     await deleteModuleData(db, 'planner') // owns no tables
+  })
+})
+
+describe('presets', () => {
+  let db: AppDB
+  beforeEach(async () => {
+    db = await openTestDb()
+  })
+  afterEach(() => db.close())
+
+  it('applies a preset exactly and recognises it', async () => {
+    await setModuleEnabled(db, 'journal', true)
+    await setEnabledModules(db, presetModules('health'))
+    const enabled = await getEnabledModuleIds(db)
+    expect(enabled.has('journal')).toBe(false)
+    expect(enabled.has('water')).toBe(true)
+    expect(matchPreset(enabled)).toBe('health')
+    await setEnabledModules(db, ['planner'])
+    // planner brings tasks with it
+    expect([...(await getEnabledModuleIds(db))].sort()).toEqual(['planner', 'tasks'])
+    expect(matchPreset(await getEnabledModuleIds(db))).toBeNull()
+    await setEnabledModules(db, presetModules('all'))
+    expect(matchPreset(await getEnabledModuleIds(db))).toBe('all')
+  })
+
+  it('merges module config without enabling the module', async () => {
+    await setModuleConfig(db, 'cycle', { avgCycleLength: 30 })
+    await setModuleConfig(db, 'cycle', { avgPeriodLength: 5 })
+    const row = await db.modules.get('cycle')
+    expect(row?.config).toEqual({ avgCycleLength: 30, avgPeriodLength: 5 })
+    expect(row?.enabled).toBe(false)
   })
 })

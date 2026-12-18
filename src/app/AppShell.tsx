@@ -2,8 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { Navigate, Outlet, ScrollRestoration, useLocation, useNavigationType } from 'react-router'
 import { db } from '../core/db/db'
-import { runDailyPurge } from '../core/db/repo'
-import { isStandalone, requestPersistenceOnce, shouldShowInstallGate } from '../core/pwa'
+import { getMeta, runDailyPurge, setMeta } from '../core/db/repo'
+import { isIos, isStandalone, requestPersistenceOnce, shouldShowInstallGate } from '../core/pwa'
 import { cx } from '../design/cx'
 import { TabBar } from '../design/components/TabBar'
 import { ToastHost } from '../design/components/ToastHost'
@@ -55,18 +55,37 @@ function useThemeSync() {
 function useStartupTasks() {
   useEffect(() => {
     runDailyPurge(db).catch((e: unknown) => reportError(e, 'purge'))
-    // Phase 0: ask on first standalone launch. Onboarding (Phase 1) takes this over.
-    if (isStandalone()) requestPersistenceOnce(db).catch((e: unknown) => reportError(e, 'persist'))
   }, [])
+}
+
+/**
+ * Onboarding gate (PRD §6.1, M01): a fresh install in the home-screen app (or a non-iOS browser) starts with
+ * onboarding. An install that already has module records (from v0.1.0) counts as onboarded; storage persistence is
+ * asked at the end of onboarding instead of at first launch.
+ */
+function useOnboardingState(): 'pending' | 'done' | undefined {
+  const state = useLiveQuery(async () => {
+    if (await getMeta(db, 'onboardingCompletedAt')) return 'done' as const
+    return (await db.modules.count()) > 0 ? ('existing' as const) : ('pending' as const)
+  }, [])
+  useEffect(() => {
+    if (state !== 'existing') return
+    setMeta(db, 'onboardingCompletedAt', Date.now()).catch((e: unknown) => reportError(e, 'onboarding'))
+    if (isStandalone()) requestPersistenceOnce(db).catch((e: unknown) => reportError(e, 'persist'))
+  }, [state])
+  if (state === undefined) return undefined
+  return state === 'pending' && (isStandalone() || !isIos()) ? 'pending' : 'done'
 }
 
 export function AppShell() {
   const [gated] = useState(() => shouldShowInstallGate())
   const [quickAddOpen, setQuickAddOpen] = useState(false)
+  const onboarding = useOnboardingState()
   useThemeSync()
   useStartupTasks()
 
   if (gated) return <Navigate to="/install" replace />
+  if (onboarding === 'pending') return <Navigate to="/welcome" replace />
 
   return (
     <ModuleLightsProvider>

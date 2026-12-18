@@ -85,6 +85,7 @@ export const light: ModuleLight = {
       edit: { sheet: 'edit', props: { id: l.id } },
     })),
   reminders,
+  setup: lazy(() => import('./ui/WaterSetup')),
   sheets: {
     add: sheet('AddWaterSheet'),
     edit: sheet('EditWaterSheet'),

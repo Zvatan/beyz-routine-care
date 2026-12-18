@@ -56,4 +56,5 @@ export const light: ModuleLight = {
     drinks: lazy(() => sheets().then((m) => ({ default: m.DrinksSheet }))),
   },
   insights: lazy(() => import('./ui/CaffeineCharts')),
+  setup: lazy(() => import('./ui/CaffeineSetup')),
 }

@@ -136,6 +136,8 @@ export interface ModuleLight {
   sheets?: Readonly<Record<string, LazyComponent<ModuleSheetProps>>>
   /** The module's section on the Insights tab */
   insights?: LazyComponent<InsightsProps>
+  /** Its part of the onboarding "Modül kurulumu" step (PRD M01 step 8) */
+  setup?: LazyComponent<Record<string, never>>
   actions?: Record<string, ModuleAction>
 }
 

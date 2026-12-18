@@ -90,7 +90,7 @@ export function Timeline({ items, headingId }: { items: readonly TimelineItem[];
                   'h-9 shrink-0 rounded-full px-4 text-subhead transition-colors duration-base',
                   !selected && 'bg-surface text-ink-2',
                   selected && id && cx('font-semibold', FAMILY[family].fillBg, FAMILY[family].inkText),
-                  selected && !id && 'bg-accent-fill font-semibold text-accent',
+                  selected && !id && 'bg-ink font-semibold text-bg',
                 )}
               >
                 {id ? t(`modules.names.${id}`) : t('timeline.all')}

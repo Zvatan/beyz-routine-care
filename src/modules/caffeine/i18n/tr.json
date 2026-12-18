@@ -56,5 +56,10 @@
   "drinksSaved": "İçecekler kaydedildi",
   "sourceNote": "Varsayılan değerler USDA FoodData Central ve Türk kahvesi ölçümünden (Hancı ve ark. 2013) gelir; kendi değerlerinle değiştirebilirsin.",
   "dial": "Kafein bugün {{mg}} mg.",
-  "quick": "{{name}}"
+  "quick": "{{name}}",
+  "setup": {
+    "title": "İçeceklerin",
+    "body": "Kafein miktarları kaynaklı değerlerle hazır. Kendi içeceğini ekleyebilir ya da miktarları değiştirebilirsin.",
+    "edit": "İçecekleri düzenle"
+  }
 }

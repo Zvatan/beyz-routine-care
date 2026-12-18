@@ -486,5 +486,76 @@
     "goalCustom": "Kendi hedefin",
     "goalAdd": "Ekle",
     "goalRemove": "{{goal}} hedefini kaldır"
+  },
+  "onboarding": {
+    "progress": "{{total}} adımın {{current}}.",
+    "back": "Geri",
+    "next": "Devam",
+    "skip": "Atla",
+    "skipAll": "Kurulumu atla",
+    "welcome": {
+      "title": "Beyz Care'e hoş geldin",
+      "body": "Rutinlerin, sağlığın ve günün tek yerde. Kurulum birkaç dakika sürer; her adımı atlayabilirsin.",
+      "privacy": "Verilerin bu cihazda kalır. Hesap yok, sunucu yok, reklam yok.",
+      "start": "Başlayalım"
+    },
+    "name": {
+      "title": "Sana nasıl hitap edelim?",
+      "body": "Selamlamada kullanırız. Boş bırakabilirsin."
+    },
+    "modules": {
+      "title": "Neyi takip etmek istersin?",
+      "body": "Seçmediğin modüller hiçbir yerde görünmez. Sonradan Profil → Modüller'den açıp kapatabilirsin.",
+      "presetLabel": "Hazır setler",
+      "presets": {
+        "all": "Hepsi",
+        "health": "Sağlık",
+        "planning": "Planlama",
+        "custom": "Özel"
+      }
+    },
+    "basics": {
+      "title": "Seni biraz tanıyalım",
+      "body": "Yalnızca kaynaklı hesaplar için kullanılır; hepsi isteğe bağlı."
+    },
+    "rhythm": {
+      "title": "Günün ritmi",
+      "body": "Uyku ve çalışma saatlerin hatırlatmaları ve günün çiçeğini sana göre ayarlar."
+    },
+    "goals": {
+      "title": "Neye odaklanmak istersin?",
+      "body": "Seçtiklerin ileride öneriler için başlangıç olur."
+    },
+    "cycle": {
+      "title": "Döngün",
+      "body": "Bilmediğin alanları boş bırakabilirsin; kayıt girdikçe tahminler netleşir.",
+      "lastStart": "Son regl başlangıcı",
+      "periodLength": "Ortalama kanama süresi (gün)",
+      "cycleLength": "Ortalama döngü uzunluğu (gün)",
+      "regularity": "Döngü düzeni",
+      "regularities": {
+        "regular": "Düzenli",
+        "somewhat": "Biraz düzensiz",
+        "irregular": "Düzensiz",
+        "unknown": "Bilmiyorum"
+      },
+      "hormonal": "Hormonal doğum kontrolü kullanıyorum",
+      "warning": "Tahminler geçmiş kayıtlarına dayanır ve kesin değildir. Doğum kontrolü veya gebelikten korunma amacıyla kullanılmamalıdır."
+    },
+    "setup": {
+      "title": "Modüllerini hazırlayalım",
+      "body": "Önerileri istediğin zaman değiştirebilirsin."
+    },
+    "expectations": {
+      "title": "Bilmen gerekenler",
+      "reminders": "Hatırlatmalar yalnızca uygulama açıkken görünür. Uygulama kapalıyken bildirim gelmez.",
+      "backup": "Verilerin yalnızca bu cihazda durur. Telefon kaybolursa veya uygulama silinirse geri gelmez; düzenli olarak şifreli yedek al (Profil → Veri ve yedekleme).",
+      "storage": "Bitirdiğinde tarayıcıdan verilerini kalıcı tutmasını isteyeceğiz."
+    },
+    "done": {
+      "title": "Hazırsın",
+      "body": "Bugün ekranında günün çiçeği seni bekliyor. İlk kaydını ortadaki çiçekten, Hızlı Ekle ile yapabilirsin.",
+      "finish": "Bugün'e geç"
+    }
   }
 }

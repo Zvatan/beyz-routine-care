@@ -161,7 +161,7 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 
 - [x] F1-01 `recharts` (3.11.3), `@dnd-kit/react` + `@dnd-kit/dom` (0.5.4), sabit sürüm + sarmalayıcılar: `design/charts`
   (`ChartFrame`, tembel `TimeSeriesChart`, `theme.ts`) ve `design/sortable` (`SortableList`, `SortableItem`, `moveItem`).
-- [ ] F1-02 Onboarding (M01): adımlar, modül seçimi hazır setleri, atlanabilir alanlar, Profil'den düzenleme.
+- [x] F1-02 Onboarding (M01): adımlar, modül seçimi hazır setleri, atlanabilir alanlar, Profil'den düzenleme.
 - [x] F1-03 Su alan mantığı: `computeWaterGoal` + kaynak dökümü + hedef geçmişi + testler.
 - [x] F1-04 Su modülü (M07): kayıt, bardaklar, modül ekranı, grafik, widget'lar, hızlı eylemler, NLP eşleştiricileri, hatırlatma sağlayıcısı.
 - [x] F1-05 Uyku alan mantığı: süre, uyanış gününe atama, uyanıklık, çakışma, dairesel düzen, sosyal jetlag + testler.
