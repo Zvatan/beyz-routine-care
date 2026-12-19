@@ -9,7 +9,8 @@ import { Bloom } from '../../design/components/Bloom'
 import { cx } from '../../design/cx'
 import { FAMILY } from '../../design/family'
 import { ICON_SIZE } from '../../design/icon'
-import { useCalendarDots } from './data'
+import { MarkedDay } from '../../design/components/MarkedDay'
+import { useCalendarDots, useDayMarks } from './data'
 
 const dayTitle = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', weekday: 'long' })
 const MAX_DOTS = 3
@@ -24,7 +25,7 @@ function monthGrid(first: DayKey, weekStartsOn: 0 | 1): DayKey[] {
 export function LayerChips({ hidden, onToggle }: { hidden: ReadonlySet<ModuleId>; onToggle: (id: ModuleId) => void }) {
   const { t } = useTranslation()
   const { lights } = useModuleLights()
-  const ids = [...lights.entries()].filter(([, l]) => l.calendarDays).map(([id]) => id)
+  const ids = [...lights.entries()].filter(([, l]) => l.calendarDays || l.dayMarks).map(([id]) => id)
   if (!ids.length) return null
   return (
     <div role="group" aria-label={t('calendar.layers')} className="flex flex-wrap gap-2">
@@ -80,6 +81,7 @@ export function MonthView({
   const inMonth = (k: DayKey) => k.slice(0, 7) === month.slice(0, 7)
   const days = all.slice(35).some(inMonth) ? all : all.slice(0, 35)
   const dots = useCalendarDots(days[0] ?? month, days.at(-1) ?? month, hidden)
+  const marks = useDayMarks(days[0] ?? month, days.at(-1) ?? month, hidden)
 
   return (
     <div role="grid" aria-label={month} className="rounded-lg bg-surface px-2 pt-2 pb-3">
@@ -104,7 +106,12 @@ export function MonthView({
             const isSelected = k === selected
             const outside = !inMonth(k)
             const mods = dots?.get(k) ?? []
-            const label = [dayTitle.format(dayKeyToDate(k)), mods.length ? t('calendar.dots', { count: mods.length }) : '']
+            const mark = marks?.get(k)
+            const label = [
+              dayTitle.format(dayKeyToDate(k)),
+              mark?.label ?? '',
+              mods.length ? t('calendar.dots', { count: mods.length }) : '',
+            ]
               .filter(Boolean)
               .join(', ')
             return (
@@ -129,6 +136,9 @@ export function MonthView({
                     <Bloom className="size-11" fillClass="fill-accent">
                       {Number(k.slice(8))}
                     </Bloom>
+                  ) : mark ? (
+                    // The cycle layer (DESIGN_SYSTEM §2.6): logged filled, estimates dashed, dotted or hatched
+                    <MarkedDay mark={mark}>{Number(k.slice(8))}</MarkedDay>
                   ) : (
                     Number(k.slice(8))
                   )}

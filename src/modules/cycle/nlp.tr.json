@@ -1,0 +1,29 @@
+{
+  "nouns": ["regl", "reglim", "regli", "adetim", "adeti", "period"],
+  "start": ["başladı", "oldum", "geldi", "başlamış", "başlıyor", "oldu"],
+  "end": ["bitti", "bitmiş", "kesildi", "sona erdi"],
+  "spotting": ["lekelenme", "lekelenmem", "lekelendim"],
+  "symptoms": {
+    "kramp": "cramps",
+    "kramplar": "cramps",
+    "kasık ağrısı": "cramps",
+    "baş ağrısı": "headache",
+    "başım ağrıyor": "headache",
+    "şişkinlik": "bloating",
+    "şiştim": "bloating",
+    "göğüs hassasiyeti": "breastTenderness",
+    "akne": "acne",
+    "sivilce": "acne",
+    "yorgunluk": "fatigue",
+    "yorgunum": "fatigue",
+    "iştah": "appetite",
+    "bulantı": "nausea",
+    "midem bulanıyor": "nausea",
+    "bel ağrısı": "backPain",
+    "belim ağrıyor": "backPain",
+    "ruh hali dalgalanması": "moodSwings",
+    "uykusuzluk": "sleepIssues",
+    "uyku sorunu": "sleepIssues"
+  },
+  "adetPhrases": ["adet oldum", "adet oldu", "adet başladı", "adet geldi", "adet bitti"]
+}

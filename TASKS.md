@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Güncelleme | 19 Aralık 2026 |
-| Aktif faz | **Faz 2 — Planlama**: geliştirme bitti (F2-01…F2-11), kapının otomatik bölümü yeşil; iPhone kontrolü bekleniyor. Faz 1'in iPhone günü de hâlâ bekliyor (kullanıcı 19 Ara "diğer geliştirmelere devam et" dedi). Faz 0 ✅ v0.1.0 |
-| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 🔶 · Faz 2 🔶 · Faz 3 ⬜ · Faz 4 ⬜ |
+| Aktif faz | **Faz 3 — Döngü**: geliştirme bitti (F3-01…F3-09), kapının otomatik bölümü yeşil; iPhone kontrolü bekleniyor. Faz 1 ve Faz 2'nin iPhone kontrolleri de bekliyor (kullanıcı 19 Ara "3. faza geç" dedi). Faz 0 ✅ v0.1.0 |
+| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 🔶 · Faz 2 🔶 · Faz 3 🔶 · Faz 4 ⬜ |
 
 **Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
 
@@ -352,10 +352,64 @@ sürükle (14:30–15:00 kaydedildi); Takvim Ay (noktalar, katmanlar, gün ayrı
 
 ## Faz 3 — Döngü (v0.4.0)
 
-- [ ] `predictCycle` + 6 senaryo testi; kayıtlar (regl, kanama, semptom); onboarding döngü adımı.
-- [ ] Döngü takvimi (renk dili), yıllık harita, istatistikler, kadran döngü bandı, faz farkındalığı (X07).
-- [ ] Uyarı metinleri, hormonal yöntem ve gebelik davranışı, nazik yönlendirme kuralı.
-- [ ] Faz kapısı → v0.4.0.
+Başlangıç: 19 Ara, kullanıcının "3. faza geç" kararıyla (Faz 1 ve 2'nin iPhone kontrolleri paralel bekliyor).
+
+- [x] F3-01 Kaynak doğrulaması (CLAUDE.md kural 4): FIGO System 1 [R7] (24–38 gün, kanama ≤ 8 gün, düzenlilik 18–25 yaş ≤ 9,
+  26–41 ≤ 7, 42–45 ≤ 9 gün), Wilcox 1995 [R8] (ovülasyon gününde biten 6 günlük pencere), Bull 2019 [R9] (luteal 12,4 gün,
+  %95 7–17) birincil kaynaklardan teyit edildi. Hiç bilgi yokken döngü uzunluğu için **R22** Fehring 2006 (28,9 gün) eklendi;
+  kanama süresi için doğrulanmış bir ortalama bulunamadığından varsayılan **uydurulmadı** (PRD M09 adım 2 notu).
+- [x] F3-02 `predictCycle` (`modules/cycle/domain`): tamamlanan döngüler, 15/60 gün dışı "olası eksik kayıt", son 6 döngünün
+  yeniliğe ağırlıklı ortalaması, örneklem SD belirsizliği (yoksa ±3/±7), ovülasyon 12–16 gün önce, pencere −5/+1, evreler,
+  FIGO düzensizlik eşiği, nazik yönlendirme, hormonal yöntem, gebelikte duraklama, onboarding tarihinden ileri taşıma;
+  `dayMark` (§2.6 renk dili), `symptomDays`. **6 PRD senaryosu** elle hesaplanmış beklenen değerlerle + 9 kural testi.
+- [x] F3-03 Veri: regl başlat/bitir (çift kayıt yok), dönem düzenle/sil (geri al), günlük kanama/semptom/akıntı/not (tekil
+  `dayKey`: silinmiş satır geri getirilir), ayarların savunmacı okunması, yaş; depo testleri.
+- [x] F3-04 Döngü ekranı: özet (döngü günü, evre, en olası gün + aralık, doğurganlık penceresi + sabit uyarı), notlar
+  (hormonal, düzensizlik, olası eksik kayıt, kapatılabilir nazik yönlendirme, gebelikte duraklama), renk dilli takvim +
+  gösterge, regl kayıtları, döngü geçmişi çubukları, istatistikler (ortalamalar, değişkenlik, döngü gününe göre semptomlar —
+  en az 3 döngüden), yıllık harita (12 × 31), bilgi paneli; ayarlar paneli (ortalamalar, düzen, hormonal yöntem).
+- [x] F3-05 Kadranın döngü bandı (0,44 D) ve erişilebilir özet cümlesi; Bugün widget'ı (gün, evre, tahmini sonraki regl,
+  "Regl başladı/bitti").
+- [x] F3-06 Takvim sekmesinde Döngü katmanı (`dayMarks` sağlayıcısı + `MarkedDay`; ekran okuyucu etiketleri §2.6).
+- [x] F3-07 Hızlı Ekle: "Regl başladı / bitti / Döngü kaydı" eylemleri; doğal dil "regl oldum", "dün reglim başladı",
+  "adetim bitti", "kramp ve baş ağrısı", "lekelenme" ("5 adet paket geldi" regl sayılmaz). NLP testi 60.
+- [x] F3-08 Analiz'de döngü bölümü (geçmiş + istatistikler + uyarı); akışta regl başlangıç/bitiş ve günlük kayıt.
+- [x] F3-09 Onboarding döngü adımı (Faz 1'den) tahminin başlangıç kaynağı; Profil → Kaynaklar'a R22.
+- [~] F3-10 **Faz kapısı** → v0.4.0 (otomatik bölüm ✅; iPhone + VoiceOver kontrolü bekleniyor).
+
+### Faz 3 notları ve kararlar
+
+- **Belirsizlik saf standart sapmadır** (PRD M09 adım 4); kayıtlar birebir aynıysa aralık tek gündür (yapay alt sınır yok,
+  kaynaksız sayı eklenmedi).
+- **Ovülasyon/pencere genişliği** PRD kuralı gereği belirsizlikle büyür (14 ± 2 + SD, pencere −5/+1); ekranda "tahmini" ve
+  aralıkla, yanında sabit uyarı metni.
+- **Takvimde tahmin yalnızca bir sonraki döngü için** çizilir; uzak aylara belirsizliği artan çoklu tahmin yayılmadı
+  (kaynaklı bir genişleme kuralı yok).
+- **Gecikme** yalnızca kayıtlı reglden sonra; kayıt yokken onboarding tarihi bütün döngülerle ileri taşınır ve bu açıkça yazar.
+- Nazik yönlendirme kapatılınca o döngü boyunca gizli kalır (`gentleDismissedFor`); yeni döngüde koşul sürüyorsa yeniden çıkar.
+- Evre örüntüleri ve semptom istatistikleri yalnızca kullanıcının kendi verisinden, en az 3 tamamlanmış döngüyle (X07).
+
+### Faz 3 kapısı — sonuçlar (19 Aralık, otomatik bölüm)
+
+| # | Adım (ROADMAP §5) | Sonuç |
+|---|---|---|
+| 1 | Görevler | ✅ F3-01…F3-09 |
+| 2 | lint · typecheck · test · build | ✅ yerelde; 322 test (36 dosya), kapsam satır %96,7 (`cycle.ts` %99) |
+| 3 | Playwright duman testi (iPhone 15, WebKit, 393×659) | ✅ döngü ekranı, kadran bandı, takvim katmanı; Faz 0–2 regresyonu |
+| 4 | Önceki fazların regresyonu | ✅ |
+| 5 | Gerçek iPhone kontrol listesi | ⏳ kullanıcı (aşağıda) |
+| 6 | Performans bütçesi | ✅ ilk sayfa JS 231,7 KB gzip |
+| 7 | Hızlı erişilebilirlik | ✅ yeni çiftler mevcut token'larla (on-period/period 6,33; rose-ink/rose-fill 5,03; sky-ink/sky-fill 5,34); ⏳ VoiceOver |
+| 8 | TASKS / ROADMAP güncel | ✅ |
+| 9 | `v0.4.0` etiketi | ⏳ onaydan sonra |
+| 10 | Kullanıcı onayı | ⏳ |
+
+**Faz 3 iPhone kontrol listesi (kullanıcıyla):**
+- [ ] Döngü modülünü aç; "Regl başladı" → birkaç gün sonra "Regl bitti"; günlük kanama ve semptom kaydı.
+- [ ] Geçmiş reglleri "Geçmiş regl ekle" ile gir; 3 döngüden sonra tahminin kaynağı "kayıtlarından" olur, aralık daralır.
+- [ ] Kadranın dış bandı ve Takvim → Ay görünümündeki döngü renkleri; gösterge okunuyor.
+- [ ] VoiceOver: takvimde kayıtlı gün "Regl, kayıtlı", tahmin "Tahmini regl", pencere "Tahmini doğurganlık penceresi" okunuyor.
+- [ ] Hormonal yöntem açıkken pencere ve ovülasyon kayboluyor; Profil'de gebelik seçilince tahminler duruyor.
 
 ## Faz 4 — Bakım ve beden (v0.5.0 — MVP)
 
@@ -405,3 +459,4 @@ sürükle (14:30–15:00 kaydedildi); Takvim Ay (noktalar, katmanlar, gün ayrı
 | 2026-12-18 | Faz 0 | ✅ **v0.1.0.** iPhone kontrol listesi ve VoiceOver akışları kullanıcıyla geçti; faz kapısı tamam. Sıradaki: Faz 1 (onayla). |
 | 2026-12-18 | Faz 1 | F1-01…F1-18 tamam (kullanıcı: "her şeyi bitir ve pushla"). Onboarding, Bugün (kadran katmanları, kartlar, akış, öne çıkan kart), Hızlı Ekle + Türkçe NLP, su/uyku/ruh hali/kafein, check-in, hatırlatma motoru, Analiz dönemleri, Profil + Kaynaklar. Kapının otomatik bölümü yeşil (213 test, 229,9 KB, 140 kontrast, duman testi, konsol 0). Bekleyen: iPhone günü + VoiceOver, onay, `v0.2.0`. |
 | 2026-12-19 | Faz 2 | Kullanıcı: "koyu modu kaldır, zemin daha yoğun pembe, cıvıl cıvıl olsun, devam et". Tasarım 2.1 (tek tema, şeker pembesi, başlık bahçesi, Profil kutucukları). Faz 2: tekrar motoru, Görevler, Rutinler, Alışkanlıklar (+ zor gün), Takvim (Ay/Hafta/Gün) + Planlayıcı (sürükle-bırak), check-in adımları, hatırlatma sağlayıcıları. 294 test, 231,2 KB, kontrast 70/70. Bekleyen: iPhone kontrolleri (Faz 1 + Faz 2), onay, sürüm etiketleri. |
+| 2026-12-19 | Faz 3 | Kullanıcı: "3. faza geç". Kaynaklar doğrulandı (FIGO, Wilcox, Bull; + R22 Fehring). Döngü: tahmin algoritması + 6 PRD senaryosu, kayıtlar, döngü ekranı (takvim, geçmiş, istatistik, yıllık harita), kadran bandı, takvim katmanı, Hızlı Ekle + NLP, Analiz bölümü. Bekleyen: iPhone kontrolleri (Faz 1–3), onay, sürüm etiketleri. |

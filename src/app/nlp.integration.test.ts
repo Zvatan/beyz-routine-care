@@ -7,6 +7,7 @@ import { DRINK_LIBRARY } from '../modules/caffeine/domain/caffeine'
 import { tw as caffeineT } from '../modules/caffeine/i18n'
 import { drinkCache, matchCaffeine } from '../modules/caffeine/nlp'
 import { matchMood } from '../modules/mood/nlp'
+import { matchCycle } from '../modules/cycle/nlp'
 import { matchSleep } from '../modules/sleep/nlp'
 import { matchTask, taskTitle } from '../modules/tasks/nlp'
 import { matchWater } from '../modules/water/nlp'
@@ -165,3 +166,26 @@ describe('tasks (F2: dated tasks and the fallback)', () => {
     expect(best('yarın')).toBeUndefined()
   })
 })
+
+describe('cycle (F3)', () => {
+  const ALL = [...MATCHERS, matchCycle]
+  const best = (text: string) => parseQuickAdd(text, NOW, 240, ALL)[0]
+
+  it.each([
+    ['regl oldum', 'cycle.start', ['Döngü', 'Regl başladı', '18 Aralık']],
+    ['dün reglim başladı', 'cycle.start', ['Döngü', 'Regl başladı', '17 Aralık']],
+    ['adet oldum', 'cycle.start', ['Döngü', 'Regl başladı', '18 Aralık']],
+    ['adetim bitti', 'cycle.end', ['Döngü', 'Regl bitti', '18 Aralık']],
+    ['Regl bitti', 'cycle.end', ['Döngü', 'Regl bitti', '18 Aralık']],
+    ['kramp ve baş ağrısı', 'cycle.day', ['Döngü', 'Kramp', 'Baş ağrısı', '18 Aralık']],
+    ['lekelenme', 'cycle.day', ['Döngü', 'Lekelenme', '18 Aralık']],
+  ])('%s → %s', (text, kind, chips) => {
+    expect(best(text)?.kind).toBe(kind)
+    expect(best(text)?.chips).toEqual(chips)
+  })
+
+  it('does not read "adet" as a period when it means "piece"', () => {
+    expect(best('5 adet paket geldi')).toBeUndefined()
+  })
+})
+

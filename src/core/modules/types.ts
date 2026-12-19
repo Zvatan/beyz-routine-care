@@ -97,6 +97,8 @@ export interface DialLayerData {
   water?: { ml: number; goalMl: number }
   /** One sentence for the dial's accessible summary (DESIGN_SYSTEM §6.4) */
   summary?: string
+  /** The outer band (M09) */
+  cycle?: CycleBand
 }
 
 /** Something placed in time on the calendar's week and day views (PRD M03, M19). */
@@ -117,6 +119,24 @@ export interface AgendaItem {
   movable?: boolean
   /** Its editor */
   edit?: { sheet: string; props: Record<string, unknown> }
+}
+
+/** How a day looks in the cycle colour language (DESIGN_SYSTEM §2.6), with the words a screen reader says. */
+export interface DayMark {
+  tone?: 'period' | 'predicted' | 'range' | 'fertile' | 'late'
+  marker?: 'spot' | 'ovulation'
+  label: string
+}
+
+/** The cycle band of the dial (DESIGN_SYSTEM §6.1): shares of the cycle, 0 at the top. */
+export interface CycleBand {
+  /** How far into the cycle today is (0–1, capped) */
+  progress: number
+  /** Estimated fertile window, as shares of the cycle */
+  fertile?: readonly [number, number]
+  /** Estimated next period's range */
+  predicted?: readonly [number, number]
+  late: boolean
 }
 
 /** A daily number a habit can be linked to (PRD M06 "modül bağlantısı"), e.g. water ml or sleep minutes. */
@@ -168,6 +188,8 @@ export interface ModuleLight {
   timeline?: (ctx: ModuleContext) => Promise<TimelineItem[]>
   /** Items with a time on the calendar's week/day views (and the unscheduled tray), for an inclusive day range */
   agenda?: (ctx: ModuleContext, from: DayKey, to: DayKey) => Promise<AgendaItem[]>
+  /** Days drawn in the cycle colour language on the month view (instead of a dot) */
+  dayMarks?: (ctx: ModuleContext, from: DayKey, to: DayKey) => Promise<ReadonlyMap<DayKey, DayMark>>
   /** Days with records in an inclusive range — the dots of the month view's layer */
   calendarDays?: (ctx: ModuleContext, from: DayKey, to: DayKey) => Promise<ReadonlySet<DayKey>>
   /** Daily numbers other modules may link to (habits) */

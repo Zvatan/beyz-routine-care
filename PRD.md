@@ -348,7 +348,9 @@ ruh hali dalgalanması, uyku sorunu + özel semptom), akıntı (isteğe bağlı)
 
 1. Tamamlanmış döngüler = ardışık iki regl başlangıcı arası. 15 günden kısa veya 60 günden uzun döngüler
    "olası eksik kayıt" olarak işaretlenir ve hesaba katılmaz (kullanıcıya gösterilir).
-2. Kayıtlı döngü sayısı 3'ten azsa onboarding'deki ortalama döngü ve kanama süresi kullanılır.
+2. Kayıtlı döngü sayısı 3'ten azsa onboarding'deki ortalama döngü ve kanama süresi kullanılır. Onboarding'de de
+   yoksa mevcut döngülerin ortalaması; hiç döngü yoksa 29 gün [R22]. Kanama süresi bilinmiyorsa uydurulmaz: yalnızca
+   başlangıç ve aralık gösterilir (Faz 3 kararı, 19 Ara).
 3. **Döngü uzunluğu tahmini:** son en fazla 6 döngünün ağırlıklı ortalaması (yeni döngüler daha ağırlıklı).
 4. **Belirsizlik:** son döngülerin standart sapması (3+ döngü); yoksa düzenli ise ±3, diğer durumlarda ±7 gün.
    Sonraki regl **en olası gün + tahmini aralık** olarak gösterilir.
@@ -713,5 +715,6 @@ Kabul: yedek → tüm verileri sil → geri yükle döngüsünden sonra tüm tab
 | R19 | WebKit (2023). *Web Push for Web Apps on iOS and iPadOS* | Web Push planı |
 | R20 | WebKit (2025). *Meet Declarative Web Push* | Web Push planı |
 | R21 | OWASP Password Storage Cheat Sheet | PBKDF2 yineleme sayısı |
+| R22 | Fehring RJ, Schneider M, Raviele K (2006). Variability in the phases of the menstrual cycle. *J Obstet Gynecol Neonatal Nurs* 35(3):376–384 (ortalama döngü 28,9 gün, SD 3,4; doğrulama 19.12.2026) | Hiç kayıt ve onboarding bilgisi yokken döngü uzunluğu varsayılanı (29 gün) |
 
 > Kaynaklar uygulama içinde Profil → Kaynaklar sayfasında listelenir; her hesaplama ekranı ilgili kaynağa bağlanır.

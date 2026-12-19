@@ -16,6 +16,7 @@ const LOADERS: Partial<Record<ModuleId, () => Promise<ModuleLight>>> = {
   sleep: () => import('../modules/sleep/light').then((m) => m.light),
   mood: () => import('../modules/mood/light').then((m) => m.light),
   caffeine: () => import('../modules/caffeine/light').then((m) => m.light),
+  cycle: () => import('../modules/cycle/light').then((m) => m.light),
   tasks: () => import('../modules/tasks/light').then((m) => m.light),
   planner: () => import('../modules/planner/light').then((m) => m.light),
   routines: () => import('../modules/routines/light').then((m) => m.light),

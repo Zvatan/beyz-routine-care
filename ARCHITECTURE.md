@@ -144,6 +144,8 @@ export interface ModuleLight {          // modules/<id>/light.ts — etkinse aç
   agenda?: (ctx, from, to) => Promise<AgendaItem[]>; // takvimin hafta/gün görünümü ve planlayıcı blokları (F2)
   calendarDays?: (ctx, from, to) => Promise<Set<DayKey>>; // ay görünümü katman noktaları (F2)
   metrics?: Record<string, MetricDefinition>;       // alışkanlığın bağlanabileceği günlük sayılar (F2: su ml/%, uyku dk)
+  dayMarks?: (ctx, from, to) => Promise<Map<DayKey, DayMark>>; // ay görünümünde döngü renk dili (F3; nokta yerine)
+  // dial() DialLayerData.cycle: CycleBand — kadranın dış döngü bandı (F3)
   reminders?: (ctx) => Promise<ReminderOccurrence[]>; // hatırlatma oluşumları
   checkinSteps?: CheckinStep[];        // sabah/akşam check-in adımları (tembel bileşen)
   sheets?: Record<string, LazyComponent<ModuleSheetProps>>; // openModuleSheet ile açılan paneller
@@ -226,7 +228,7 @@ adres çubuğu olmadığından dezavantajı yoktur.
 |---|---|---|
 | `computeWaterGoal(profile, day)` → toplam + döküm + kaynaklar | water | Tüm cinsiyet/durum/egzersiz kombinasyonları |
 | `sleepDuration(session)`, `attributeSleepDay()`, `sleepRegularity()`, `socialJetlag()` | sleep | Gece yarısı, uyanıklık, çakışma |
-| `predictCycle(periods, cycleDays, profile, today)` → sonraki regl (en olası + aralık), ovülasyon, pencere, faz, düzensizlik | cycle | PRD M09'daki 6 senaryo |
+| `predictCycle({ periods, config, today, age, pregnant })` → sonraki regl (en olası + aralık), ovülasyon, pencere, faz, düzensizlik, nazik not; `dayMark`, `symptomDays` | cycle | PRD M09'daki 6 senaryo + kurallar (`modules/cycle/domain`) |
 | `caffeineRemaining(logs, t, halfLife)`, `caffeineCutoff(bedtime)` | caffeine | PRD M13 örneği |
 | `habitPeriods()`, `streak()`, `consistency()` (zor gün ve izin günü dahil) | habits | Tüm sıklık türleri |
 | `nextOccurrence(rule, from)` | core/time | Ay sonu, artık yıl, döngüsel |

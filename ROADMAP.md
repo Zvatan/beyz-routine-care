@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Tarih | 19 Aralık 2026 |
-| Durum | Faz 0 ✅ (v0.1.0) · Faz 1: geliştirme bitti, iPhone günü bekleniyor · **Faz 2: geliştirme bitti, iPhone kontrolü bekleniyor** (19 Ara; tasarım 2.1) |
+| Durum | Faz 0 ✅ (v0.1.0) · Faz 1 ve Faz 2: geliştirme bitti, iPhone kontrolü bekleniyor · **Faz 3: geliştirme bitti, iPhone kontrolü bekleniyor** (19 Ara) |
 | Ayrıntılı görevler | [TASKS.md](TASKS.md) |
 
 ---
@@ -24,7 +24,7 @@
 | 0 | v0.1.0 | Temel | Repo + otomatik yayın, tasarım token'ları, kabuk ve sekmeler, veritabanı v1, modül sistemi, i18n, kurulum kapısı, şifreli yedek iskeleti, test altyapısı, cihaz doğrulamaları | ✅ Tamamlandı (18 Ara) |
 | 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | 🔶 Geliştirme bitti; iPhone günü bekleniyor |
 | 2 | v0.3.0 | Planlama | Görevler (+ tekrar), rutinler, alışkanlıklar (+ esnek seri, zor gün), planlayıcı (gün/hafta), takvim | 🔶 Geliştirme bitti; iPhone kontrolü bekleniyor |
-| 3 | v0.4.0 | Döngü | Menstrual döngü kayıtları, tahminler ve belirsizlik, döngü takvimi, yıllık harita, faz farkındalığı | ⬜ |
+| 3 | v0.4.0 | Döngü | Menstrual döngü kayıtları, tahminler ve belirsizlik, döngü takvimi, yıllık harita, faz farkındalığı | 🔶 Geliştirme bitti; iPhone kontrolü bekleniyor |
 | 4 | **v0.5.0 — MVP** | Bakım ve beden | İlaç/vitamin (+ stok), kilo ve ölçüler (+ eğilim), egzersiz, sezgisel beslenme | ⬜ |
 | 5 | v0.6.0 | Yansıma ve odak | Günlük ve notlar, hedefler, Pomodoro + odak sesleri, haftalık yansıma | ⬜ |
 | 6 | v0.7.0 | Analiz ve öneri | Tam istatistikler, ilişki analizi (H1–H8), yıllık ısı haritaları, öneri motoru + "neden?", doktor özeti | ⬜ |
@@ -91,9 +91,11 @@ sağlayıcıları, doğal dilde tarihli görevler.
 kadran döngü bandı, yıllık döngü haritası, döngü istatistikleri, sabit uyarı metinleri, nazik yönlendirme kuralı.
 
 **Bitiş kriterleri**
-- [ ] PRD M09'daki 6 tahmin senaryosu yeşil.
-- [ ] Gerçek kayıt ile tahmin pembe zeminde ve VoiceOver'da ayrışıyor.
-- [ ] Hormonal yöntem ve gebelik durumu davranışları doğru.
+- [x] PRD M09'daki 6 tahmin senaryosu yeşil. *(elle hesaplanmış beklenen değerlerle, `modules/cycle/domain/cycle.test.ts`)*
+- [ ] Gerçek kayıt ile tahmin pembe zeminde ve VoiceOver'da ayrışıyor. *(görsel ✅ dolu/kesikli/noktalı/taralı + etiketler;
+  VoiceOver iPhone'da)*
+- [x] Hormonal yöntem ve gebelik durumu davranışları doğru. *(testler: pencere/ovülasyon/evre yok, "beklenen kanama"; gebelikte
+  duraklama)*
 
 ### Faz 4 — Bakım ve beden (v0.5.0 — MVP)
 

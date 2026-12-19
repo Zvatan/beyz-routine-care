@@ -4,7 +4,7 @@ import { reportError } from '../../app/errorReporting'
 import { db } from '../../core/db/db'
 import { getSettings } from '../../core/db/repo'
 import { useModuleLights } from '../../core/modules/lights'
-import type { AgendaItem, ModuleContext, ModuleId } from '../../core/modules/types'
+import type { AgendaItem, DayMark, ModuleContext, ModuleId } from '../../core/modules/types'
 import type { DayKey } from '../../core/time'
 
 /** Everything placed in time by the enabled modules for an inclusive day range (week and day views). */
@@ -37,6 +37,24 @@ export function useCalendarDots(from: DayKey, to: DayKey, hidden: ReadonlySet<Mo
         for (const day of await light.calendarDays(ctx, from, to)) out.set(day, [...(out.get(day) ?? []), moduleId])
       } catch (e) {
         reportError(e, `calendar:${moduleId}`)
+      }
+    }
+    return out
+  }, [lights, from, to, [...hidden].join(',')])
+}
+
+/** Days in the cycle colour language (month view), from the modules that draw them and whose layer is visible. */
+export function useDayMarks(from: DayKey, to: DayKey, hidden: ReadonlySet<ModuleId>): Map<DayKey, DayMark> | undefined {
+  const { lights } = useModuleLights()
+  return useLiveQuery(async () => {
+    const ctx: ModuleContext = { db, dayKey: from, settings: await getSettings(db), now: Date.now() }
+    const out = new Map<DayKey, DayMark>()
+    for (const [moduleId, light] of lights) {
+      if (!light.dayMarks || hidden.has(moduleId)) continue
+      try {
+        for (const [day, mark] of await light.dayMarks(ctx, from, to)) out.set(day, mark)
+      } catch (e) {
+        reportError(e, `daymarks:${moduleId}`)
       }
     }
     return out

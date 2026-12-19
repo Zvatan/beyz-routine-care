@@ -56,8 +56,12 @@ function WaterCentre({ water, rise }: { water: { ml: number; goalMl: number }; r
       <LiquidText level={water.ml / Math.max(1, water.goalMl)} rise={rise}>
         {(over) => (
           <>
-            <span className={cx('font-display text-dial-value font-semibold tabular', over ? 'text-surface' : 'text-ink')}>{formatVolume(water.ml)}</span>
-            <span className={cx('text-dial-note tabular', over ? 'text-surface' : 'text-ink-2')}>{t('today.dialWaterOf', { goal: formatVolume(water.goalMl) })}</span>
+            <span className={cx('font-display text-dial-value font-semibold tabular', over ? 'text-surface' : 'text-ink')}>
+              {formatVolume(water.ml)}
+            </span>
+            <span className={cx('text-dial-note tabular', over ? 'text-surface' : 'text-ink-2')}>
+              {t('today.dialWaterOf', { goal: formatVolume(water.goalMl) })}
+            </span>
           </>
         )}
       </LiquidText>
@@ -66,7 +70,19 @@ function WaterCentre({ water, rise }: { water: { ml: number; goalMl: number }; r
 }
 
 /** The flower, its centre, and the line under it (DESIGN_SYSTEM §6). */
-export function DialSection({ now, dayStart, bloom, layers, onDetails }: { now: Date; dayStart: number; bloom: boolean; layers: DialLayers | undefined; onDetails: () => void }) {
+export function DialSection({
+  now,
+  dayStart,
+  bloom,
+  layers,
+  onDetails,
+}: {
+  now: Date
+  dayStart: number
+  bloom: boolean
+  layers: DialLayers | undefined
+  onDetails: () => void
+}) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const minutes = now.getHours() * 60 + now.getMinutes()
@@ -84,6 +100,7 @@ export function DialSection({ now, dayStart, bloom, layers, onDetails }: { now: 
         label={label}
         sleptMask={layers?.sleptMask}
         markers={layers?.markers}
+        cycle={layers?.cycle ?? null}
         waterLevel={water ? water.ml / Math.max(1, water.goalMl) : null}
         onFlowerTap={onDetails}
         onSleepTap={() => navigate('/m/sleep')}
@@ -96,7 +113,9 @@ export function DialSection({ now, dayStart, bloom, layers, onDetails }: { now: 
           </span>
         )}
       </RhythmDial>
-      <p className="text-subhead text-ink-2 tabular">{t('today.dialDayLeft', { duration: formatDuration((1 - elapsed) * MINUTES_PER_DAY) })}</p>
+      <p className="text-subhead text-ink-2 tabular">
+        {t('today.dialDayLeft', { duration: formatDuration((1 - elapsed) * MINUTES_PER_DAY) })}
+      </p>
       <button type="button" onClick={onDetails} className="min-h-11 rounded-full px-4 text-subhead font-semibold text-accent">
         {t('today.dialDetails')}
       </button>

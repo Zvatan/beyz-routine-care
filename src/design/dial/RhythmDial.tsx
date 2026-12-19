@@ -1,10 +1,10 @@
 import { Moon, Plus, Sun } from 'lucide-react'
 import { memo, useMemo, type CSSProperties, type ReactNode } from 'react'
-import type { DialMarkerKind } from '../../core/modules/types'
+import type { CycleBand, DialMarkerKind } from '../../core/modules/types'
 import { VesselShape } from '../components/WaterVessel'
 import { cx } from '../cx'
 import { petalPath } from '../shapes'
-import { minutesToDegrees, polar } from './geometry'
+import { arcPath, MINUTES_PER_DAY, minutesToDegrees, polar } from './geometry'
 import { clusterMarkers, type DialMarker } from './markers'
 import { isDaytime, petalColor, petalOrder, petalState } from './petals'
 
@@ -16,6 +16,9 @@ const R_CENTER = 0.19 * D
 const R_PETAL_IN = 0.215 * D
 const R_PETAL_OUT = 0.4 * D
 const R_MARK = 0.37 * D
+/** The cycle band between the petals and the hour labels (§6.1) */
+const R_CYCLE = 0.44 * D
+const CYCLE_W = 3
 const R_LABEL = 0.465 * D
 const MARKER_R = 11
 const LABEL_HOURS = [0, 6, 12, 18] as const
@@ -39,6 +42,8 @@ interface RhythmDialProps {
   sleptMask?: number
   /** Events on the petals (caffeine; later meds, routines, timed tasks) */
   markers?: readonly DialMarker[]
+  /** The outer cycle band (M09): progress, fertile window, predicted period; null when the module is off */
+  cycle?: CycleBand | null
   /** Water share of the goal when the water module is on (the centre becomes a vessel); null keeps the daisy heart */
   waterLevel?: number | null
   /** Tap on the flower: the day's timeline (§6.2). Pointer-only; the list under the dial is the accessible equivalent. */
@@ -124,7 +129,11 @@ const Markers = memo(function Markers({ markers }: { markers: readonly DialMarke
             {m.count > 1 && (
               <g transform="translate(7.5 -7.5)">
                 <circle r={6.5} className="fill-ink" />
-                <text textAnchor="middle" dominantBaseline="central" className="fill-surface font-rounded text-dial-badge font-bold tabular">
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="fill-surface font-rounded text-dial-badge font-bold tabular"
+                >
                   {m.count}
                 </text>
               </g>
@@ -170,6 +179,28 @@ function NowAndLabels({ minutes }: { minutes: number }) {
   )
 }
 
+/**
+ * The cycle band (§6.1 "Döngü bandı"): not hours but the cycle — it fills from the top by cycle day ÷ estimated length
+ * (rose-ink). The fertile window is dotted sky-ink and the predicted period dashed rose-ink, so estimates differ by line
+ * style as well as colour; past the expected range the whole band turns dashed ink-3 (late).
+ */
+function CycleArc({ band }: { band: CycleBand }) {
+  const span = (a: number, b: number) => arcPath(0, R_CYCLE, a * MINUTES_PER_DAY, Math.min(b, 0.9999) * MINUTES_PER_DAY)
+  return (
+    <g fill="none" strokeWidth={CYCLE_W} strokeLinecap="round">
+      <circle r={R_CYCLE} className="stroke-rose-fill" />
+      {band.progress > 0 && !band.late && <path d={span(0, band.progress)} className="stroke-rose-ink" />}
+      {band.fertile && band.fertile[1] > band.fertile[0] && (
+        <path d={span(band.fertile[0], band.fertile[1])} strokeDasharray="0.1 6" className="stroke-sky-ink" />
+      )}
+      {band.predicted && band.predicted[1] > band.predicted[0] && (
+        <path d={span(band.predicted[0], band.predicted[1])} strokeDasharray="5 4" className="stroke-rose-ink" />
+      )}
+      {band.late && <circle r={R_CYCLE} strokeDasharray="5 4" className="stroke-ink-3" />}
+    </g>
+  )
+}
+
 const NO_MARKERS: readonly DialMarker[] = []
 
 /** Gün Çiçeği — the Ritim Kadranı's face and the app's signature (DESIGN_SYSTEM §6). */
@@ -180,6 +211,7 @@ export function RhythmDial({
   bloom = false,
   sleptMask = 0,
   markers = NO_MARKERS,
+  cycle = null,
   waterLevel = null,
   onFlowerTap,
   onSleepTap,
@@ -195,7 +227,14 @@ export function RhythmDial({
         className={cx('absolute inset-0 size-full', onFlowerTap && 'cursor-pointer')}
       >
         <g transform={`translate(${C} ${C})`}>
-          <Petals hourStart={Math.floor(minutes / 60) * 60} dayStartMinutes={dayStartMinutes} bloom={bloom} sleptMask={sleptMask} onSleepTap={onSleepTap} />
+          <Petals
+            hourStart={Math.floor(minutes / 60) * 60}
+            dayStartMinutes={dayStartMinutes}
+            bloom={bloom}
+            sleptMask={sleptMask}
+            onSleepTap={onSleepTap}
+          />
+          {cycle && <CycleArc band={cycle} />}
           <Markers markers={markers} />
           {waterLevel === null ? (
             // The daisy's heart
