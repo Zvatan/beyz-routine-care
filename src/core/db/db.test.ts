@@ -148,10 +148,10 @@ describe('settings', () => {
   })
 
   it('updates the singleton and recreates it if missing', async () => {
-    await updateSettings(db, { theme: 'dark' })
-    expect((await getSettings(db)).theme).toBe('dark')
+    await updateSettings(db, { hideNotificationContent: false })
+    expect((await getSettings(db)).hideNotificationContent).toBe(false)
     await db.settings.clear()
-    expect((await getSettings(db)).theme).toBe('system')
+    expect((await getSettings(db)).hideNotificationContent).toBe(true)
     await updateSettings(db, { dayStartMinutes: 300 })
     expect((await getSettings(db)).dayStartMinutes).toBe(300)
   })

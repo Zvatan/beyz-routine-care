@@ -10,6 +10,7 @@ import { useModuleLights } from '../../core/modules/lights'
 import { MODULES } from '../../core/modules/registry'
 import { toDayKey } from '../../core/time'
 import { Page } from '../../design/components/Page'
+import { GARDENS } from '../../design/components/gardens'
 import { SectionTitle } from '../../design/components/SectionTitle'
 import { Sheet } from '../../design/components/Sheet'
 import { cx } from '../../design/cx'
@@ -91,7 +92,12 @@ export function TodayScreen() {
   const preparing = MODULES.filter((m) => enabled.has(m.id) && !lights.has(m.id))
 
   return (
-    <Page title={t('today.title')} largeTitle={name ? t('today.hello', { greeting, name }) : greeting} subtitle={formatDayLong(now)}>
+    <Page
+      title={t('today.title')}
+      largeTitle={name ? t('today.hello', { greeting, name }) : greeting}
+      subtitle={formatDayLong(now)}
+      garden={GARDENS.today}
+    >
       <DialSection now={now} dayStart={dayStart} bloom={bloom} layers={layers} onDetails={() => setTimelineOpen(true)} />
 
       <FeaturedCard featured={featured} />

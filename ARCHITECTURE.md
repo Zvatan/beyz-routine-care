@@ -106,8 +106,6 @@ src/
       ui/                 Bileşenler, paneller, widget'lar
       i18n/tr.json        Modül metinleri
   test/                   Ortak fikstürler, zaman ve veritabanı yardımcıları
-public/
-  theme-init.js           İlk çizimden önce tema özniteliği (CSP uyumlu harici betik)
 ```
 
 **Bağımlılık kuralları:** `modules/*` → `core/*`, `design/*` kullanabilir; birbirini **doğrudan içe aktaramaz**
@@ -166,7 +164,7 @@ adres çubuğu olmadığından dezavantajı yoktur.
 | `#/` | Bugün |
 | `#/calendar?view=month\|week\|day&date=YYYY-MM-DD` | Takvim + planlayıcı |
 | `#/insights`, `#/insights/:hypothesisId`, `#/insights/weekly/:weekKey`, `#/insights/report` | Analiz, ilişki ayrıntısı, haftalık yansıma, doktor özeti |
-| `#/profile`, `#/profile/modules`, `#/profile/appearance`, `#/profile/reminders`, `#/profile/data`, `#/profile/sources`, `#/profile/about` | Profil |
+| `#/profile`, `#/profile/me`, `#/profile/modules`, `#/profile/reminders`, `#/profile/data`, `#/profile/sources`, `#/profile/about` | Profil (Görünüm ekranı tasarım 2.1'de kaldırıldı: tek tema) |
 | `#/m/:moduleId/*` | Modül ekranları (tembel) |
 | `#/onboarding/*` | Onboarding |
 | `#/install` | Kurulum rehberi (tarayıcıda açıldığında) |
@@ -182,7 +180,6 @@ adres çubuğu olmadığından dezavantajı yoktur.
 |---|---|---|
 | Kalıcı kullanıcı verisi | Dexie + `useLiveQuery` | Su kayıtları, görevler, döngü |
 | Ayarlar | Dexie `settings` + bellek içi seçici | Gün başlangıcı, birimler |
-| Tema (ilk çizim) | `localStorage` aynası + `theme-init.js` | `data-theme` |
 | Geçici arayüz durumu | Zustand | Panel yığını, düzenleme modu, toast kuyruğu, NLP önizlemesi |
 | Çalışan zamanlayıcı | Dexie (`focusSessions`) + Zustand görünümü | Pomodoro (zaman damgası tabanlı) |
 
@@ -352,7 +349,7 @@ yedek almayı önerir.
   `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self';
   connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'`.
   (Satır içi stil, hareket kütüphanesinin `style` öznitelikleri için gerekir. Geliştirme sunucusunda uygulanmaz.)
-- Satır içi betik yok (tema başlangıcı harici dosya). `eval` yok.
+- Satır içi betik yok. `eval` yok.
 - Bağımlılıklar az ve sabit sürümlü; `npm audit` her fazda.
 - Hata kaydı yalnızca cihazda (`errorLog`, en fazla 200 kayıt).
 
@@ -360,7 +357,9 @@ yedek almayı önerir.
 
 - `i18next` (`lng: 'tr'`, `fallbackLng: 'tr'`); çekirdek metinler pakete gömülü, modül metinleri modülün `light` parçasıyla
   `addResourceBundle` ile eklenir.
-- Anahtarlar TypeScript ile tiplenir (yanlış anahtar derleme hatası verir).
+- Anahtarlar TypeScript ile tiplenir (yanlış anahtar derleme hatası verir). Modülün `i18n/types.d.ts` artırımı
+  `i18n/index.ts` içinde `import type {} from './types.d.ts'` ile açıkça içe aktarılır: TS 7 bu Windows/OneDrive
+  klasöründe tek başına duran `.d.ts` dosyalarını `include` ile her zaman bulmuyor (CI'da Linux'ta sorun yoktu).
 - Biçimlendirme `core/i18n/format.ts`: sayı (`Intl.NumberFormat('tr-TR')`), tarih (`Intl.DateTimeFormat('tr-TR')`),
   süre (`7 sa 30 dk`), hacim (`1.250 ml`, `1,2 L`). Birim ekleri çeviri dosyasından gelir (`Intl` `l` ve `sa.` yazar).
 - Türkçe yardımcılar: `trLower`, `trUpper`, `normalizeForSearch` (`İ/ı/ç/ğ/ö/ş/ü` katlama).

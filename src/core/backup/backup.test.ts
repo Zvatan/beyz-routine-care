@@ -33,7 +33,7 @@ async function seed(db: AppDB) {
   await db.tasks.add({ id: 't1', title: 'Çamaşır', status: 'open', priority: 1, tags: ['ev'], order: 0, dueDayKey: day })
   await db.moodEntries.add({ id: 'm1', at: T0, tzOffset: 180, dayKey: day, source: 'checkin', mood: 4, emotions: ['huzurlu'], contexts: [] })
   await db.modules.add({ id: 'water', enabled: true, enabledAt: T0, config: { a: 1 } })
-  await db.settings.update('settings', { theme: 'dark' })
+  await db.settings.update('settings', { dayStartMinutes: 300 })
   await setMeta(db, 'onboardingCompletedAt', T0)
   await db.errorLog.add({ at: T0, message: 'not backed up' })
   await db.reminderStates.add({ id: 'water:x:1', moduleId: 'water', refId: 'x', scheduledAt: 1, status: 'shown' })
@@ -169,7 +169,7 @@ describe('backup → delete all → restore (PRD §12 acceptance)', () => {
     const fresh = createDb(name)
     await fresh.open()
     expect(await fresh.waterLogs.count()).toBe(0)
-    expect((await fresh.settings.get('settings'))?.theme).toBe('system')
+    expect((await fresh.settings.get('settings'))?.dayStartMinutes).toBe(240)
 
     const payload = await decryptBackup(parseEnvelope(text), 'çok-gizli-parola')
     expect(payload.counts.waterLogs).toBe(2)
@@ -212,7 +212,7 @@ describe('helpers', () => {
 
   it('clears local mirrors on delete all', async () => {
     const store = new Map<string, string>([
-      ['beyz:theme', 'dark'],
+      ['beyz:bloomDay', '2026-12-18'],
       ['other', 'x'],
     ])
     const fake = {

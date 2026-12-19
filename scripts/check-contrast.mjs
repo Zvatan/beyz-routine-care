@@ -1,5 +1,5 @@
 // Verifies WCAG 2.x contrast of the colour pairs listed in DESIGN_SYSTEM §2.5, reading the real values
-// from src/design/tokens.css (light :root block and [data-theme='dark'] block). Exits 1 on any failure.
+// from src/design/tokens.css (the :root block — a single light theme since design 2.1). Exits 1 on any failure.
 import { readFileSync } from 'node:fs'
 
 const css = readFileSync(new URL('../src/design/tokens.css', import.meta.url), 'utf8')
@@ -20,8 +20,7 @@ function block(selectorRe) {
   return vars
 }
 
-const light = block(/^:root\s*\{/m)
-const dark = { ...light, ...block(/^\[data-theme='dark'\]\s*\{/m) }
+const vars = block(/^:root\s*\{/m)
 
 function luminance(hex) {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -38,7 +37,7 @@ const FAMILIES = ['lavender', 'sage', 'sky', 'rose', 'sand', 'sun']
 const TEXT = 4.5
 const GRAPHIC = 3
 
-/** [foreground, background, threshold, note] — DESIGN_SYSTEM §2.5 (design 2.0) */
+/** [foreground, background, threshold, note] — DESIGN_SYSTEM §2.5 (design 2.1) */
 const PAIRS = [
   ['ink', 'bg', TEXT],
   ['ink', 'surface', TEXT],
@@ -78,18 +77,13 @@ const PAIRS = [
 let failures = 0
 const rows = []
 for (const [fg, bg, min, note = ''] of PAIRS) {
-  for (const [theme, vars] of [
-    ['light', light],
-    ['dark', dark],
-  ]) {
-    if (!vars[fg] || !vars[bg]) throw new Error(`Missing token --c-${!vars[fg] ? fg : bg} (${theme})`)
-    const r = ratio(vars[fg], vars[bg])
-    const ok = r >= min
-    if (!ok) failures++
-    rows.push(`${ok ? 'ok  ' : 'FAIL'}  ${theme.padEnd(5)}  ${`${fg} / ${bg}`.padEnd(30)} ${r.toFixed(2).padStart(5)}  ≥ ${min}  ${note}`)
-  }
+  if (!vars[fg] || !vars[bg]) throw new Error(`Missing token --c-${!vars[fg] ? fg : bg}`)
+  const r = ratio(vars[fg], vars[bg])
+  const ok = r >= min
+  if (!ok) failures++
+  rows.push(`${ok ? 'ok  ' : 'FAIL'}  ${`${fg} / ${bg}`.padEnd(30)} ${r.toFixed(2).padStart(5)}  ≥ ${min}  ${note}`)
 }
 
 console.log(rows.join('\n'))
-console.log(`\n${PAIRS.length * 2} checks, ${failures} failed`)
+console.log(`\n${PAIRS.length} checks, ${failures} failed`)
 process.exit(failures ? 1 : 0)

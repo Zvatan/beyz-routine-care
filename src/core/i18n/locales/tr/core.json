@@ -174,14 +174,8 @@
   },
   "profile": {
     "title": "Profil",
-    "sections": {
-      "app": "Uygulama",
-      "data": "Veri",
-      "info": "Bilgi"
-    },
     "items": {
       "modules": "Modüller",
-      "appearance": "Görünüm",
       "reminders": "Hatırlatmalar",
       "data": "Veri ve yedekleme",
       "sources": "Kaynaklar",
@@ -192,7 +186,10 @@
     "modulesOn": "{{count}} modül açık",
     "modulesNone": "Henüz modül seçilmedi",
     "backupNever": "Henüz yedek yok",
-    "backupAt": "Son yedek {{date}}"
+    "backupAt": "Son yedek {{date}}",
+    "remindersHint": "Uygulama açıkken",
+    "sourcesHint": "Hesapların dayanağı",
+    "aboutHint": "Sürüm ve gizlilik"
   },
   "modules": {
     "title": "Modüller",
@@ -243,16 +240,6 @@
       "focus": "Pomodoro ve odak sesleri",
       "journal": "Günlük ve notlar"
     }
-  },
-  "appearance": {
-    "title": "Görünüm",
-    "theme": "Tema",
-    "themes": {
-      "system": "Sistem",
-      "light": "Açık",
-      "dark": "Koyu"
-    },
-    "textSizeNote": "Yazı boyutu iPhone'un Ayarlar → Ekran ve Parlaklık → Metin Boyutu ayarını izler."
   },
   "reminders": {
     "title": "Hatırlatmalar",

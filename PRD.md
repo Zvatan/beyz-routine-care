@@ -78,7 +78,7 @@ yayınlanır ve Safari → Paylaş → Ana Ekrana Ekle ile native bir uygulama g
 | 2 | **Takvim** | Ay / hafta / gün görünümü, modül katmanları, döngü katmanı, planlayıcı (gün ve hafta) |
 | 3 | **Hızlı Ekle** | Ortadaki yükseltilmiş düğme. Doğal dil girişi + etkin modüllerin hızlı eylemleri (alt panel olarak açılır) |
 | 4 | **Analiz** | Modül grafikleri, ilişkiler, yıllık ısı haritası, haftalık yansımalar, öneriler, doktor görüşmesi özeti |
-| 5 | **Profil** | Profil bilgileri, modüller, görünüm, hatırlatmalar, veri ve yedekleme, kaynaklar, hakkında |
+| 5 | **Profil** | Profil bilgileri, modüller, hatırlatmalar, veri ve yedekleme, kaynaklar, hakkında (tek tema; görünüm ayarı yok — kullanıcı kararı 19 Ara) |
 
 Modül ekranlarına (Su, Uyku, Döngü, Görevler…) Bugün widget'larından, Takvim'den ve Profil → Modüller'den ulaşılır.
 Tüm modül ekranları ortak bir düzeni izler: **özet → kayıtlar → grafikler → ayarlar**.

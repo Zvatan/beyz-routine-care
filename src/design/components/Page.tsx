@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { cx } from '../cx'
 import { ICON_SIZE, ICON_STROKE } from '../icon'
+import { Garden } from './Garden'
+import type { GardenColors } from './gardens'
 
 interface PageProps {
   /** Navigation title: the collapsed inline title, and the large title unless `largeTitle` is given */
@@ -21,11 +23,13 @@ interface PageProps {
   /** Where back goes when there is no in-app history (deep link / cold start) */
   backTo?: string
   actions?: ReactNode
+  /** Tab roots: the three flower colours of the title garden (DESIGN_SYSTEM 2.1 "Başlık bahçesi") */
+  garden?: GardenColors
   children: ReactNode
 }
 
 /** Large-title header + content column (DESIGN_SYSTEM §7, §4.3). The document is the scroller. */
-export function Page({ title, largeTitle, subtitle, variant = 'tab', backLabel, backTo = '/', actions, children }: PageProps) {
+export function Page({ title, largeTitle, subtitle, variant = 'tab', backLabel, backTo = '/', actions, garden, children }: PageProps) {
   const navigate = useNavigate()
   const largeTitleRef = useRef<HTMLHeadingElement>(null)
   const [collapsed, setCollapsed] = useState(variant === 'sub')
@@ -86,11 +90,12 @@ export function Page({ title, largeTitle, subtitle, variant = 'tab', backLabel, 
         </div>
       </header>
       {variant === 'tab' && (
-        <div className="px-5 pt-1 pb-3">
-          <h1 ref={largeTitleRef} className="font-display text-large-title text-ink">
+        <div className={cx('relative overflow-x-clip px-5 pt-1 pb-3', garden && 'min-h-20 pe-28')}>
+          {garden && <Garden colors={garden} />}
+          <h1 ref={largeTitleRef} className="relative font-display text-large-title text-ink">
             {largeTitle ?? title}
           </h1>
-          {subtitle && <p className="mt-0.5 text-subhead text-ink-2 first-letter:uppercase">{subtitle}</p>}
+          {subtitle && <p className="relative mt-0.5 text-subhead text-ink-2 first-letter:uppercase">{subtitle}</p>}
         </div>
       )}
       <div className="flex flex-col gap-8 px-4 pt-2 pb-tabbar">{children}</div>

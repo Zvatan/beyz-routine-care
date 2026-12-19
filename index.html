@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FFF6F8" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A0F1D" media="(prefers-color-scheme: dark)" />
+    <!-- Single light theme (DESIGN_SYSTEM 2.1): native controls stay light in iOS dark mode too -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FFE2EC" />
     <!-- iOS "Ana Ekrana Ekle" (standalone) -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -13,8 +13,6 @@
     <meta name="apple-mobile-web-app-title" content="Beyz Care" />
     <meta name="format-detection" content="telephone=no" />
     <title>Beyz Routine&amp;Care</title>
-    <!-- Sets data-theme before first paint (external file: CSP forbids inline scripts) -->
-    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

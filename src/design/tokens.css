@@ -1,20 +1,18 @@
 /*
- * Design tokens — single source: DESIGN_SYSTEM.md (2.0, "Gün Çiçeği"). Raw values live only in this file.
+ * Design tokens — single source: DESIGN_SYSTEM.md (2.1, "Gün Çiçeği"). Raw values live only in this file.
  * Components use the Tailwind utilities generated from @theme below (bg-surface, text-sky-ink, rounded-lg …).
  * Contrast pairs are verified by `npm run check:contrast` (scripts/check-contrast.mjs reads this file).
  */
 
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
-/* ---------- Colour: light (DESIGN_SYSTEM §2.1–2.2) ---------- */
+/* ---------- Colour (DESIGN_SYSTEM §2.1–2.2) — the only theme since 2.1 ---------- */
 :root {
-  /* Blush-white paper, plum ink */
-  --c-bg: #fff6f8;
+  /* Candy-pink paper, plum ink (2.1: deeper than the 2.0 blush white) */
+  --c-bg: #ffe2ec;
   --c-surface: #ffffff;
   --c-surface-2: #fbe8ef;
   --c-ink: #2e1432;
   --c-ink-2: #67475f;
-  --c-ink-3: #80627a;
+  --c-ink-3: #7a5b74;
   --c-hairline: #f3d9e3;
   --c-danger: #c0262d;
   --c-warning: #8a5a00;
@@ -22,35 +20,35 @@
 
   /* Brand: raspberry */
   --c-accent: #be1456;
-  --c-accent-fill: #ffdeea;
+  --c-accent-fill: #ffd3e3;
   /* Text/icons on a solid accent, danger or sage-ink fill */
   --c-on-accent: #ffffff;
-  /* Text/icons on a pop fill — dark in both themes */
+  /* Text/icons on a pop fill */
   --c-on-pop: #2e1432;
 
   /* Families: fill (pastel surface) · mid (chart series) · ink (text, icon, progress arc) · pop (decorative shape) */
-  --c-lavender-fill: #e9dcff;
+  --c-lavender-fill: #e5d5ff;
   --c-lavender-mid: #8559e8;
   --c-lavender-ink: #5a28b8;
   --c-lavender-pop: #a98bff;
-  --c-sage-fill: #c6f1da;
-  --c-sage-mid: #17996a;
+  --c-sage-fill: #bfefd4;
+  --c-sage-mid: #138f5f;
   --c-sage-ink: #0a6644;
   --c-sage-pop: #4fd89f;
-  --c-sky-fill: #cbe8ff;
+  --c-sky-fill: #c3e4ff;
   --c-sky-mid: #1a84d6;
   --c-sky-ink: #0b5a9e;
   --c-sky-pop: #5cb9ff;
-  --c-rose-fill: #ffd6e5;
+  --c-rose-fill: #ffc8dc;
   --c-rose-mid: #db3a78;
   --c-rose-ink: #a8164f;
   --c-rose-pop: #ff73a8;
-  --c-sand-fill: #ffe0c2;
+  --c-sand-fill: #ffd9b8;
   --c-sand-mid: #c9640a;
   --c-sand-ink: #8f4300;
   --c-sand-pop: #ffa052;
-  --c-sun-fill: #ffeda0;
-  --c-sun-mid: #a88000;
+  --c-sun-fill: #ffea94;
+  --c-sun-mid: #9e7800;
   --c-sun-ink: #6e5200;
   --c-sun-pop: #ffce3a;
 
@@ -66,7 +64,7 @@
   --shadow-thumb-value: 0 1px 3px rgb(46 20 50 / 0.14);
 
   /* Material: collapsed header (bg) and the floating tab bar (surface) */
-  --c-material: rgb(255 246 248 / 0.8);
+  --c-material: rgb(255 226 236 / 0.8);
   --c-material-bar: rgb(255 255 255 / 0.8);
 
   /* Gün Çiçeği: petals of hours still ahead (§6.1) */
@@ -76,61 +74,6 @@
   --type-scale: 1;
 
   color-scheme: light;
-}
-
-/* ---------- Colour: dark ---------- */
-[data-theme='dark'] {
-  /* Plum night */
-  --c-bg: #1a0f1d;
-  --c-surface: #26182b;
-  --c-surface-2: #34223b;
-  --c-ink: #fff0f6;
-  --c-ink-2: #e5cadc;
-  --c-ink-3: #c2a3b9;
-  --c-hairline: #412d48;
-  --c-danger: #ffb3b0;
-  --c-warning: #f7cf7e;
-  --c-scrim: rgb(0 0 0 / 0.55);
-
-  --c-accent: #ff8fba;
-  --c-accent-fill: #4f1a36;
-  --c-on-accent: #2a0b1c;
-  --c-on-pop: #2e1432;
-
-  --c-lavender-fill: #3a2766;
-  --c-lavender-mid: #9778ed;
-  --c-lavender-ink: #d9c9ff;
-  --c-sage-fill: #123f2d;
-  --c-sage-mid: #0fab73;
-  --c-sage-ink: #a4eecb;
-  --c-sky-fill: #123a5e;
-  --c-sky-mid: #3c97dd;
-  --c-sky-ink: #aedbff;
-  --c-rose-fill: #521a34;
-  --c-rose-mid: #e25891;
-  --c-rose-ink: #ffbbd5;
-  --c-sand-fill: #4a2a10;
-  --c-sand-mid: #d27619;
-  --c-sand-ink: #ffd2a6;
-  --c-sun-fill: #5a3f06;
-  --c-sun-mid: #b18b03;
-  --c-sun-ink: #ffe58f;
-  /* pop tones are the same in both themes */
-
-  --c-period: #f2669e;
-  --c-on-period: #26182b;
-
-  --shadow-sheet-value: none;
-  --shadow-bar-value: 0 10px 30px rgb(0 0 0 / 0.5);
-  --shadow-fab-value: 0 0 0 transparent;
-  --shadow-thumb-value: none;
-
-  --c-material: rgb(26 15 29 / 0.8);
-  --c-material-bar: rgb(38 24 43 / 0.82);
-
-  --petal-rest-opacity: 0.34;
-
-  color-scheme: dark;
 }
 
 /* ---------- Motion (§8) and layout constants ---------- */

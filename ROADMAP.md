@@ -90,7 +90,7 @@ kadran döngü bandı, yıllık döngü haritası, döngü istatistikleri, sabit
 
 **Bitiş kriterleri**
 - [ ] PRD M09'daki 6 tahmin senaryosu yeşil.
-- [ ] Gerçek kayıt ile tahmin açık/koyu temada ve VoiceOver'da ayrışıyor.
+- [ ] Gerçek kayıt ile tahmin pembe zeminde ve VoiceOver'da ayrışıyor.
 - [ ] Hormonal yöntem ve gebelik durumu davranışları doğru.
 
 ### Faz 4 — Bakım ve beden (v0.5.0 — MVP)
@@ -154,7 +154,7 @@ son cihaz testleri, dokümanların son hali.
 
 1. Fazın tüm görevleri TASKS.md'de tamamlandı veya gerekçesiyle ertelendi.
 2. `npm run lint`, `npm run typecheck`, `npm test -- --run`, `npm run build` yeşil (yerelde ve CI'da).
-3. **Playwright MCP duman testi:** fazın akış listesi, iPhone 15 + WebKit 393×659, açık ve koyu tema ekran görüntüleri,
+3. **Playwright MCP duman testi:** fazın akış listesi, iPhone 15 + WebKit 393×659, ekran görüntüleri (tek tema, 2.1),
    konsol hatası 0.
 4. Önceki fazların kısa regresyon listesi geçti.
 5. **Gerçek iPhone kontrol listesi** kullanıcıyla geçti (standalone, çevrimdışı, faz akışları).

@@ -11,7 +11,6 @@ import { CheckinSheet } from '../features/checkin/CheckinSheet'
 import { QuickAddSheet } from '../features/quick-add/QuickAddSheet'
 import { ReminderBanner } from '../features/reminders/ReminderBanner'
 import { reportError } from './errorReporting'
-import { applyThemePreference } from '../design/theme'
 import { ModuleLightsProvider } from './ModuleLights'
 import { UpdatePrompt } from './UpdatePrompt'
 
@@ -44,14 +43,6 @@ function TransitionOutlet() {
   )
 }
 
-/** Dexie settings → localStorage mirror → <html data-theme>. Also covers a theme change from a restored backup. */
-function useThemeSync() {
-  const theme = useLiveQuery(() => db.settings.get('settings').then((s) => s?.theme ?? 'system'), [])
-  useEffect(() => {
-    if (theme) applyThemePreference(theme)
-  }, [theme])
-}
-
 function useStartupTasks() {
   useEffect(() => {
     runDailyPurge(db).catch((e: unknown) => reportError(e, 'purge'))
@@ -81,7 +72,6 @@ export function AppShell() {
   const [gated] = useState(() => shouldShowInstallGate())
   const [quickAddOpen, setQuickAddOpen] = useState(false)
   const onboarding = useOnboardingState()
-  useThemeSync()
   useStartupTasks()
 
   if (gated) return <Navigate to="/install" replace />

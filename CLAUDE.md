@@ -103,7 +103,7 @@ Statik SPA — **Next.js değil, sunucu yok.** Faz 0'dan önce yalnızca Vite + 
 
 1. **`frontend-design` ↔ `ui-ux-pro-max`:** biri "özgün ve cesur" der, diğeri hazır stil/palet önerir →
    `ui-ux-pro-max` kısıt ve UX/a11y kuralları için, nihai görsel karar DESIGN_SYSTEM ve `frontend-design`'da.
-2. **Skill önerisi ↔ DESIGN_SYSTEM:** onaylı tasarım sistemi (DESIGN_SYSTEM 2.0: Gün Çiçeği, bahar
+2. **Skill önerisi ↔ DESIGN_SYSTEM:** onaylı tasarım sistemi (DESIGN_SYSTEM 2.1: Gün Çiçeği, tek açık tema, şeker pembesi zemin, bahar
    bahçesi paleti, Fraunces + sistem yazısı) kazanır. `ui-ux-pro-max`'in önerdiği Lora/Raleway ve hazır paletler kullanılmıyor.
 3. **`vercel-react-best-practices` Next.js odaklıdır:** RSC, Server Actions, `next/dynamic`, `after()` ve sunucu önbelleği
    kuralları uygulanmaz; istemci kuralları geçerlidir.
@@ -118,5 +118,5 @@ Statik SPA — **Next.js değil, sunucu yok.** Faz 0'dan önce yalnızca Vite + 
 
 ## Doğrulama alışkanlığı
 
-Arayüz değişikliğinden sonra: `npm run build` → `npm run preview` → Playwright MCP ile 393×659 iPhone viewport'unda açık
-ve koyu tema ekran görüntüsü + konsol hatası kontrolü. Faz sonunda ROADMAP §5 faz kapısının tamamı.
+Arayüz değişikliğinden sonra: `npm run build` → `npm run preview` → Playwright MCP ile 393×659 iPhone viewport'unda
+ekran görüntüsü (tek tema) + konsol hatası kontrolü. Faz sonunda ROADMAP §5 faz kapısının tamamı.

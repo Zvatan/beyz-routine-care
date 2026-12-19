@@ -61,7 +61,7 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: false,
       // Icons + apple-touch-icon are generated from public/favicon.svg (see pwa-assets.config.ts)
-      // theme-color metas are in index.html (per scheme) and kept in sync by public/theme-init.js
+      // The theme-color meta is in index.html (single light theme, DESIGN_SYSTEM 2.1)
       pwaAssets: { config: true, overrideManifestIcons: true, injectThemeColor: false },
       manifest: {
         id: base,
@@ -72,8 +72,8 @@ export default defineConfig({
         dir: 'ltr',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#FFF6F8',
-        background_color: '#FFF6F8',
+        theme_color: '#FFE2EC',
+        background_color: '#FFE2EC',
         start_url: base,
         scope: base,
       },

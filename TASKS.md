@@ -221,6 +221,15 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - **F1-17 Analiz:** Hafta / Ay / Yıl, önceki/sonraki (geleceğe gitmez); yılda her ay kayıtlı günlerin ortalaması
   (ekranda yazıyor). Uyku süresi çizgi (PRD M20).
 - **F1-18 Profil:** Bilgilerim (tüm alanlar isteğe bağlı, anında kaydedilir), gün başlangıcı 00–06, Kaynaklar R1–R21.
+- **Kullanıcı kararı (19 Ara) → tasarım 2.1:** "Koyu modu kaldır; arka plan açık temadaki pembenin biraz daha yoğun hali
+  olsun; cıvıl cıvıl bir tasarım istiyorum." Önce DESIGN_SYSTEM (2.1), sonra kod: tek açık tema (tema ayarı, Görünüm
+  ekranı, `theme-init.js`, `settings.theme` kaldırıldı; `color-scheme: light`), zemin `#FFE2EC` şeker pembesi, `fill`
+  tonları doygunlaştı, `ink-3` / `accent-fill` / `sage-mid` / `sun-mid` pembe zeminde eşikleri korumak için ayarlandı
+  (kontrast 70/70). Sekme başlıklarına üç çiçekli "başlık bahçesi" (5 yapraklı `blossom` biçimi), Profil ana ekranı renk
+  bloklu kutucuklar, widget ikonları beyaz çiçek rozetinde, "Başlarken" kartı leylak.
+- **Yerel tip denetimi (19 Ara):** TS 7 bu Windows/OneDrive klasöründe modüllerin `i18n/types.d.ts` dosyalarını `include`
+  ile bulmuyordu (temiz `tsc -b --force` 335 hata; CI'da Linux'ta yeşildi). Her modülün `i18n/index.ts` dosyası artırımı
+  `import type {} from './types.d.ts'` ile açıkça içe aktarıyor (ARCHITECTURE §18).
 - **F1-02 onboarding:** 10 adım, hepsi atlanabilir; tümü atlanırsa "Sağlık" seti. Yalnızca ana ekran uygulamasında
   (veya iOS dışı tarayıcıda) ve hiç modül kaydı olmayan kurulumda açılır; v0.1.0 kurulumu tamamlanmış sayılır.
   Kalıcı depolama isteği onboarding sonuna taşındı. Modül sözleşmesine `setup` eklendi (ARCHITECTURE §5 güncel).

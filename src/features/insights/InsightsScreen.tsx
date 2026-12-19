@@ -7,6 +7,7 @@ import { buildPeriod } from '../../core/i18n/period'
 import { useModuleLights } from '../../core/modules/lights'
 import { shiftPeriod, type DayKey, type PeriodKind } from '../../core/time'
 import { EmptyState } from '../../design/components/EmptyState'
+import { GARDENS } from '../../design/components/gardens'
 import { Page } from '../../design/components/Page'
 import { SegmentedControl } from '../../design/components/SegmentedControl'
 import { Skeleton } from '../../design/components/Skeleton'
@@ -26,7 +27,7 @@ export function InsightsScreen() {
   const sections = [...lights].flatMap(([id, light]) => (light.insights ? [{ id, Chart: light.insights }] : []))
 
   return (
-    <Page title={t('insights.title')}>
+    <Page title={t('insights.title')} garden={GARDENS.insights}>
       <div className="flex flex-col gap-3">
         <SegmentedControl
           label={t('insights.period')}

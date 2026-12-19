@@ -24,7 +24,7 @@ const pop = (family: PopFamily) => `var(--c-${family}-pop)`
 
 /**
  * CSS colour of the petal for `hour` (0–23), taken at the middle of the hour. Between two different anchors the
- * browser mixes the pop tokens in OKLCH, so no colour maths runs in JS and both themes stay token-driven.
+ * browser mixes the pop tokens in OKLCH, so no colour maths runs in JS and the colours stay token-driven.
  */
 export function petalColor(hour: number): string {
   const t = (((hour % 24) + 24) % 24) + 0.5

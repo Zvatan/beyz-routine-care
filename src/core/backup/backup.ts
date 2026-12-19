@@ -295,7 +295,7 @@ export function backupFileName(at: number): string {
   return `beyz-care-yedek-${toDayKey(at, 0)}.json`
 }
 
-/** Local mirrors of settings (theme) that live outside IndexedDB. */
+/** Small local UI conveniences (bloom day, recent quick actions…) that live outside IndexedDB. */
 export const LOCAL_STORAGE_PREFIX = 'beyz:'
 
 /** Deletes the database and local mirrors. The app shell cache stays (no user data in it). */

@@ -20,14 +20,14 @@ export function SetupCard({ hasModules, hasBackup }: { hasModules: boolean; hasB
   if (doneCount === steps.length) return null
 
   return (
-    <section aria-labelledby="setup" className="flex flex-col gap-1 rounded-lg bg-sun-fill px-2 pt-4 pb-2">
+    <section aria-labelledby="setup" className="flex flex-col gap-1 rounded-lg bg-lavender-fill px-2 pt-4 pb-2">
       <div className="flex items-center justify-between gap-3 px-3 pb-1">
         <SectionTitle id="setup" className="px-0">
           {t('today.setupTitle')}
         </SectionTitle>
         <span
           aria-label={t('today.setupProgressLabel', { done: doneCount, total: steps.length })}
-          className="rounded-full bg-surface px-3 py-1 font-rounded text-footnote font-semibold tabular text-sun-ink"
+          className="rounded-full bg-surface px-3 py-1 font-rounded text-footnote font-semibold tabular text-lavender-ink"
         >
           {t('today.setupProgress', { done: doneCount, total: steps.length })}
         </span>
@@ -49,7 +49,7 @@ export function SetupCard({ hasModules, hasBackup }: { hasModules: boolean; hasB
                 <span className={cx('text-headline', s.done ? 'text-ink-2 line-through' : 'text-ink')}>{s.title}</span>
                 <span className="text-footnote text-ink-2">{s.done ? t('today.stepDone') : s.hint}</span>
               </span>
-              <ChevronRight aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="shrink-0 text-sun-ink" />
+              <ChevronRight aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="shrink-0 text-lavender-ink" />
             </Link>
           </li>
         ))}

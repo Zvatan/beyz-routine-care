@@ -74,8 +74,6 @@ export interface AppMetaRecord extends BaseRecord {
   value: string | number | boolean | null
 }
 
-export type ThemePreference = 'system' | 'light' | 'dark'
-
 export interface ReminderCategories {
   meds: boolean
   water: boolean
@@ -89,7 +87,6 @@ export interface ReminderCategories {
 
 export interface SettingsRecord extends BaseRecord {
   id: 'settings'
-  theme: ThemePreference
   dayStartMinutes: number
   weekStartsOn: 0 | 1
   locale: 'tr'

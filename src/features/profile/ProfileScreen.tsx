@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Bell, BookOpen, ChevronRight, Database, Info, LayoutGrid, SunMoon, UserRound } from 'lucide-react'
+import { Bell, BookOpen, ChevronRight, Database, Info, LayoutGrid, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { db } from '../../core/db/db'
@@ -8,8 +8,9 @@ import { formatDateTime } from '../../core/i18n/format'
 import { trUpper } from '../../core/i18n/text'
 import { getEnabledModuleIds } from '../../core/modules/repo'
 import { Bloom } from '../../design/components/Bloom'
-import { ListGroup, ListRow } from '../../design/components/ListGroup'
+import { GARDENS } from '../../design/components/gardens'
 import { Page } from '../../design/components/Page'
+import { Tile } from '../../design/components/Tile'
 import { ICON_SIZE, ICON_STROKE } from '../../design/icon'
 
 export function ProfileScreen() {
@@ -26,8 +27,8 @@ export function ProfileScreen() {
   const initial = data?.name ? trUpper(data.name.charAt(0)) : null
 
   return (
-    <Page title={t('profile.title')}>
-      <Link to="/profile/me" className="flex items-center gap-4 rounded-lg bg-lavender-fill p-4 transition-transform duration-base ease-spring active:scale-98">
+    <Page title={t('profile.title')} garden={GARDENS.profile}>
+      <Link to="/profile/me" className="flex items-center gap-4 rounded-lg bg-surface p-4 transition-transform duration-base ease-spring active:scale-98">
         <Bloom className="size-18" fillClass="fill-accent">
           {initial ? (
             <span aria-hidden className="font-display text-title-1 text-on-accent">
@@ -41,22 +42,20 @@ export function ProfileScreen() {
           <h2 className="truncate font-display text-title-2 text-ink">{data?.name ?? t('profile.guest')}</h2>
           <p className="text-footnote text-ink-2">{data?.name ? t('me.edit') : t('profile.guestHint')}</p>
         </div>
-        <ChevronRight aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="ms-auto shrink-0 text-lavender-ink" />
+        <ChevronRight aria-hidden size={ICON_SIZE.m} strokeWidth={ICON_STROKE} className="ms-auto shrink-0 text-accent" />
       </Link>
 
-      <ListGroup header={t('profile.sections.app')}>
-        <ListRow
+      <nav aria-label={t('profile.title')} className="grid grid-cols-2 gap-3">
+        <Tile
           to="/profile/modules"
           icon={LayoutGrid}
           family="lavender"
           title={t('profile.items.modules')}
           subtitle={data?.modules ? t('profile.modulesOn', { count: data.modules }) : t('profile.modulesNone')}
         />
-        <ListRow to="/profile/appearance" icon={SunMoon} family="sun" title={t('profile.items.appearance')} />
-        <ListRow to="/profile/reminders" icon={Bell} family="sage" title={t('profile.items.reminders')} />
-      </ListGroup>
-      <ListGroup header={t('profile.sections.data')}>
-        <ListRow
+        <Tile to="/profile/reminders" icon={Bell} family="sage" title={t('profile.items.reminders')} subtitle={t('profile.remindersHint')} />
+        <Tile
+          wide
           to="/profile/data"
           icon={Database}
           family="sky"
@@ -67,11 +66,9 @@ export function ProfileScreen() {
               : t('profile.backupNever')
           }
         />
-      </ListGroup>
-      <ListGroup header={t('profile.sections.info')}>
-        <ListRow to="/profile/sources" icon={BookOpen} family="sand" title={t('profile.items.sources')} />
-        <ListRow to="/profile/about" icon={Info} family="rose" title={t('profile.items.about')} />
-      </ListGroup>
+        <Tile to="/profile/sources" icon={BookOpen} family="sand" title={t('profile.items.sources')} subtitle={t('profile.sourcesHint')} />
+        <Tile to="/profile/about" icon={Info} family="rose" title={t('profile.items.about')} subtitle={t('profile.aboutHint')} />
+      </nav>
     </Page>
   )
 }

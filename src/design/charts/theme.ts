@@ -13,7 +13,7 @@ export interface ChartPoint {
 
 /**
  * Fixed series order (DESIGN_SYSTEM §2.4 rule 3). Validated with dataviz `validate_palette.js`:
- * adjacent colour-blind separation ΔE ≥ 10.3 (light) / 12.5 (dark). Series are never recoloured by rank.
+ * adjacent colour-blind separation ΔE ≥ 10.3. Series are never recoloured by rank.
  */
 export const SERIES_ORDER = ['sky', 'sage', 'lavender', 'sand', 'rose', 'sun'] as const satisfies readonly ColorFamily[]
 

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { LOCALE } from '../../core/i18n/i18n'
 import { addDays, dayKeyToDate, parseDayKey, startOfWeek, toDayKey, type DayKey } from '../../core/time'
 import { Bloom } from '../../design/components/Bloom'
+import { GARDENS } from '../../design/components/gardens'
 import { Page } from '../../design/components/Page'
 import { SectionTitle } from '../../design/components/SectionTitle'
 import { cx } from '../../design/cx'
@@ -57,6 +58,7 @@ export function CalendarScreen() {
   return (
     <Page
       title={t('calendar.title')}
+      garden={GARDENS.calendar}
       actions={
         month !== monthStart(today) || selected !== today ? (
           <button

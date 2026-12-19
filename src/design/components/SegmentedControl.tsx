@@ -43,7 +43,7 @@ export function SegmentedControl<T extends string>({ options, value, onChange, l
     >
       <span
         aria-hidden
-        className="absolute inset-y-1 start-1 rounded-full bg-surface shadow-thumb transition-transform duration-base ease-spring dark:bg-hairline"
+        className="absolute inset-y-1 start-1 rounded-full bg-surface shadow-thumb transition-transform duration-base ease-spring"
         style={{
           width: `calc((100% - 8px) / ${options.length})`,
           transform: `translateX(${index * 100}%)`,

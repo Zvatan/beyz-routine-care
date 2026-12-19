@@ -5,6 +5,7 @@ import type { ColorFamily, WidgetSize } from '../../core/db/types'
 import { cx } from '../cx'
 import { FAMILY } from '../family'
 import { ICON_SIZE, ICON_STROKE } from '../icon'
+import { Bloom } from './Bloom'
 
 interface WidgetCardProps {
   family: ColorFamily
@@ -31,9 +32,9 @@ export function WidgetCard({ family, icon: Icon, title, to, size, children, clas
         to={to}
         className="-m-1 flex min-h-11 items-center gap-2 rounded-md p-1 transition-opacity duration-fast active:opacity-60"
       >
-        <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-full bg-surface">
-          <Icon size={ICON_SIZE.s} strokeWidth={ICON_STROKE} className={FAMILY[family].inkText} />
-        </span>
+        <Bloom className="size-9" fillClass="fill-surface">
+          <Icon aria-hidden size={ICON_SIZE.s} strokeWidth={ICON_STROKE} className={FAMILY[family].inkText} />
+        </Bloom>
         <span className={cx('min-w-0 flex-1 truncate text-subhead font-semibold', FAMILY[family].inkText)}>{title}</span>
         {size !== 'S' && <ChevronRight aria-hidden size={ICON_SIZE.s} strokeWidth={ICON_STROKE} className={FAMILY[family].inkText} />}
       </Link>

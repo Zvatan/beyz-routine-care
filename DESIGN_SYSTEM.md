@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Sürüm | 2.0 |
-| Tarih | 18 Aralık 2026 |
-| Yön | **Gün Çiçeği** — cıvıl cıvıl yeniden tasarım (kullanıcı kararı, 18 Ara). 1.0'ın "sessiz, native, lavanta" yönü bırakıldı |
+| Sürüm | 2.1 |
+| Tarih | 19 Aralık 2026 |
+| Yön | **Gün Çiçeği** — cıvıl cıvıl yeniden tasarım (kullanıcı kararı, 18 Ara). 1.0'ın "sessiz, native, lavanta" yönü bırakıldı. **2.1 (19 Ara):** yalnızca açık tema, daha yoğun pembe zemin, daha fazla renk |
 | Uygulama | Tailwind CSS v4 token'ları — `src/design/tokens.css` |
 
 > Bu dosya görsel ve etkileşim kararlarının tek kaynağıdır. Bileşenlerde ham hex, sabit px font boyutu veya rastgele
@@ -20,20 +20,29 @@ cıvıl cıvıl ve güzel olsun." 1.0'ın gri-lila zemin + beyaz iOS listeleri +
 **Fikir:** Gün bir çiçek. Her saat bir taç yaprağıdır; yaşanan saatler o saatin gökyüzü rengiyle açar — gece leylak,
 şafak pembe, sabah kayısı ve ayçiçeği, öğle nane ve gök mavisi, gün batımı yine pembe. Bugün ekranındaki **Gün Çiçeği**
 (Ritim Kadranı'nın görünümü) uygulamanın imzasıdır. Renkler bir bahar bahçesidir: ahududu vurgu, leylak, nane, gök,
-kayısı, ayçiçeği; zemin allık pembesi bir beyaz, metin mürdüm (koyu erik). Başlıklar yumuşak, dolgun bir serifle
+kayısı, ayçiçeği; zemin şeker pembesi, metin mürdüm (koyu erik). Başlıklar yumuşak, dolgun bir serifle
 (Fraunces, yumuşak eksen) yazılır — 70'lerin güneşli çiçek afişleri; gövde metni iOS'un sistem yazısıdır.
+
+**Kullanıcı kararı (19 Ara, 2.1):** "Koyu modu kaldır. Arka plan açık temadaki pembenin biraz daha yoğun hali olsun.
+Cıvıl cıvıl bir tasarım istiyorum." → Uygulamanın **tek teması** açık temadır (tema ayarı ve Görünüm ekranı kaldırıldı).
+Zemin allık beyazından **şeker pembesine** (`#FFE2EC`) koyulaştı; beyaz kartlar bu zeminde öne çıkar. Pastel `fill`
+tonları biraz doygunlaştı. Her sekmenin büyük başlığının yanında o sekmenin renklerinde üç çiçekten oluşan bir
+**başlık bahçesi** açar; Profil ana ekranı beyaz liste yerine renk bloklu kutucuklarla kurulur; widget ikonları beyaz
+çiçek rozetlerde durur. Ayrıntılar §2, §7.
 
 **İlkeler**
 
 1. **Cıvıl cıvıl ama düzenli.** Renk bilgi taşır: her modülün kendi rengi vardır ve kartlar o renkle boyanır. Zemin
-   sakin, düzen ızgaralı; renk karmaşa değil, kimlik ve yön.
-2. **Tek motif: çiçek.** Yuvarlak taç yapraklı biçim yalnızca beş yerde görünür: Gün Çiçeği, Hızlı Ekle düğmesi, profil
-   avatarı, takvimde seçili gün, boş durum rozeti. Başka süs, doku veya dekoratif gradyan yok.
+   pembe, kartlar beyaz veya renkli; düzen ızgaralı. Renk karmaşa değil, kimlik ve yön.
+2. **Tek motif: çiçek.** Yuvarlak taç yapraklı biçim şu yerlerde görünür: Gün Çiçeği, Hızlı Ekle düğmesi, profil
+   avatarı, takvimde seçili gün, boş durum rozeti, sekme başlığı bahçesi ve kart/kutucuk ikon rozetleri (2.1). Kalp,
+   yıldız, kelebek gibi başka süs, doku veya dekoratif gradyan yok.
 3. **Pastel yüzeydir, mürekkep bilgidir.** Pastel (`fill`) zemin ve izdir; metin, ikon ve anlam taşıyan çizgiler ölçülmüş
    koyu tonlardadır (`ink`). Parlak tonlar (`pop`) yalnızca büyük dekoratif şekillerdir (taç yaprakları, rozetler).
 4. **Native iskelet.** Gövde metni iOS sistem yazısı ve Dinamik Metin; alt paneller, güvenli alanlar, iOS 26'daki gibi
    yüzen kapsül sekme çubuğu.
-5. **Hareket bir şeyi açıklar.** Kendiliğinden hareket tek: günün ilk açılışında çiçeğin açması. Dokunuşa verilen
+5. **Hareket bir şeyi açıklar.** Kendiliğinden hareket tek: günün ilk açılışında çiçeğin açması (başlık bahçesi
+   durağandır). Dokunuşa verilen
    tepkiler hafif yaylıdır (küçük bir sekme); kaydırınca belirme, sürekli titreşen öğe yok.
 6. **Rakamlar kahramandır.** Büyük değerler başlık yazısıyla, veri ve tablolardaki rakamlar SF Pro Rounded ile.
 
@@ -45,36 +54,42 @@ ve "halkayı kapat" metaforu kullanılmaz. Gün Çiçeği bir saat kadranıdır:
 
 ### 2.1 Temel token'lar
 
-| Token | Açık | Koyu | Rol |
-|---|---|---|---|
-| `bg` | `#FFF6F8` | `#1A0F1D` | Uygulama zemini (allık pembesi beyaz / gece mürdümü) |
-| `surface` | `#FFFFFF` | `#26182B` | Liste grupları, kartlar, alt paneller |
-| `surface-2` | `#FBE8EF` | `#34223B` | İkincil yüzey: giriş alanı, bölümlü seçici izi, nötr ikon zemini |
-| `ink` | `#2E1432` | `#FFF0F6` | Birincil metin ve ikon (mürdüm) |
-| `ink-2` | `#67475F` | `#E5CADC` | İkincil metin |
-| `ink-3` | `#80627A` | `#C2A3B9` | Üçüncül metin, eksen etiketleri, pasif ikon |
-| `hairline` | `#F3D9E3` | `#412D48` | Ayırıcı çizgiler, kenarlıklar |
-| `accent` | `#BE1456` | `#FF8FBA` | **Marka: ahududu.** Birincil düğme, Hızlı Ekle, etkin sekme, bağlantı, odak halkası, bugün |
-| `accent-fill` | `#FFDEEA` | `#4F1A36` | Vurgu yüzeyi: etkin sekme hapı, takvim gezinme düğmeleri |
-| `on-accent` | `#FFFFFF` | `#2A0B1C` | `accent`, `danger` ve `sage-ink` dolgusu üstündeki metin ve ikon |
-| `on-pop` | `#2E1432` | `#2E1432` | `pop` dolgusu üstündeki metin ve ikon (iki temada da koyu) |
-| `danger` | `#C0262D` | `#FFB3B0` | Yalnızca geri alınamaz eylemler |
-| `warning` | `#8A5A00` | `#F7CF7E` | Dikkat notları (sağlık uyarısı değil) |
-| `scrim` | `rgb(46 20 50 / .32)` | `rgb(0 0 0 / .55)` | Alt panel arka perdesi |
+Uygulamanın tek teması vardır (2.1: koyu tema kaldırıldı). iOS koyu moddayken de uygulama açık görünür; native
+denetimler `color-scheme: light` ile açık kalır.
+
+| Token | Değer | Rol |
+|---|---|---|
+| `bg` | `#FFE2EC` | Uygulama zemini: şeker pembesi (2.0'daki `#FFF6F8` allık beyazının yoğun hali) |
+| `surface` | `#FFFFFF` | Liste grupları, kartlar, alt paneller |
+| `surface-2` | `#FBE8EF` | İkincil yüzey (beyaz üstünde): giriş alanı, bölümlü seçici izi, nötr ikon zemini |
+| `ink` | `#2E1432` | Birincil metin ve ikon (mürdüm) |
+| `ink-2` | `#67475F` | İkincil metin |
+| `ink-3` | `#7A5B74` | Üçüncül metin, eksen etiketleri, pasif ikon (pembe zeminde 4,5'i korumak için koyulaştı) |
+| `hairline` | `#F3D9E3` | Ayırıcı çizgiler, kenarlıklar |
+| `accent` | `#BE1456` | **Marka: ahududu.** Birincil düğme, Hızlı Ekle, etkin sekme, bağlantı, odak halkası, bugün |
+| `accent-fill` | `#FFD3E3` | Vurgu yüzeyi: etkin sekme hapı, takvim gezinme düğmeleri (pembe zeminden ayrışsın diye koyulaştı) |
+| `on-accent` | `#FFFFFF` | `accent`, `danger` ve `sage-ink` dolgusu üstündeki metin ve ikon |
+| `on-pop` | `#2E1432` | `pop` dolgusu üstündeki metin ve ikon |
+| `danger` | `#C0262D` | Yalnızca geri alınamaz eylemler |
+| `warning` | `#8A5A00` | Dikkat notları (sağlık uyarısı değil) |
+| `scrim` | `rgb(46 20 50 / .32)` | Alt panel arka perdesi |
 
 ### 2.2 Renk aileleri
 
 Her aile dört tondan oluşur: **fill** (pastel yüzey/iz), **mid** (grafik serisi, ≥3:1), **ink** (metin, ikon, ilerleme
-yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki temada aynı).
+yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet, başlık bahçesi).
 
-| Aile (token — ad) | fill (açık / koyu) | mid (açık / koyu) | ink (açık / koyu) | pop |
+| Aile (token — ad) | fill | mid | ink | pop |
 |---|---|---|---|---|
-| `lavender` — Leylak | `#E9DCFF` / `#3A2766` | `#8559E8` / `#9778ED` | `#5A28B8` / `#D9C9FF` | `#A98BFF` |
-| `sage` — Nane | `#C6F1DA` / `#123F2D` | `#17996A` / `#0FAB73` | `#0A6644` / `#A4EECB` | `#4FD89F` |
-| `sky` — Gök | `#CBE8FF` / `#123A5E` | `#1A84D6` / `#3C97DD` | `#0B5A9E` / `#AEDBFF` | `#5CB9FF` |
-| `rose` — Gül | `#FFD6E5` / `#521A34` | `#DB3A78` / `#E25891` | `#A8164F` / `#FFBBD5` | `#FF73A8` |
-| `sand` — Kayısı | `#FFE0C2` / `#4A2A10` | `#C9640A` / `#D27619` | `#8F4300` / `#FFD2A6` | `#FFA052` |
-| `sun` — Ayçiçeği | `#FFEDA0` / `#5A3F06` | `#A88000` / `#B18B03` | `#6E5200` / `#FFE58F` | `#FFCE3A` |
+| `lavender` — Leylak | `#E5D5FF` | `#8559E8` | `#5A28B8` | `#A98BFF` |
+| `sage` — Nane | `#BFEFD4` | `#138F5F` | `#0A6644` | `#4FD89F` |
+| `sky` — Gök | `#C3E4FF` | `#1A84D6` | `#0B5A9E` | `#5CB9FF` |
+| `rose` — Gül | `#FFC8DC` | `#DB3A78` | `#A8164F` | `#FF73A8` |
+| `sand` — Kayısı | `#FFD9B8` | `#C9640A` | `#8F4300` | `#FFA052` |
+| `sun` — Ayçiçeği | `#FFEA94` | `#9E7800` | `#6E5200` | `#FFCE3A` |
+
+> 2.1 değişiklikleri: `fill` tonları biraz doygunlaştı (gül, pembe zeminden ayrışsın diye belirgin biçimde);
+> `sage-mid` ve `sun-mid` pembe zeminde grafik eşiğini (3:1) korumak için hafifçe koyulaştı (ton aynı).
 
 > Token adları (`lavender`, `sage`, `sand`…) veritabanında saklanan `ColorFamily` değerleridir; göç gerektirmemek için
 > korunur. Arayüzde ve dokümanda Türkçe adlar geçer. `sun` 2.0'da eklendi (birleşim tipine yeni değer; göç gerekmez).
@@ -96,12 +111,13 @@ yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki
 1. **Metin ve ikon** yalnızca `ink`, `ink-2`, `ink-3`, `accent` veya bir ailenin `ink` tonuyla yazılır. Pastel `fill`
    üzerinde metin `ink`, `ink-2` veya aynı ailenin `ink` tonudur; `pop` üzerinde yalnızca `on-pop`.
 2. **İlerleme yayı** pastel iz üzerinde **aile `ink` tonu**yla çizilir (≥5,5:1).
-3. **Grafik serileri** `surface`/`bg` üzerinde **`mid`** tonlarla çizilir (≥3,4:1). Birden çok seri aynı grafikte olduğunda
+3. **Grafik serileri** `surface`/`bg` üzerinde **`mid`** tonlarla çizilir (≥3,26:1). Birden çok seri aynı grafikte olduğunda
    renk sırası sabittir: **gök → nane → leylak → kayısı → gül → ayçiçeği** (seriler sıralamaya göre yeniden boyanmaz;
-   her seri kendi modülünün rengini taşır). Bu sıra dataviz `validate_palette.js` ile ölçüldü: açık ve iki koyu zeminde
-   tüm denetimler geçti (komşu renk körlüğü ΔE ≥ 10,3 açık / 12,5 koyu; koyu `mid` tonları OKLCH L 0,48–0,67 bandında).
+   her seri kendi modülünün rengini taşır). Bu sıra dataviz `validate_palette.js` ile ölçüldü (komşu renk körlüğü
+   ΔE ≥ 10,3); 2.1'de `sage-mid` ve `sun-mid` aynı tonda hafifçe koyulaştı (sıra ve ayrışma korunur).
    İkinci ve sonraki seriler yine de farklı işaret şekli veya çizgi deseniyle de ayrışır. `pop` tonları veri serisi olmaz.
-4. **`pop`** yalnızca büyük dekoratif şekillerde: Gün Çiçeği yaprakları, şimdi işareti, tamamlanan adım rozeti.
+4. **`pop`** yalnızca büyük dekoratif şekillerde: Gün Çiçeği yaprakları, şimdi işareti, tamamlanan adım rozeti,
+   sekme başlığı bahçesi (2.1).
 5. **Renk tek başına bilgi taşımaz:** durumlar ikon, desen veya metinle de ayrışır.
 6. `danger` yalnızca geri alınamaz eylemlerde; gecikmiş görev, eksik su gibi durumlarda **kullanılmaz** (suçlamayan ton).
 7. **Ahududu her yere dökülmez:** ekran başına bir birincil eylem, etkin sekme, Hızlı Ekle ve bugün işareti. Ekranın
@@ -109,36 +125,38 @@ yayı, ≥4,5:1) ve **pop** (parlak dekoratif şekil: taç yaprağı, rozet; iki
 
 ### 2.5 Ölçülmüş kontrast (WCAG 2.x)
 
-| Çift | Açık | Koyu | Eşik |
-|---|---|---|---|
-| `ink` / `bg` | 15,68 | 16,86 | 4,5 |
-| `ink-2` / `surface` · `ink-2` / `surface-2` | 7,94 · 6,77 | 11,07 · 9,61 | 4,5 |
-| `ink-3` / `surface` · `ink-3` / `bg` | 5,32 · 5,02 | 7,40 · 8,17 | 4,5 |
-| `accent` / `surface` · `accent` / `accent-fill` | 6,13 · 4,93 | 7,93 · 6,45 | 4,5 |
-| `on-accent` / `accent` (birincil düğme, Hızlı Ekle) | 6,13 | 8,50 | 4,5 |
-| `on-accent` / `danger` · `on-accent` / `sage-ink` | 5,90 · 7,01 | 10,60 · 13,47 | 4,5 |
-| aile `ink` / aynı aile `fill` | ≥5,53 | ≥7,85 | 4,5 |
-| `ink` / herhangi bir `fill` · `ink-2` / herhangi bir `fill` | ≥12,68 · ≥6,05 | ≥8,87 · ≥6,43 | 4,5 |
-| `on-pop` / herhangi bir `pop` | ≥6,20 | ≥6,20 | 4,5 |
-| `mid` tonlar / `bg` · `surface` (grafik) | ≥3,41 | ≥4,84 | 3,0 |
-| `on-period` / `period` | 6,33 | 5,75 | 4,5 |
-| `bg` / `ink` (bildirim metni) · `accent-fill` / `ink` (bildirim eylemi) | 15,68 · 13,38 | 16,86 · 12,42 | 4,5 |
+| Çift | Oran | Eşik |
+|---|---|---|
+| `ink` / `bg` · `ink` / `surface` | 13,74 · 16,64 | 4,5 |
+| `ink-2` / `surface` · `ink-2` / `bg` · `ink-2` / `surface-2` | 7,94 · 6,56 · 6,77 | 4,5 |
+| `ink-3` / `surface` · `ink-3` / `bg` | 5,87 · 4,85 | 4,5 |
+| `accent` / `surface` · `accent` / `bg` · `accent` / `accent-fill` | 6,13 · 5,06 · 4,58 | 4,5 |
+| `on-accent` / `accent` (birincil düğme, Hızlı Ekle) | 6,13 | 4,5 |
+| `on-accent` / `danger` · `on-accent` / `sage-ink` | 5,90 · 7,01 | 4,5 |
+| aile `ink` / aynı aile `fill` | ≥5,03 | 4,5 |
+| aile `ink` / `surface` · aile `ink` / `bg` | ≥7,01 · ≥5,79 | 4,5 |
+| `ink` / herhangi bir `fill` · `ink-2` / herhangi bir `fill` | ≥11,52 · ≥5,50 | 4,5 |
+| `on-pop` / herhangi bir `pop` | ≥6,20 | 4,5 |
+| `mid` tonlar / `bg` · `surface` (grafik) | ≥3,26 · ≥3,95 | 3,0 |
+| `on-period` / `period` | 6,33 | 4,5 |
+| `bg` / `ink` (bildirim metni) · `accent-fill` / `ink` (bildirim eylemi) | 13,74 · 12,42 | 4,5 |
+| `surface` / `sky-ink` (suyun altındaki yazı) · `surface` / `ink` (sayı rozeti) | 7,07 · 16,64 | 4,5 |
 
 > Tüm çiftler `npm run check:contrast` ile `tokens.css`'ten okunup doğrulanır. Yeni bir renk çifti eklenirken aynı
 > ölçüm yapılır ve bu tabloya yazılır.
 
 ### 2.6 Döngü renk dili
 
-| Durum | Görünüm (açık) | Görünüm (koyu) | Ekran okuyucu |
-|---|---|---|---|
-| Regl — kayıtlı | Dolu `#B3245A` (`period`), beyaz rakam | Dolu `#F2669E`, koyu rakam | "Regl, kayıtlı" |
-| Lekelenme — kayıtlı | Rakam altında küçük `rose-ink` nokta | Aynı | "Lekelenme, kayıtlı" |
-| Regl — tahmini (en olası günler) | `rose-fill` + 1,5 px **kesikli** `rose-ink` kenar | Koyu eşdeğer | "Tahmini regl" |
-| Tahmin aralığı (belirsiz uzantı) | Dolgu yok, `rose-ink` %25 **çapraz çizgi deseni** | Aynı | "Tahmini regl aralığı, belirsiz" |
-| Doğurganlık penceresi — tahmini | `sky-fill` + **noktalı** `sky-ink` kenar | Koyu eşdeğer | "Tahmini doğurganlık penceresi" |
-| Ovülasyon — tahmini | Rakam altında küçük `sky-ink` eşkenar dörtgen | Aynı | "Tahmini ovülasyon" |
-| Gecikme | Kesikli `ink-3` kenar | Aynı | "Regl beklenen aralığı geçti" |
-| Bugün | 2 px `accent` halka | Aynı | "Bugün" |
+| Durum | Görünüm | Ekran okuyucu |
+|---|---|---|
+| Regl — kayıtlı | Dolu `#B3245A` (`period`), beyaz rakam | "Regl, kayıtlı" |
+| Lekelenme — kayıtlı | Rakam altında küçük `rose-ink` nokta | "Lekelenme, kayıtlı" |
+| Regl — tahmini (en olası günler) | `rose-fill` + 1,5 px **kesikli** `rose-ink` kenar | "Tahmini regl" |
+| Tahmin aralığı (belirsiz uzantı) | Dolgu yok, `rose-ink` %25 **çapraz çizgi deseni** | "Tahmini regl aralığı, belirsiz" |
+| Doğurganlık penceresi — tahmini | `sky-fill` + **noktalı** `sky-ink` kenar | "Tahmini doğurganlık penceresi" |
+| Ovülasyon — tahmini | Rakam altında küçük `sky-ink` eşkenar dörtgen | "Tahmini ovülasyon" |
+| Gecikme | Kesikli `ink-3` kenar | "Regl beklenen aralığı geçti" |
+| Bugün | 2 px `accent` halka | "Bugün" |
 
 Gerçek ve tahmin **her zaman** dolu/kesikli farkıyla ayrışır; yalnızca renk tonu farkı kullanılmaz. Gösterge (legend)
 takvimin altında her zaman erişilebilir.
@@ -146,7 +164,7 @@ takvimin altında her zaman erişilebilir.
 ### 2.7 Sıralı ölçek (ısı haritaları)
 
 Ruh hali (1–5) ayçiçeği, alışkanlık tutarlılığı nane ölçeğiyle çizilir: beş basamak aile `fill` → `mid` → `ink`
-arasında üretilir ve Faz 6'da iki tema için ölçülerek buraya yazılır. Kayıt olmayan gün: `surface-2` + ince çapraz
+arasında üretilir ve Faz 6'da ölçülerek buraya yazılır. Kayıt olmayan gün: `surface-2` + ince çapraz
 çizgi. Hücreye dokununca değer metinle gösterilir.
 
 ## 3. Tipografi
@@ -251,11 +269,10 @@ arasında üretilir ve Faz 6'da iki tema için ölçülerek buraya yazılır. Ka
 | `radius-full` | 9999 | **Tüm düğmeler** (hap), çipler, bölümlü seçici, sekme kapsülü |
 
 - **Hiyerarşi kuralı:** iç içe öğelerde `dış yarıçap = iç yarıçap + iç boşluk`. Her öğeye aynı yarıçap verilmez.
-- **Çiçek biçimi** (`Bloom`): sinüs kenarlı 8 yapraklı daire, yaprak arası derinlik %20 (`design/shapes.ts`). Yalnızca §1'deki beş yerde.
+- **Çiçek biçimi** (`Bloom`): sinüs kenarlı 8 yapraklı daire, yaprak arası derinlik %20 (`design/shapes.ts`). Yalnızca §1'deki yerlerde.
 - **Gölge yalnızca yüzen öğelerde**, mürdüm tonlu: sekme kapsülü `0 10px 30px rgb(46 20 50 / .14)`, alt panel
   `0 -10px 40px rgb(46 20 50 / .16)`, Hızlı Ekle `drop-shadow(0 6px 10px rgb(190 20 86 / .32))` (çiçek biçimini izler), bölümlü seçici göstergesi
   `0 1px 3px rgb(46 20 50 / .14)`. Kartlar ve liste grupları gölgesizdir; renk bloğu ve zemin–yüzey farkıyla ayrışır.
-  Koyu temada yalnızca sekme kapsülü koyu bir gölge alır; diğerleri yüzey basamaklarıyla ayrışır.
 - **Malzeme (blur):** yalnızca sekme kapsülü (`material-bar`: %80 opak `surface`) ve kaydırınca küçülen başlık
   (`material`: %80 opak `bg`): `backdrop-filter: blur(20px) saturate(180%)`. Başka yerde blur kullanılmaz (performans).
 
@@ -325,6 +342,7 @@ En fazla ~120 SVG düğümü; yapraklar yalnızca saat değişince yeniden hesap
 | Bileşen | Özellikler |
 |---|---|
 | **Uygulama kabuğu** | Büyük başlık (`font-display` 36) kaydırınca 17 pt `font-display` satır içi başlığa küçülür; sağda eylemler. Bugün'de büyük başlık selamlamadır ("Günaydın" / "Günaydın, Beyz"), satır içi başlık "Bugün". |
+| **Başlık bahçesi** (2.1) | Sekme kök sayfalarında büyük başlığın sağında üç çiçek (`Bloom`): büyük (72), orta (44), küçük (28); `pop` tonları, ortalarında `surface` göbek; ekranın sağ kenarından hafifçe taşar, başlıkla birlikte kayar, dokunulmaz ve ekran okuyucudan gizlidir (`aria-hidden`). Her sekmenin kendi üçlüsü: Bugün ayçiçeği–gül–leylak, Takvim gök–ayçiçeği–gül, Analiz leylak–nane–gök, Profil gül–kayısı–nane. Başlık metni çiçeklerle çakışmaz (başlık sütununun sağında 112 pt pay). Hareket yok. |
 | **Sekme çubuğu** | Yüzen kapsül (§4.3): `material-bar` + `shadow-bar` + `hairline` kenar, `radius-full`. 4 sekme + ortada Hızlı Ekle. Etkin sekme: `accent-fill` hap içinde `accent` ikon (2,25 çizgi, %18 dolgu) + 11 pt etiket; pasif `ink-3`. |
 | **Hızlı Ekle düğmesi** | 56 px **çiçek** (`Bloom`), `accent` dolgu, `on-accent` artı, `drop-fab` gölgesi; kapsülün içinde. Basınca 0,92 ölçek + 45° dönüş (`ease-spring`, `duration-base`); azaltılmış harekette yalnızca opaklık. |
 | **Alt panel** | Konumlar: içerik kadar / orta (%50) / büyük (%92). Üst köşe `radius-xl`; başlık `font-display` `text-title-2`. Tutamak 36×5. Aşağı sürükleyerek veya hızla kapatma. Klavye açıkken `visualViewport` ile yukarı taşınır. Odak panel içinde tutulur, arka plan `inert`. En fazla 2 panel üst üste. |
@@ -332,7 +350,8 @@ En fazla ~120 SVG düğümü; yapraklar yalnızca saat değişince yeniden hesap
 | **Liste grubu / satır** | `surface`, `radius-md`. Satır min 44 (iki satırlıda 52). Önde 32 px `radius-xs` çip: aile `fill` zemin + aile `ink` ikon (20 px). Satır ayırıcısı metin sütunundan başlar. Sağda değer / ok / anahtar. |
 | **Kaydırma eylemleri** | Sağa: tamamla/alındı (`sage-ink` zemin, `on-accent` metin). Sola: ertele (`surface-2`), sil (`danger`). Eylem genişliği 72; %60'tan fazla kaydırma birincil eylemi tetikler. Uzun bas menüsü erişilebilir eşdeğerdir. |
 | **İlerleme halkası** | Boyutlar 32 / 56 / 96 / 160; kalınlık 3 / 6 / 10 / 14; iz `fill`, yay aile `ink`, yuvarlak uç; ortada rounded rakam. Tamamlanınca bir kez yumuşak nabız. |
-| **Modül kartı / widget** | Renk bloklu: zemin aile `fill`, `radius-lg`, gölgesiz. Üstte 44 px `surface` daire içinde aile `ink` ikon; altta ad (`text-headline` `ink`) ve durum (`text-footnote` `ink-2`). S / M / L; dokununca modül. Düzenleme modunda sürükleme tutamacı ve kaldır düğmesi (sallanma animasyonu yok). |
+| **Modül kartı / widget** | Renk bloklu: zemin aile `fill`, `radius-lg`, gölgesiz. Üstte 36 px `surface` **çiçek rozeti** (2.1; önce daireydi) içinde aile `ink` ikon; altta ad (`text-headline` `ink`) ve durum (`text-footnote` `ink-2`). S / M / L; dokununca modül. Düzenleme modunda sürükleme tutamacı ve kaldır düğmesi (sallanma animasyonu yok). |
+| **Profil kutucukları** (2.1) | Profil ana ekranı beyaz liste yerine iki sütunlu renk bloklu kutucuklardır: aile `fill` zemin, `radius-lg`, 40 px `surface` çiçek rozeti + aile `ink` ikon, ad (`text-headline` `ink`), durum (`text-footnote` `ink-2`). Veri ve yedekleme kutucuğu tam genişliktir (son yedek bilgisi önemli). Alt sayfalar (Modüller, Hatırlatmalar, Veri…) liste grubu olarak kalır. |
 | **Öne çıkan kart** | Bugün'deki tek renk bloklu kart (ör. "Başlarken" `sun-fill`): `radius-lg`, içinde bölüm başlığı + ilerleme hapı ("1/3") + satırlar; ayırıcı `ink` %10. Adım numarası 32 px `surface` daire, `font-display`; tamamlanan adım `sage-pop` daire + onay (`on-pop`). |
 | **Düğmeler** | Hepsi hap (`radius-full`). Birincil: `accent` zemin, `on-accent` metin. İkincil: `surface-2`, `ink`. Metin düğmesi: `accent`. Yıkıcı: `danger`. Yükseklik 52 (tam genişlik) / 44 / 32 (çip; dokunma alanı 44'e genişletilir). Basınca 0,96 ölçek (`ease-spring`). Metne ok (→) eklenmez. |
 | **Adımlayıcı ve hızlı miktarlar** | −/+ adımlayıcı; "+150", "+250", "+500" çipleri; özel bardaklar. |
@@ -448,8 +467,9 @@ Doğurganlık penceresi (tahmini), Eğilim.
 - Apple aktivite halkalarına benzeyen üçlü renkli kapanan halkalar
 - **1.0'ın görünümüne dönüş:** gri-lila zemin üstünde renksiz beyaz iOS ayar listeleri, küçük gri bölüm başlıkları,
   her şeyi tek soluk lavantayla boyamak
+- Koyu temayı veya tema seçicisini geri getirmek (kullanıcı kararı, 19 Ara)
 - Bütün arayüzü pembeye boğmak; ahududu vurgu, renk modül ailelerinden gelir (§2.4 kural 7)
-- Çiçek motifini §1'deki beş yerin dışına taşımak; kalp, kelebek, yıldız gibi ek süsler
+- Çiçek motifini §1'deki yerlerin dışına taşımak; kalp, kelebek, yıldız gibi ek süsler
 - Çocuksu öğeler: maskot, balon yazı, emoji, konfeti
 - Sıcak krem zemin + yüksek kontrastlı serif + kiremit vurgu kombinasyonu
 - Dekoratif gradyan yıkamaları, dokular, rastgele blur
@@ -462,10 +482,8 @@ Doğurganlık penceresi (tahmini), Eğilim.
 
 - Token'lar `src/design/tokens.css` içinde CSS değişkeni olarak tanımlanır; `@theme inline` ile Tailwind yardımcı
   sınıflarına bağlanır (`bg-surface`, `text-ink-2`, `bg-sage-fill`, `text-sky-ink`, `rounded-lg`…).
-- Tema: `<html data-theme="light|dark">`. "Sistem" seçiliyse küçük bir başlangıç betiği (`public/theme-init.js`,
-  CSP uyumlu harici dosya) ilk çizimden önce `prefers-color-scheme`'e göre özniteliği ayarlar ve değişiklikleri dinler.
-- `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));` — çoğu bileşen anlamsal token kullandığı için
-  `dark:` öneki nadiren gerekir.
+- Tek tema (2.1): token'lar `:root`'ta; `color-scheme: light` ve `<meta name="color-scheme" content="light">` iOS koyu
+  modunda native denetimlerin de açık kalmasını sağlar. `dark:` öneki ve tema başlangıç betiği yoktur.
 - Bileşen sınıflarında ham hex, `px` font boyutu veya keyfi süre (`duration-[437ms]`) kullanılmaz; lint kuralıyla
   denetlenir (`scripts/check-structure.mjs`, Faz 0).
 - Tailwind'in varsayılan renk paleti kaldırılmıştır (`--color-*: initial`); yalnızca bu dosyadaki renkler sınıf üretir.

@@ -4,7 +4,6 @@ import type { NewRecord, ProfileRecord, SettingsRecord } from './types'
 /** Settings singleton defaults (DATABASE §3.1). */
 export const DEFAULT_SETTINGS: NewRecord<SettingsRecord> = {
   id: 'settings',
-  theme: 'system',
   dayStartMinutes: DEFAULT_DAY_START_MINUTES,
   weekStartsOn: 1,
   locale: 'tr',
