@@ -8,6 +8,7 @@ import { tw as caffeineT } from '../modules/caffeine/i18n'
 import { drinkCache, matchCaffeine } from '../modules/caffeine/nlp'
 import { matchMood } from '../modules/mood/nlp'
 import { matchSleep } from '../modules/sleep/nlp'
+import { matchTask, taskTitle } from '../modules/tasks/nlp'
 import { matchWater } from '../modules/water/nlp'
 
 // Friday 18 December 2026, 10:00 (Europe/Istanbul)
@@ -126,5 +127,41 @@ describe('sleep', () => {
 describe('nothing to save', () => {
   it.each(['merhaba', "yarın 10'da diş hekimi", 'kitap oku', '', '   '])('%j → no intent', (text) => {
     expect(top(text)).toBeUndefined()
+  })
+})
+
+describe('tasks (F2: dated tasks and the fallback)', () => {
+  const ALL = [...MATCHERS, matchTask]
+  const best = (text: string) => parseQuickAdd(text, NOW, 240, ALL)[0]
+
+  it.each([
+    ["yarın 10'da diş hekimi", 'Diş hekimi', '19 Aralık Cumartesi 10:00'],
+    ['cuma fatura öde', 'Fatura öde', '18 Aralık Cuma'],
+    ['2 saat sonra annemi ara', 'Annemi ara', '18 Aralık Cuma 12:00'],
+    ['pazartesiye toplantı notları', 'Toplantı notları', '21 Aralık Pazartesi'],
+    ["saat 9'da yoga", 'Yoga', '18 Aralık Cuma 09:00'],
+    ['12 ocak doğum günü hediyesi', 'Doğum günü hediyesi', '12 Ocak Salı'],
+    ['Öbür gün kargo', 'Kargo', '20 Aralık Pazar'],
+    ['akşam İlaç kutusunu yenile', 'İlaç kutusunu yenile', '18 Aralık Cuma 19:00'],
+  ])('%s → %s (%s)', (text, title, when) => {
+    expect(best(text)?.kind).toBe('tasks.dated')
+    expect(best(text)?.chips).toEqual(['Görev', title, when])
+  })
+
+  it('turns text nobody understood into a plain task, offered with low confidence', () => {
+    expect(best('kitap oku')).toMatchObject({ kind: 'tasks.plain', chips: ['Görev', 'Kitap oku', 'tarihsiz'] })
+    expect(best('kitap oku')?.confidence).toBeLessThan(0.5)
+  })
+
+  it('never wins over a module that understood the text, but stays as an alternative', () => {
+    const all = parseQuickAdd('2 bardak su', NOW, 240, ALL)
+    expect(all[0]?.kind).toBe('water.add')
+    expect(all.map((i) => i.kind)).toContain('tasks.plain')
+    expect(parseQuickAdd('14:30 filtre kahve', NOW, 240, ALL)[0]?.kind).toBe('caffeine.add')
+  })
+
+  it('keeps the user spelling in titles and ignores a bare date', () => {
+    expect(taskTitle("Yarın 10'da Diş Hekimi", "yarın 10 da")).toBe('Diş Hekimi')
+    expect(best('yarın')).toBeUndefined()
   })
 })

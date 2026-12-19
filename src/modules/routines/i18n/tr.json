@@ -1,0 +1,80 @@
+{
+  "title": "Rutinler",
+  "add": "Rutin ekle",
+  "new": "Yeni rutin",
+  "editTitle": "Rutini düzenle",
+  "empty": "Sabah ve akşam adımlarını bir rutine dönüştür. Su içmek gibi adımlar işaretlenince kendiliğinden kaydedilir.",
+  "times": {
+    "morning": "Sabah",
+    "midday": "Öğle",
+    "evening": "Akşam",
+    "custom": "Özel saat"
+  },
+  "fields": {
+    "name": "Rutin adı",
+    "namePlaceholder": "Örn. Sabah rutini",
+    "timeOfDay": "Zaman",
+    "time": "Saat",
+    "days": "Günler",
+    "daysHint": "Hiç gün seçmezsen her gün.",
+    "steps": "Adımlar",
+    "stepPlaceholder": "Adım",
+    "addStep": "Adım ekle",
+    "duration": "Süre",
+    "link": "Bağlantı",
+    "reminder": "Hatırlatma",
+    "reminderHint": "Rutin saatinde, yalnızca uygulama açıkken görünür.",
+    "removeStep": "{{text}} adımını kaldır",
+    "moveUp": "{{text}} adımını yukarı taşı"
+  },
+  "durations": {
+    "none": "Süre yok",
+    "minutes": "{{count}} dk"
+  },
+  "links": {
+    "none": "Bağlantı yok",
+    "water": {
+      "addLog": "Su kaydı ({{amount}})"
+    }
+  },
+  "everyDay": "Her gün",
+  "progress": "{{done}}/{{total}} adım",
+  "minutes": "{{count}} dk",
+  "start": "Başlat",
+  "continue": "Devam et",
+  "again": "Yeniden bak",
+  "doneToday": "Bugün tamamlandı",
+  "notToday": "Bugün yok",
+  "at": "{{time}}",
+  "run": {
+    "step": "Adım {{index}}/{{total}}",
+    "done": "Tamam",
+    "skip": "Atla",
+    "back": "Önceki adım",
+    "timerStart": "Zamanlayıcıyı başlat",
+    "timerPause": "Duraklat",
+    "timerReset": "Sıfırla",
+    "timerLeft": "{{time}} kaldı",
+    "timerDone": "Süre doldu",
+    "finishedTitle": "Rutin tamamlandı",
+    "finishedBody": "{{total}} adımın {{done}} tanesini bitirdin.",
+    "close": "Kapat",
+    "linked": "İşaretleyince kaydedilir: {{label}}"
+  },
+  "toast": {
+    "saved": "Rutin kaydedildi",
+    "deleted": "Rutin silindi",
+    "completed": "{{name}} tamamlandı"
+  },
+  "widget": {
+    "next": "Sıradaki: {{time}}",
+    "allDone": "Bugünün rutinleri tamam",
+    "none": "Bugün rutin yok"
+  },
+  "timeline": "{{name}} tamamlandı",
+  "timelineDetail": "{{done}}/{{total}} adım",
+  "dial": "Rutinler: {{done}}/{{total}} tamamlandı.",
+  "reminder": "Rutin zamanı: {{name}}",
+  "quick": "Rutini başlat",
+  "stepToggle": "{{text}} adımını işaretle"
+}

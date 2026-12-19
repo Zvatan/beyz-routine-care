@@ -37,6 +37,10 @@ export const routes: RouteObject[] = [
           { path: 'm/sleep/*', lazy: () => import('../modules/sleep/routes').then((m) => ({ Component: m.Screen })) },
           { path: 'm/mood/*', lazy: () => import('../modules/mood/routes').then((m) => ({ Component: m.Screen })) },
           { path: 'm/caffeine/*', lazy: () => import('../modules/caffeine/routes').then((m) => ({ Component: m.Screen })) },
+          { path: 'm/tasks/*', lazy: () => import('../modules/tasks/routes').then((m) => ({ Component: m.Screen })) },
+          { path: 'm/planner/*', lazy: () => import('../modules/planner/routes').then((m) => ({ Component: m.Screen })) },
+          { path: 'm/routines/*', lazy: () => import('../modules/routines/routes').then((m) => ({ Component: m.Screen })) },
+          { path: 'm/habits/*', lazy: () => import('../modules/habits/routes').then((m) => ({ Component: m.Screen })) },
           { path: 'm/:moduleId/*', lazy: () => import('../features/modules/ModuleScreen').then((m) => ({ Component: m.ModuleScreen })) },
           // Development-only component gallery; dead code (and no chunk) in production builds
           ...(import.meta.env.DEV

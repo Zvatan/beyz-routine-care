@@ -1,0 +1,147 @@
+{
+  "title": "Görevler",
+  "views": {
+    "today": "Bugün",
+    "upcoming": "Yaklaşan",
+    "lists": "Listeler",
+    "done": "Biten"
+  },
+  "overdue": "Gecikenler",
+  "overdueLabel": "Gecikti",
+  "todayTasks": "Bugünün görevleri",
+  "someday": "Tarihsiz",
+  "todayEmpty": "Bugün için görev yok. Yeni bir görev eklemek için Görev ekle'ye dokun.",
+  "upcomingEmpty": "Önümüzdeki iki hafta için tarihli görev yok.",
+  "doneEmpty": "Tamamladığın görevler burada listelenir.",
+  "somedayEmpty": "Tarihsiz görev yok.",
+  "inbox": "Gelen kutusu",
+  "add": "Görev ekle",
+  "new": "Yeni görev",
+  "editTitle": "Görevi düzenle",
+  "fields": {
+    "title": "Görev",
+    "titlePlaceholder": "Ne yapacaksın?",
+    "notes": "Not",
+    "date": "Tarih",
+    "time": "Saat",
+    "priority": "Öncelik",
+    "list": "Liste",
+    "tags": "Etiketler",
+    "tagsHint": "Virgülle ayır: ev, iş",
+    "duration": "Tahmini süre",
+    "reminder": "Hatırlatma",
+    "repeat": "Tekrar",
+    "subtasks": "Alt görevler",
+    "addSubtask": "Alt görev ekle",
+    "subtaskPlaceholder": "Alt görev",
+    "noDate": "Tarih yok",
+    "noTime": "Saat yok",
+    "clearDate": "Tarihi kaldır",
+    "clearTime": "Saati kaldır"
+  },
+  "dateChips": {
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "nextWeek": "Haftaya"
+  },
+  "priorities": {
+    "0": "Yok",
+    "1": "Düşük",
+    "2": "Orta",
+    "3": "Yüksek"
+  },
+  "priorityLabel": "{{priority}} öncelik",
+  "durations": {
+    "none": "Yok",
+    "minutes": "{{count}} dk"
+  },
+  "reminders": {
+    "none": "Yok",
+    "atTime": "Saatinde",
+    "before": "{{count}} dk önce",
+    "needsTime": "Hatırlatma için saat seç.",
+    "note": "Hatırlatma yalnızca uygulama açıkken görünür."
+  },
+  "repeat": {
+    "none": "Tekrarlanmaz",
+    "daily": "Her gün",
+    "weekdays": "Haftanın günleri",
+    "monthDay": "Her ay",
+    "yearly": "Her yıl",
+    "everyNDays": "Her N günde",
+    "afterCompletion": "Bitince N gün sonra",
+    "summary": {
+      "daily": "Her gün",
+      "weekdays": "Her hafta: {{days}}",
+      "monthDay": "Her ayın {{day}}. günü",
+      "yearly": "Her yıl {{date}}",
+      "everyNDays": "{{count}} günde bir",
+      "afterCompletion": "Bitince {{count}} gün sonra",
+      "until": "{{date}} tarihine kadar"
+    },
+    "n": "Gün sayısı",
+    "monthDayLabel": "Ayın günü",
+    "monthDayHint": "Kısa aylarda ayın son gününe düşer.",
+    "days": "Günler",
+    "needsDate": "Tekrar için bir başlangıç tarihi seç."
+  },
+  "actions": {
+    "complete": "Tamamla",
+    "snooze": "Ertele",
+    "delete": "Sil",
+    "reopen": "Geri aç",
+    "more": "{{title}} için seçenekler",
+    "toggle": "{{title}} görevini tamamla",
+    "toggleSub": "{{title}} alt görevini işaretle"
+  },
+  "toast": {
+    "added": "Görev eklendi",
+    "addedFor": "Görev eklendi: {{when}}",
+    "completed": "Görev tamamlandı",
+    "completedNext": "Tamamlandı. Sıradaki: {{date}}",
+    "snoozed": "Ertelendi: {{date}}",
+    "deleted": "Görev silindi",
+    "updated": "Görev güncellendi",
+    "reopened": "Görev geri açıldı",
+    "scheduled": "Planlandı: {{time}}",
+    "listDeleted": "Liste silindi"
+  },
+  "lists": {
+    "title": "Listeler",
+    "new": "Yeni liste",
+    "name": "Liste adı",
+    "namePlaceholder": "Örn. Ev, İş, Alışveriş",
+    "color": "Renk",
+    "empty": "Bu listede açık görev yok.",
+    "count": "{{count}} açık görev",
+    "edit": "Listeyi düzenle",
+    "noLists": "Görevlerini Ev, İş gibi listelere ayırabilirsin."
+  },
+  "widget": {
+    "left": "{{count}} görev kaldı",
+    "allDone": "Bugünün görevleri bitti",
+    "empty": "Bugün için görev yok",
+    "overdue": "{{count}} geciken"
+  },
+  "timeline": {
+    "done": "Görev tamamlandı"
+  },
+  "dial": "Görevler: {{total}} görevden {{done}} tanesi tamamlandı.",
+  "reminder": "Görev: {{title}}",
+  "quick": "Görev ekle",
+  "nlp": {
+    "chip": "Görev",
+    "noDate": "tarihsiz"
+  },
+  "checkin": {
+    "prioritiesTitle": "Bugünün öncelikleri",
+    "prioritiesHint": "Bugün en çok önem verdiğin en fazla üç görevi seç.",
+    "prioritiesEmpty": "Bugün için görev yok. Aşağıdan ekleyebilirsin.",
+    "addPriority": "Öncelik ekle",
+    "tomorrowTitle": "Yarının tek önceliği",
+    "tomorrowHint": "Yarın ilk yapmak istediğin şey. Görev olarak yarına eklenir.",
+    "tomorrowPlaceholder": "Yarın ilk iş…",
+    "saved": "Yarına eklendi",
+    "maxThree": "En fazla üç öncelik seçebilirsin."
+  }
+}

@@ -1,10 +1,11 @@
 import { lazy } from 'react'
 import { db } from '../../core/db/db'
+import { dayKeysWithRows } from '../../core/db/repo'
 import { formatVolume } from '../../core/i18n/format'
 import type { ModuleContext, ModuleLight } from '../../core/modules/types'
 import { occurrenceId, type ReminderOccurrence } from '../../core/reminders/types'
 import { dayKeyToDate, parseClock } from '../../core/time'
-import { addWater, dayLogs, defaultContainer, ensureContainers, goalFor, listContainers, removeWater } from './data/repo'
+import { addWater, dailyTotals, dayLogs, defaultContainer, ensureContainers, goalFor, listContainers, removeWater } from './data/repo'
 import { tw as t } from './i18n'
 import { containerSizes, matchWater } from './nlp'
 
@@ -93,10 +94,30 @@ export const light: ModuleLight = {
     containers: sheet('ContainersSheet'),
   },
   insights: lazy(() => import('./ui/WaterWeek')),
+  calendarDays: (ctx, from, to) => dayKeysWithRows(ctx.db.waterLogs, from, to),
+  metrics: {
+    ml: {
+      unit: 'ml',
+      label: () => t('metrics.ml'),
+      daily: async (d, from, to) => new Map((await dailyTotals(d, from, to)).flatMap((r) => (r.ml === null ? [] : [[r.dayKey, r.ml] as const]))),
+    },
+    goalPercent: {
+      unit: '%',
+      label: () => t('metrics.goalPercent'),
+      daily: async (d, from, to) =>
+        new Map((await dailyTotals(d, from, to)).flatMap((r) => (r.ml === null ? [] : [[r.dayKey, Math.round((r.ml / r.goalMl) * 100)] as const]))),
+    },
+  },
   actions: {
-    addLog: async (payload) => {
-      const amount = typeof payload.amountMl === 'number' ? payload.amountMl : containerSizes.glass
-      await addWater(db, amount, { source: 'routine' })
+    // A routine step "1 bardak su" (PRD M05): returns the log id so unticking the step removes exactly this log
+    addLog: {
+      run: async (payload) => {
+        const amount = typeof payload.amountMl === 'number' ? payload.amountMl : containerSizes.glass
+        return (await addWater(db, amount, { source: 'routine' })).id
+      },
+      revert: async (id) => {
+        await removeWater(db, id)
+      },
     },
   },
 }

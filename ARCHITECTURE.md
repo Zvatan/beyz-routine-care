@@ -82,6 +82,7 @@ src/
     i18n/                 i18next kurulumu, tr çekirdek metinleri, biçimlendirme, Türkçe büyük/küçük harf yardımcıları
     modules/              Modül tipleri, kayıt defteri, etkin modüller
     reminders/            Uygulama içi hatırlatma motoru (+ gelecekteki push bağdaştırıcısı arayüzü)
+    dayflags/             Zor gün / hasta / izinli işaretleri (X10; Bugün ve alışkanlıklar ortak kullanır)
     analytics/            Metrik sözleşmeleri, istatistik fonksiyonları, hipotez tanımları, worker
     recommendations/      Kural motoru ve kurallar
     nlp/                  Doğal dil ayrıştırıcı
@@ -112,6 +113,11 @@ src/
 (yalnızca `core/modules` üzerinden tanımlı eylemler). `core/*` hiçbir `modules/*` veya `features/*` dosyasını içe aktarmaz.
 Faz 0'da lint kuralıyla denetlenir.
 
+**Planlayıcı sürüklemesi (F2):** gün ızgarası ve hafta şeritleri dnd-kit kullanmaz; 15 dakikaya yapışan zaman ızgarası ve
+saatsiz görev tepsisi `features/calendar/usePressDrag.ts` (250 ms basılı tutma + 5 px tolerans, sürüklerken sayfa kaydırmasını
+durduran pasif olmayan `touchmove`, kenarda kendiliğinden kaydırma) ve saf geometri `features/calendar/planner.ts` (+ test)
+ile çalışır. dnd-kit liste sıralamasında (kart düzenleme) kalır.
+
 **Ağır kütüphanelerin tek evi (F1-01):** `recharts` yalnızca `src/design/charts/`, `@dnd-kit/*` yalnızca `src/design/sortable/`
 içinde içe aktarılır (`check-structure.mjs` kural 6). Bu klasörler de yalnızca tembel yüklenen koddan kullanılır;
 derlemeden sonra `npm run check:bundle` ilk sayfa JS'inde bu kütüphanelerin izini arar ve bütçeyi ölçer (CI adımı).
@@ -135,12 +141,15 @@ export interface ModuleLight {          // modules/<id>/light.ts — etkinse aç
   nlpMatchers?: NlpMatcher[];          // doğal dil eşleştiricileri (eşzamanlı)
   dial?: (ctx) => Promise<DialLayerData>;           // kadran katmanı: uyku, işaretler, su, erişilebilir cümle
   timeline?: (ctx) => Promise<TimelineItem[]>;      // zaman çizelgesi öğeleri (sil + düzenle)
+  agenda?: (ctx, from, to) => Promise<AgendaItem[]>; // takvimin hafta/gün görünümü ve planlayıcı blokları (F2)
+  calendarDays?: (ctx, from, to) => Promise<Set<DayKey>>; // ay görünümü katman noktaları (F2)
+  metrics?: Record<string, MetricDefinition>;       // alışkanlığın bağlanabileceği günlük sayılar (F2: su ml/%, uyku dk)
   reminders?: (ctx) => Promise<ReminderOccurrence[]>; // hatırlatma oluşumları
   checkinSteps?: CheckinStep[];        // sabah/akşam check-in adımları (tembel bileşen)
   sheets?: Record<string, LazyComponent<ModuleSheetProps>>; // openModuleSheet ile açılan paneller
   insights?: LazyComponent<InsightsProps>;          // Analiz sekmesindeki grafik (dönemli)
   setup?: LazyComponent<{}>;           // onboarding "Modül kurulumu" adımındaki bölüm (PRD M01 adım 8)
-  actions?: Record<string, ModuleAction>; // modüller arası eylemler (ör. 'addLog')
+  actions?: Record<string, ModuleAction>; // modüller arası eylemler: { run(payload) → kayıt id, revert?(id) } (F2)
 }
 ```
 
@@ -165,7 +174,7 @@ adres çubuğu olmadığından dezavantajı yoktur.
 | `#/calendar?view=month\|week\|day&date=YYYY-MM-DD` | Takvim + planlayıcı |
 | `#/insights`, `#/insights/:hypothesisId`, `#/insights/weekly/:weekKey`, `#/insights/report` | Analiz, ilişki ayrıntısı, haftalık yansıma, doktor özeti |
 | `#/profile`, `#/profile/me`, `#/profile/modules`, `#/profile/reminders`, `#/profile/data`, `#/profile/sources`, `#/profile/about` | Profil (Görünüm ekranı tasarım 2.1'de kaldırıldı: tek tema) |
-| `#/m/:moduleId/*` | Modül ekranları (tembel) |
+| `#/m/:moduleId/*` | Modül ekranları (tembel); `#/m/planner` takvimin gün görünümüne yönlenir |
 | `#/onboarding/*` | Onboarding |
 | `#/install` | Kurulum rehberi (tarayıcıda açıldığında) |
 
@@ -371,7 +380,7 @@ yedek almayı önerir.
 |---|---|
 | İlk sayfa JS (gzip) | ≤ 250 KB (React, router, Dexie, i18next, Motion çekirdeği, Bugün) |
 | Recharts | Yalnızca grafik içeren ekranlarda tembel parça |
-| `@dnd-kit/react` | Yalnızca düzenleme modu ve planlayıcıda tembel parça |
+| `@dnd-kit/react` | Yalnızca kart düzenleme modunda tembel parça (planlayıcı kendi işaretçi mantığını kullanır) |
 | Denetim | `npm run check:bundle` (CI'da build sonrası): giriş modülü + modulepreload dosyaları ≤ 250 kB gzip; Recharts / dnd-kit işaretleri yoksa geçer. Ölçüm zlib varsayılanı, kB = 1000 bayt (Vite raporundan ~%1 düşük) |
 | Önbellekten ilk çizim | < 1 sn |
 | Kayıt tepkisi | < 100 ms |

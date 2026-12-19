@@ -401,6 +401,8 @@ export interface RoutineRunRecord extends BaseRecord {
   completedAt?: number
   doneStepIds: string[]
   skipped: boolean
+  /** What a linked step wrote (step id → record id from the module action), so unticking removes exactly that (M05) */
+  actionRefs?: Record<string, string>
 }
 
 export interface HabitRecord extends BaseRecord {

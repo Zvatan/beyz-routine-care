@@ -45,6 +45,15 @@ const dayLong = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long',
 const dateFull = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' })
 const time = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 
+const dayMonth = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long' })
+const weekdayLong = new Intl.DateTimeFormat(LOCALE, { weekday: 'long' })
+
+/** "17 Aralık" */
+export const formatDayMonth = (date: Date | number) => dayMonth.format(date)
+
+/** "Perşembe" */
+export const formatWeekday = (date: Date | number) => weekdayLong.format(date)
+
 /** "17 Aralık Perşembe" */
 export const formatDayLong = (date: Date | number) => dayLong.format(date)
 
@@ -67,4 +76,10 @@ export function formatBytes(bytes: number): string {
     i++
   }
   return i18n.t(`units.${units[i] ?? 'bytes'}`, { value: formatNumber(value, i === 0 ? 0 : 1) })
+}
+
+/** Monday-first short weekday names ("Pzt" …), each with its JS weekday number (0 = Sunday) as stored on records. */
+export function weekdayOptions(): { value: number; label: string }[] {
+  const names = i18n.t('calendar.weekdaysShort', { returnObjects: true }) as unknown as string[]
+  return [1, 2, 3, 4, 5, 6, 0].map((value, i) => ({ value, label: names[i] ?? String(value) }))
 }

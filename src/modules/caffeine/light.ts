@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import { db } from '../../core/db/db'
-import { getSettings } from '../../core/db/repo'
+import { dayKeysWithRows, getSettings } from '../../core/db/repo'
 import { formatTime } from '../../core/i18n/format'
 import type { ModuleLight } from '../../core/modules/types'
 import { addCaffeine, dayLogs, ensureDrinks, listDrinks, removeCaffeine } from './data/repo'
@@ -50,6 +50,7 @@ export const light: ModuleLight = {
       remove: () => removeCaffeine(db, l.id),
       edit: { sheet: 'edit', props: { id: l.id } },
     })),
+  calendarDays: (ctx, from, to) => dayKeysWithRows(ctx.db.caffeineLogs, from, to),
   sheets: {
     log: lazy(() => sheets().then((m) => ({ default: m.LogCaffeineSheet }))),
     edit: lazy(() => sheets().then((m) => ({ default: m.EditCaffeineSheet }))),

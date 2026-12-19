@@ -31,8 +31,15 @@ export type ModuleIconName =
   | 'target'
   | 'timer'
 
-/** A cross-module action, e.g. a routine step running `water.addLog` (ARCHITECTURE §3.3). */
-export type ModuleAction = (payload: Record<string, unknown>) => Promise<void>
+/**
+ * A cross-module action, e.g. a routine step running `water.addLog` (ARCHITECTURE §3.3). `run` returns a reference to
+ * what it wrote (a record id) so the caller can store it and `revert` it later — a routine step unticked after a reload
+ * still removes exactly the record it created (PRD M05 acceptance).
+ */
+export interface ModuleAction {
+  run: (payload: Record<string, unknown>) => Promise<string | void>
+  revert?: (ref: string) => Promise<void>
+}
 
 export type LazyComponent<P> = LazyExoticComponent<ComponentType<P>>
 
@@ -92,6 +99,35 @@ export interface DialLayerData {
   summary?: string
 }
 
+/** Something placed in time on the calendar's week and day views (PRD M03, M19). */
+export interface AgendaItem {
+  id: string
+  moduleId: ModuleId
+  dayKey: DayKey
+  /** epoch ms; without a start the item belongs to the day, not to an hour (unscheduled task tray) */
+  start?: number
+  end?: number
+  title: string
+  detail?: string
+  kind: 'task' | 'routine' | 'sleep' | 'med'
+  /** Colour of the block (a task's list, a routine's time of day); defaults to the module's family */
+  family?: ColorFamily
+  done?: boolean
+  /** The planner may drag it to another time or day (tasks) */
+  movable?: boolean
+  /** Its editor */
+  edit?: { sheet: string; props: Record<string, unknown> }
+}
+
+/** A daily number a habit can be linked to (PRD M06 "modül bağlantısı"), e.g. water ml or sleep minutes. */
+export interface MetricDefinition {
+  /** Unit shown with the threshold ("ml", "dk") */
+  unit: string
+  label: () => string
+  /** Values per day for an inclusive range; days without data are absent */
+  daily: (db: AppDB, from: DayKey, to: DayKey) => Promise<ReadonlyMap<DayKey, number>>
+}
+
 export interface CheckinStepProps {
   kind: 'morning' | 'evening'
   dayKey: DayKey
@@ -130,6 +166,12 @@ export interface ModuleLight {
   nlpMatchers?: readonly NlpMatcher[]
   dial?: (ctx: ModuleContext) => Promise<DialLayerData>
   timeline?: (ctx: ModuleContext) => Promise<TimelineItem[]>
+  /** Items with a time on the calendar's week/day views (and the unscheduled tray), for an inclusive day range */
+  agenda?: (ctx: ModuleContext, from: DayKey, to: DayKey) => Promise<AgendaItem[]>
+  /** Days with records in an inclusive range — the dots of the month view's layer */
+  calendarDays?: (ctx: ModuleContext, from: DayKey, to: DayKey) => Promise<ReadonlySet<DayKey>>
+  /** Daily numbers other modules may link to (habits) */
+  metrics?: Readonly<Record<string, MetricDefinition>>
   reminders?: (ctx: ModuleContext) => Promise<ReminderOccurrence[]>
   checkinSteps?: readonly CheckinStep[]
   /** Sheets other screens can open (`openModuleSheet`) */

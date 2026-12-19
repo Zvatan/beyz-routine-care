@@ -41,11 +41,13 @@ function AmountStepper({ value, onChange }: { value: number; onChange: (v: numbe
   )
 }
 
-export function AddWaterSheet({ open, onClose }: ModuleSheetProps) {
+/** Adds a log; `props.at` (calendar day detail) starts it on another day — PRD M19 acceptance. */
+export function AddWaterSheet({ open, onClose, props }: ModuleSheetProps) {
   const { t, tc } = useT()
   const containers = useLiveQuery(() => listContainers(db), [])
   const [amount, setAmount] = useState<number | null>(null)
-  const [at, setAt] = useState(() => Date.now())
+  const presetAt = typeof props.at === 'number' ? props.at : null
+  const [at, setAt] = useState(() => presetAt ?? Date.now())
   const value = amount ?? containers?.find((c) => c.isDefault)?.amountMl ?? 200
 
   async function save() {
@@ -74,7 +76,7 @@ export function AddWaterSheet({ open, onClose }: ModuleSheetProps) {
           ))}
         </div>
         <AmountStepper value={value} onChange={setAmount} />
-        <TimeField label={tc('common.time')} value={at} onChange={setAt} />
+        <TimeField label={tc('common.time')} value={at} onChange={setAt} presets={presetAt === null} />
       </div>
     </Sheet>
   )

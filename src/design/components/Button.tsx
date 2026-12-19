@@ -3,12 +3,14 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cx } from '../cx'
 import { ICON_SIZE, ICON_STROKE } from '../icon'
 
-type Variant = 'primary' | 'secondary' | 'text' | 'destructive'
+type Variant = 'primary' | 'secondary' | 'surface' | 'text' | 'destructive'
 type Size = 'full' | 'regular' | 'chip'
 
 const VARIANT: Record<Variant, string> = {
   primary: 'bg-accent text-on-accent',
   secondary: 'bg-surface-2 text-ink',
+  // Secondary action placed on the pink background (2.1): a white pill reads there, surface-2 does not
+  surface: 'bg-surface text-ink',
   text: 'bg-transparent text-accent',
   destructive: 'bg-danger text-on-accent',
 }

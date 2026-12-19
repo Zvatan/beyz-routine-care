@@ -1,4 +1,5 @@
 import type { Table } from 'dexie'
+import type { DayKey } from '../time'
 import type { AppDB, RecordTableName } from './db'
 import { DEFAULT_PROFILE, DEFAULT_SETTINGS } from './defaults'
 import type { AppMetaKey, AppMetaRecord, BaseRecord, ErrorLogRecord, ProfileRecord, SettingsRecord } from './types'
@@ -131,3 +132,19 @@ export async function logError(db: AppDB, entry: Omit<ErrorLogRecord, 'seq' | 'a
 }
 
 export type { RecordTableName }
+
+// ---------- calendar helpers ----------
+
+interface DayKeyedTable<T> {
+  where(index: string): { between(lower: string, upper: string, includeLower: boolean, includeUpper: boolean): { toArray(): Promise<T[]> } }
+}
+
+/** Days that have live rows in a table with a `dayKey` index, inclusive range (calendar layer dots, PRD M19). */
+export async function dayKeysWithRows<T extends { dayKey: DayKey; deletedAt: number | null }>(
+  table: DayKeyedTable<T>,
+  from: DayKey,
+  to: DayKey,
+): Promise<Set<DayKey>> {
+  const rows = await table.where('dayKey').between(from, to, true, true).toArray()
+  return new Set(rows.filter(isLive).map((r) => r.dayKey))
+}

@@ -4,7 +4,7 @@
 |---|---|
 | Sürüm | 1.0 (planlama onayı) |
 | Tarih | 17 Aralık 2026 |
-| Durum | Onaylandı — Faz 0 başlamadı |
+| Durum | Onaylandı. Faz 0 ✅, Faz 1 iPhone günü bekliyor, Faz 2 geliştirmesi (19 Ara) |
 | İlgili dokümanlar | [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DATABASE.md](DATABASE.md), [ROADMAP.md](ROADMAP.md), [TASKS.md](TASKS.md) |
 
 ---
@@ -152,6 +152,7 @@ Bu yüzden:
 | Kural | Her adım atlanabilir; hedef süre ≤ 30 sn; yalnızca etkin modüllerin adımları görünür | Aynı |
 | Hatırlatma (uygulama açıkken) | Alışılmış uyanma + 30 dk (sabah aralığı içinde kalırsa) | Alışılmış yatış − 90 dk, en erken akşam aralığının başı |
 | Faz 1 kapsamı | Uyku → enerji → ruh hali → niyet (öncelikler F2, ilaçlar F3) | Ruh hali + enerji → şükran (özet günlüğü, yarının önceliği ve alışkanlıklar ilgili fazlarda) |
+| Faz 2 ekleri | + bugünün 3 önceliği (bugünün görevlerinden seçilir veya eklenir) | + yarının tek önceliği (yarına yüksek öncelikli görev) → işaretlenmemiş alışkanlıklar |
 
 Kabul: check-in yarıda bırakılırsa girilen adımlar kaydedilmiş olur; aynı gün tekrar açılınca kaldığı yerden devam eder.
 
@@ -249,6 +250,10 @@ açıldığında korunur; kapalı modülün widget'ı katalogda görünmez.
 
 Kabul: bir görev tepsiden 14:00'e sürüklenince `scheduledStart` atanır ve takvimde aynı saatte görünür;
 gece yarısını aşan bloklar iki güne bölünmüş olarak doğru gösterilir.
+
+Faz 2 kararları: planlayıcının görünümleri Takvim sekmesindedir (Gün ve Hafta); Planlayıcı modülü açıkken sürükleme, süre
+değiştirme ve saatsiz görev tepsisi etkinleşir, kapalıyken görünümler salt okunurdur. Telefonda hafta 7 sütun yerine alt
+alta 7 gün şeridi olarak gösterilir. Haftanın odağı ve hedef özeti Hedefler ve Haftalık yansıma ile Faz 5'te gelir.
 
 ### M04 — Görev yönetimi
 

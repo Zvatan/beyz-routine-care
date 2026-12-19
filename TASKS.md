@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Güncelleme | 18 Aralık 2026 |
-| Aktif faz | **Faz 1 — Günlük döngü**: geliştirme bitti (F1-01…F1-18); faz kapısının iPhone bölümü ve bir günlük gerçek kullanım bekleniyor. Faz 0 ✅ v0.1.0 |
-| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 🔶 · Faz 2 ⬜ · Faz 3 ⬜ · Faz 4 ⬜ |
+| Güncelleme | 19 Aralık 2026 |
+| Aktif faz | **Faz 2 — Planlama**: geliştirme bitti (F2-01…F2-11), kapının otomatik bölümü yeşil; iPhone kontrolü bekleniyor. Faz 1'in iPhone günü de hâlâ bekliyor (kullanıcı 19 Ara "diğer geliştirmelere devam et" dedi). Faz 0 ✅ v0.1.0 |
+| MVP ilerlemesi | Hazırlık ✅ · Faz 0 ✅ · Faz 1 🔶 · Faz 2 🔶 · Faz 3 ⬜ · Faz 4 ⬜ |
 
 **Durum işaretleri:** `[ ]` yapılacak · `[~]` sürüyor · `[x]` tamamlandı · `[-]` ertelendi (gerekçe yazılır)
 
@@ -267,15 +267,88 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 - [ ] Uygulamayı kapatıp açınca veriler ve düzen yerinde; uçak modunda açılıyor.
 - [ ] VoiceOver: Hızlı Ekle, check-in, kadranın özeti + "Günün akışı".
 
-## Faz 2 — Planlama (v0.3.0) · başlarken ayrıntılandırılacak
+## Faz 2 — Planlama (v0.3.0)
 
-- [ ] Görevler (M04): alanlar, listeler, alt görevler, tekrar motoru (`core/time/recurrence`) + uç durum testleri, kaydırma eylemleri.
-- [ ] Rutinler (M05): adımlar, modül eylemleri, çalıştırma modu.
-- [ ] Alışkanlıklar (M06 + X10): türler, sıklıklar, bağlı metrikler, esnek seri, zor gün modu.
-- [ ] Planlayıcı (M03): gün ızgarası, görev tepsisi, sürükle-bırak, hafta görünümü.
-- [ ] Takvim (M19): ay/hafta/gün, katmanlar, gün ayrıntısı.
-- [ ] Kadran görev/rutin işaretleri, hatırlatma sağlayıcıları, doğal dilde tarihli görevler.
-- [ ] Faz kapısı → v0.3.0.
+Başlangıç: 19 Ara, kullanıcının "diğer geliştirmelere devam et" kararıyla (Faz 1'in iPhone günü paralel bekliyor).
+
+- [x] F2-01 Tekrar motoru `core/time/recurrence.ts` (`occursOn`, `nextOccurrence`, `occurrencesBetween`, `dueAfterCompletion`):
+  her gün, haftanın günleri, ayın günü (kısa ayda son güne), yıllık (29 Şubat → 28 Şubat), her N günde, tamamlandıktan
+  N gün sonra, döngüsel; 14 uç durum testi.
+- [x] F2-02 Görev alan mantığı (`modules/tasks/domain`): Bugün (gecikmiş + bugün), Yaklaşan, sıralama, tamamlama planı
+  (tekrarlı görev sonraki güne, geçmişe yığılmaz), erteleme, saat anı; 12 test.
+- [x] F2-03 Görevler (M04): depo (ekle/düzenle/tamamla/ertele/sil + geri al, alt görevler, listeler, planlayıcı için
+  `scheduleTask`/`moveTaskToDay`), ekran (Bugün / Yaklaşan / Listeler / Biten), düzenleyici (tarih çipleri, saat,
+  öncelik, liste, etiket, süre, hatırlatma, tekrar, not, alt görevler), görev satırı (sağa tamamla, sola sil/ertele,
+  uzun bas menü, nötr "Gecikti"), widget, Hızlı Ekle eylemi; depo testleri.
+- [x] F2-04 Doğal dilde tarihli görevler (`modules/tasks/nlp.ts`): "yarın 10'da diş hekimi", "cuma fatura öde",
+  "2 saat sonra annemi ara", "pazartesiye …", "12 ocak …"; tanınmayan metin düşük güvenle görev seçeneği. NLP testi 52.
+- [x] F2-05 Rutinler (M05): depo (adım işaretleme + bağlı modül eylemi ve geri alma, gün tamamlama oranı), ekran (zaman
+  dilimi renkli kartlar), düzenleyici (adımlar, süre, su bağlantısı, günler, hatırlatma), çalıştırma modu (adım adım,
+  sayaç, düzeltilebilir liste), widget; depo + alan testleri.
+- [x] F2-06 Alışkanlık alan mantığı (M06 + X10): dönemler, esnek seri, 30 gün tutarlılık, zor gün/hasta/izinli ve izin
+  günü; 14 test (PRD kabul örnekleri dahil).
+- [x] F2-07 Alışkanlıklar (M06): depo (günde tek kayıt, izin günü), ekran (tutarlılık önde, seri, 14 günlük şerit),
+  düzenleyici (tür, hedef, sıklık, renk, simge, hatırlatma, modül bağlantısı), işaret (çiçek), widget (tek dokunuş zor
+  gün), Hızlı Ekle paneli, `core/dayflags`; depo testleri.
+- [x] F2-08 Takvim (M19): Ay (modül katman noktaları + açılıp kapanan katmanlar + gün ayrıntısı: plan, kayıtlar, bu güne
+  ekle), Hafta (7 gün şeridi), Gün (24 saat ızgarası); `#/calendar?view=&date=`.
+- [x] F2-09 Planlayıcı (M03): gün ızgarası (uyku/iş bandı, şimdi çizgisi, geçmiş soluk, çakışanlar yan yana, gece
+  yarısında bölme), sürükle (15 dk), alt kenardan süre, yapışkan saatsiz görev tepsisi, haftada günler arası sürükleme,
+  "Bugünün planı" widget'ı; saf geometri `features/calendar/planner.ts` + 9 test.
+- [x] F2-10 Kadran işaretleri (saatli görev, rutin), hatırlatma sağlayıcıları (görev, rutin, alışkanlık), check-in
+  adımları (sabah 3 öncelik; akşam yarının önceliği + işaretlenmemiş alışkanlıklar), modül sözleşmesi: `agenda`,
+  `calendarDays`, `metrics`, geri alınabilir `actions`.
+- [x] F2-11 Tasarım 2.1 (kullanıcı kararı): koyu tema kaldırıldı, şeker pembesi zemin, başlık bahçesi, Profil kutucukları.
+- [~] F2-12 **Faz kapısı** → v0.3.0 (otomatik bölüm ✅; iPhone kontrolü bekleniyor).
+
+### Faz 2 notları ve kararlar
+
+- **Context7** hâlâ yetkilendirilmemiş; yeni kütüphane API'si kullanılmadı (planlayıcı sürüklemesi kendi işaretçi
+  mantığıyla, dnd-kit'e dokunulmadı).
+- **Planlayıcı = Takvim'in Hafta/Gün görünümleri** (PRD §5.1). Planlayıcı modülü açıkken sürükleme, süre ve tepsi
+  etkin; kapalıyken salt okunur. Telefonda hafta 7 şerit alt alta (PRD M03 notu). Haftanın odağı / hedef özeti Faz 5.
+- **Takvim günü gece yarısında başlar**, kayıtlar kendi gününü (04:00) korur; gün ızgarası 00:00–24:00, gece yarısını
+  aşan blok iki günde kesik kenarla.
+- **Modül eylemleri geri alınabilir** (`{ run → kayıt id, revert }`); rutin çalışması `actionRefs` saklar (DATABASE).
+  Tarayıcıda doğrulandı: "Bir bardak su" adımı işaretlenince 1 su kaydı, işaret kalkınca 0.
+- **Bağlı alışkanlık** kayıt yazmaz; modülün günlük metriği eşiği geçince kendiliğinden "yapıldı" sayılır (su ml / %,
+  uyku dakikası).
+- **Zor gün modu:** zor gün ve hastalıkta sayılı/süreli hedefler yarıya iner; işaretli (veya izin günü) gün seriyi
+  bozmaz ve tutarlılık paydasından çıkar. Alışkanlık widget'ında tek dokunuşla "Zor gün modu".
+- Rutin ve alışkanlık kaydedilirken taslaktaki `id: undefined`'ın oluşturulan kimliği ezmesi tarayıcı denemesinde
+  yakalandı ve düzeltildi; depo testleri bu durumu artık kapsıyor.
+- Geçmiş güne kayıt (M19 kabulü): su, kafein, ruh hali ve uyku panelleri `props.at` ile o günde açılır.
+- Sabah check-in'de seçilen öncelikler `checkins.steps.priorityTaskIds`'e yazılıyor; Bugün'de öne çıkarılması sonraki
+  cila işi (Faz 7) olarak not edildi.
+- İlk sayfa JS 231,2 KB gzip (bütçe 250); yeni modüller ayrı parçalarda.
+
+### Faz 2 kapısı — sonuçlar (19 Aralık, otomatik bölüm)
+
+| # | Adım (ROADMAP §5) | Sonuç |
+|---|---|---|
+| 1 | Görevler | ✅ F2-01…F2-11 |
+| 2 | lint · typecheck · test · build | ✅ yerelde; 294 test (34 dosya), kapsam satır %96,2 |
+| 3 | Playwright duman testi (iPhone 15, WebKit, 393×659) | ✅ aşağıdaki akışlar (tek tema) |
+| 4 | Faz 0–1 regresyonu | ✅ Bugün, Hızlı Ekle (su/kafein/uyku/ruh hali), akış, Profil, Analiz |
+| 5 | Gerçek iPhone kontrol listesi | ⏳ kullanıcı (aşağıda) |
+| 6 | Performans bütçesi | ✅ 231,2 KB gzip |
+| 7 | Hızlı erişilebilirlik | ✅ kontrast 70/70 (tek tema); ⏳ VoiceOver (kullanıcı) |
+| 8 | TASKS / ROADMAP güncel | ✅ |
+| 9 | `v0.3.0` etiketi | ⏳ iPhone kontrolü ve onaydan sonra |
+| 10 | Kullanıcı onayı | ⏳ |
+
+**Faz 2 duman testi akışları:** Görevler'i aç → Hızlı Ekle "yarın 10'da diş hekimi", "bugün 18:00 fatura öde",
+"kitap oku" → Görevler Bugün/Yaklaşan; rutin oluştur (su bağlantılı adım) → çalıştır → işaretle/kaldır (su kaydı 1 → 0);
+üç alışkanlık (sayılı, su hedefine bağlı, haftada 3) → işaretle; Planlayıcı'yı aç → saatsiz görevi tepsiden ızgaraya
+sürükle (14:30–15:00 kaydedildi); Takvim Ay (noktalar, katmanlar, gün ayrıntısı), Hafta, Gün; Bugün kartları.
+
+**Faz 2 iPhone kontrol listesi (kullanıcıyla):**
+- [ ] Görev satırında parmakla sağa kaydır (tamamla) / sola (sil, ertele) + geri al; uzun bas menüsü.
+- [ ] Gün görünümünde görevi basılı tutup başka saate sürükleme, alt kenardan süre değiştirme; sürüklerken sayfa kaymıyor.
+- [ ] Tepsideki saatsiz görevi ızgaraya bırakma; hafta görünümünde görevi başka güne taşıma.
+- [ ] Rutini çalıştırma modunda bitirme; su bağlantılı adım su toplamına ekleniyor, işaret kalkınca düşüyor.
+- [ ] Alışkanlık işaretleme, "Zor gün modu" tek dokunuş; akşam check-in'de işaretlenmemiş alışkanlıklar.
+- [ ] Görünüm: pembe zemin, başlık çiçekleri ve renkli kartlar iOS koyu modunda da açık kalıyor.
 
 ## Faz 3 — Döngü (v0.4.0)
 
@@ -331,3 +404,4 @@ Gözlem: geri yüklemeden sonra Profil'de "Henüz yedek yok" yazar; `lastBackupA
 | 2026-12-18 | Faz 0 | Tasarım 2.0 "Gün Çiçeği" (kullanıcı isteği: "banal, cıvıl cıvıl olsun") yayında (`5d04232`). Faz kapısının otomatik bölümü: CI yeşil, Playwright duman testi 17/17 + çevrimdışı (yayındaki sürüm), konsol hatası 0, 214,4 KB gzip. Bekleyen: F0-20 iPhone listesi + VoiceOver, onay, `v0.1.0`. |
 | 2026-12-18 | Faz 0 | ✅ **v0.1.0.** iPhone kontrol listesi ve VoiceOver akışları kullanıcıyla geçti; faz kapısı tamam. Sıradaki: Faz 1 (onayla). |
 | 2026-12-18 | Faz 1 | F1-01…F1-18 tamam (kullanıcı: "her şeyi bitir ve pushla"). Onboarding, Bugün (kadran katmanları, kartlar, akış, öne çıkan kart), Hızlı Ekle + Türkçe NLP, su/uyku/ruh hali/kafein, check-in, hatırlatma motoru, Analiz dönemleri, Profil + Kaynaklar. Kapının otomatik bölümü yeşil (213 test, 229,9 KB, 140 kontrast, duman testi, konsol 0). Bekleyen: iPhone günü + VoiceOver, onay, `v0.2.0`. |
+| 2026-12-19 | Faz 2 | Kullanıcı: "koyu modu kaldır, zemin daha yoğun pembe, cıvıl cıvıl olsun, devam et". Tasarım 2.1 (tek tema, şeker pembesi, başlık bahçesi, Profil kutucukları). Faz 2: tekrar motoru, Görevler, Rutinler, Alışkanlıklar (+ zor gün), Takvim (Ay/Hafta/Gün) + Planlayıcı (sürükle-bırak), check-in adımları, hatırlatma sağlayıcıları. 294 test, 231,2 KB, kontrast 70/70. Bekleyen: iPhone kontrolleri (Faz 1 + Faz 2), onay, sürüm etiketleri. |

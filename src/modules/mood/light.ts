@@ -1,5 +1,6 @@
 import { lazy } from 'react'
 import { db } from '../../core/db/db'
+import { dayKeysWithRows } from '../../core/db/repo'
 import { formatNumber } from '../../core/i18n/format'
 import { openModuleSheet } from '../../core/modules/lights'
 import type { ModuleLight } from '../../core/modules/types'
@@ -43,6 +44,7 @@ export const light: ModuleLight = {
     { id: 'mood.morningMood', kind: 'morning', order: 30, component: lazy(() => sheets().then((m) => ({ default: m.MorningMoodStep }))) },
     { id: 'mood.evening', kind: 'evening', order: 10, component: lazy(() => sheets().then((m) => ({ default: m.EveningMoodStep }))) },
   ],
+  calendarDays: (ctx, from, to) => dayKeysWithRows(ctx.db.moodEntries, from, to),
   sheets: { entry: lazy(() => sheets().then((m) => ({ default: m.MoodEntrySheet }))) },
   insights: lazy(() => import('./ui/MoodWeek')),
 }

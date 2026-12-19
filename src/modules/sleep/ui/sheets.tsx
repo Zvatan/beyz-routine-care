@@ -187,7 +187,7 @@ export function SleepEntrySheet({ open, onClose, props }: ModuleSheetProps) {
   const id = typeof props.id === 'string' ? props.id : undefined
   const data = useLiveQuery(async () => ({ session: id ? await db.sleepSessions.get(id) : undefined, profile: await db.profile.get('profile') }), [id])
   const [form, setForm] = useState<Form | null>(null)
-  const [now] = useState(() => Date.now())
+  const [now] = useState(() => (typeof props.at === 'number' ? props.at : Date.now()))
   const { save, message, needsConfirm } = useSave()
   if (!data) return null
   const current = form ?? (data.session ? fromSession(data.session) : defaultForm(data.profile?.usualSleep, now))

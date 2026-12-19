@@ -81,5 +81,8 @@
     "title": "Dün gece nasıl uyudun?",
     "save": "Kaydet ve devam et",
     "skip": "Atla"
+  },
+  "metrics": {
+    "minutes": "Gece uykusu (dakika)"
   }
 }

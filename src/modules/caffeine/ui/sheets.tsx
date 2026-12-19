@@ -23,7 +23,8 @@ export function LogCaffeineSheet({ open, onClose, props }: ModuleSheetProps) {
   const drinks = useLiveQuery(() => listDrinks(db), [])
   const [drinkId, setDrinkId] = useState<string | null>(typeof props.drinkId === 'string' ? props.drinkId : null)
   const [servings, setServings] = useState(1)
-  const [at, setAt] = useState(() => Date.now())
+  const presetAt = typeof props.at === 'number' ? props.at : null
+  const [at, setAt] = useState(() => presetAt ?? Date.now())
   const drink = drinks?.find((d) => d.id === drinkId) ?? drinks?.[0]
 
   async function save() {
@@ -70,7 +71,7 @@ export function LogCaffeineSheet({ open, onClose, props }: ModuleSheetProps) {
             )}
           </Field>
         )}
-        <TimeField label={tc('common.time')} value={at} onChange={setAt} />
+        <TimeField label={tc('common.time')} value={at} onChange={setAt} presets={presetAt === null} />
       </div>
     </Sheet>
   )

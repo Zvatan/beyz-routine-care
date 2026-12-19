@@ -154,3 +154,12 @@ export function formatClock(minutes: number): string {
   const m = ((Math.round(minutes) % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY
   return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`
 }
+
+/**
+ * Absolute time of a clock moment within the user's day: with a 04:00 day start, 00:30 of "2026-12-19" is the night
+ * after, i.e. 20 December 00:30 (the day model of ARCHITECTURE §9).
+ */
+export function clockMoment(dayKey: DayKey, clockMinutes: number, dayStartMinutes: number = DEFAULT_DAY_START_MINUTES): number {
+  const d = dayKeyToDate(dayKey)
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + (clockMinutes < dayStartMinutes ? 1 : 0), 0, clockMinutes).getTime()
+}

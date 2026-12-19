@@ -53,7 +53,7 @@ export function MoodEntrySheet({ open, onClose, props }: ModuleSheetProps) {
   const { t: tc } = useTranslation()
   const id = typeof props.id === 'string' ? props.id : undefined
   const existing = useLiveQuery(async () => (id ? ((await db.moodEntries.get(id)) ?? null) : null), [id])
-  const [now] = useState(() => Date.now())
+  const [now] = useState(() => (typeof props.at === 'number' ? props.at : Date.now()))
   const [draft, setDraft] = useState<MoodDraft | null>(null)
   if (existing === undefined) return null
   const current =

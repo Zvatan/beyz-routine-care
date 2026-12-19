@@ -1,0 +1,114 @@
+{
+  "title": "Alışkanlıklar",
+  "add": "Alışkanlık ekle",
+  "new": "Yeni alışkanlık",
+  "editTitle": "Alışkanlığı düzenle",
+  "empty": "Küçük, düzenli adımlar. Seri değil tutarlılık önemli; zor günlerde hedefler küçülür, seri bozulmaz.",
+  "kinds": {
+    "boolean": "Evet / hayır",
+    "count": "Sayı",
+    "duration": "Süre"
+  },
+  "frequency": {
+    "daily": "Her gün",
+    "weekdays": "Haftanın günleri",
+    "timesPerWeek": "Haftada X kez",
+    "timesPerMonth": "Ayda X kez",
+    "everyNDays": "Her N günde"
+  },
+  "frequencySummary": {
+    "daily": "Her gün",
+    "weekdays": "{{days}}",
+    "timesPerWeek": "Haftada {{count}} kez",
+    "timesPerMonth": "Ayda {{count}} kez",
+    "everyNDays": "{{count}} günde bir"
+  },
+  "fields": {
+    "name": "Alışkanlık",
+    "namePlaceholder": "Örn. 10 sayfa kitap",
+    "kind": "Tür",
+    "target": "Günlük hedef",
+    "unit": "Birim",
+    "unitPlaceholder": "sayfa, bardak…",
+    "minutes": "dakika",
+    "frequency": "Sıklık",
+    "times": "Kaç kez",
+    "n": "Gün sayısı",
+    "days": "Günler",
+    "color": "Renk",
+    "icon": "Simge",
+    "reminder": "Hatırlatma saati",
+    "reminderHint": "Yalnızca uygulama açıkken görünür.",
+    "link": "Modüle bağla",
+    "linkHint": "Bağlı alışkanlık, modüldeki değere göre kendiliğinden işaretlenir.",
+    "linkNone": "Bağlantı yok",
+    "threshold": "Eşik",
+    "start": "Başlangıç"
+  },
+  "consistency": "Son 30 gün",
+  "consistencyValue": "%{{value}}",
+  "consistencyNone": "Henüz veri yok",
+  "streak": "Seri: {{value}}",
+  "streakUnit": {
+    "day": "{{count}} gün",
+    "week": "{{count}} hafta",
+    "month": "{{count}} ay"
+  },
+  "thisWeek": "Bu hafta {{done}}/{{required}}",
+  "thisMonth": "Bu ay {{done}}/{{required}}",
+  "todayValue": "Bugün {{value}} / {{target}}",
+  "linkedValue": "Bugün {{value}} {{unit}} · eşik {{threshold}}",
+  "status": {
+    "done": "Tamam",
+    "partial": "Kısmen",
+    "skipped": "İzin günü",
+    "protected": "Korunan gün",
+    "none": "Yapılmadı",
+    "notScheduled": "Planlı değil"
+  },
+  "actions": {
+    "check": "{{name}} bugün yapıldı",
+    "uncheck": "{{name}} işaretini kaldır",
+    "add": "{{name}} için {{amount}} ekle",
+    "log": "Değer gir",
+    "skip": "Bugün izin günü",
+    "unskip": "İzin gününü kaldır"
+  },
+  "history": "Son 14 gün",
+  "dayMode": {
+    "title": "Bugün nasıl bir gün?",
+    "body": "Zor günlerde ve hastalıkta sayılı hedefler yarıya iner; işaretli günler serileri bozmaz.",
+    "hardDay": "Zor gün",
+    "sick": "Hastayım",
+    "restDay": "İzinli",
+    "chip": "Zor gün modu",
+    "active": "Zor gün modu açık",
+    "on": "{{mode}} olarak işaretlendi",
+    "off": "Gün normale döndü"
+  },
+  "toast": {
+    "saved": "Alışkanlık kaydedildi",
+    "deleted": "Alışkanlık silindi",
+    "checked": "{{name}} işaretlendi",
+    "logged": "{{name}}: {{value}}",
+    "skipped": "İzin günü olarak işaretlendi"
+  },
+  "widget": {
+    "left": "{{count}} alışkanlık kaldı",
+    "allDone": "Bugünün alışkanlıkları tamam",
+    "none": "Bugün planlı alışkanlık yok"
+  },
+  "timeline": "{{name}}",
+  "reminder": "Alışkanlık: {{name}}",
+  "quick": "Alışkanlık işaretle",
+  "checkin": {
+    "title": "İşaretlenmemiş alışkanlıklar",
+    "hint": "Bugün yaptıklarını işaretle. Yapamadıysan sorun değil.",
+    "allDone": "Bugünün alışkanlıklarının hepsi işaretli."
+  },
+  "celebrate": "Bugünkü hedef tamam",
+  "logTitle": "{{name}} — bugün",
+  "units": {
+    "minutesShort": "dk"
+  }
+}

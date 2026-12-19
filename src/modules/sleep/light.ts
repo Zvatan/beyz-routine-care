@@ -1,8 +1,10 @@
 import { lazy } from 'react'
 import { db } from '../../core/db/db'
+import { dayKeysWithRows } from '../../core/db/repo'
 import { formatDuration, formatTime } from '../../core/i18n/format'
+import type { DayKey } from '../../core/time'
 import type { ModuleLight } from '../../core/modules/types'
-import { ongoing, removeSession, sessionsOfDay, startSleep, wakeUp } from './data/repo'
+import { ongoing, removeSession, sessionsBetween, sessionsOfDay, startSleep, wakeUp } from './data/repo'
 import { sleepDurationMin } from './domain/sleep'
 import { tw as t } from './i18n'
 import { matchSleep } from './nlp'
@@ -61,6 +63,25 @@ export const light: ModuleLight = {
   checkinSteps: [
     { id: 'sleep.lastNight', kind: 'morning', order: 10, component: lazy(() => import('./ui/sheets').then((m) => ({ default: m.SleepCheckinStep }))) },
   ],
+  calendarDays: (ctx, from, to) => dayKeysWithRows(ctx.db.sleepSessions, from, to),
+  agenda: async (ctx, from, to) =>
+    (await sessionsBetween(ctx.db, from, to)).flatMap((s) =>
+      s.end === null ? [] : [{ id: `sleep:${s.id}`, moduleId: 'sleep' as const, dayKey: s.dayKey, start: s.start, end: s.end, title: t(`types.${s.type}`), kind: 'sleep' as const, edit: { sheet: 'entry', props: { id: s.id } } }],
+    ),
+  metrics: {
+    minutes: {
+      unit: 'dk',
+      label: () => t('metrics.minutes'),
+      daily: async (d, from, to) => {
+        const out = new Map<DayKey, number>()
+        for (const s of await sessionsBetween(d, from, to)) {
+          const min = s.type === 'night' ? sleepDurationMin(s) : null
+          if (min !== null) out.set(s.dayKey, (out.get(s.dayKey) ?? 0) + min)
+        }
+        return out
+      },
+    },
+  },
   sheets: {
     entry: fromSheets('SleepEntrySheet'),
     usual: fromSheets('UsualTimesSheet'),

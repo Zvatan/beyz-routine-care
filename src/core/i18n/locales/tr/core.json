@@ -39,7 +39,8 @@
     "minutesAgo": "{{value}} dk önce",
     "hoursAgo": "{{value}} sa önce",
     "today": "Bugün",
-    "yesterday": "Dün"
+    "yesterday": "Dün",
+    "tomorrow": "Yarın"
   },
   "tabs": {
     "label": "Ana gezinme",
@@ -118,7 +119,38 @@
       "Paz"
     ],
     "dayEmpty": "Bu gün için kayıt yok.",
-    "dayEmptyHint": "Görevler, rutinler ve modül kayıtların bu günün altında listelenecek."
+    "dayEmptyHint": "Görevler, rutinler ve modül kayıtların bu günün altında listelenir.",
+    "views": {
+      "month": "Ay",
+      "week": "Hafta",
+      "day": "Gün"
+    },
+    "prevWeek": "Önceki hafta",
+    "nextWeek": "Sonraki hafta",
+    "prevDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "weekRange": "{{from}} – {{to}}",
+    "layers": "Katmanlar",
+    "layerToggle": "{{name}} katmanı",
+    "dots": "{{count}} modülde kayıt",
+    "tray": "Saati olmayan görevler",
+    "trayHint": "Bir saate yerleştirmek için basılı tut ve takvime sürükle.",
+    "untimed": "Saatsiz",
+    "dragHint": "Taşımak için basılı tut. Alt kenardan sürükleyerek süreyi değiştir.",
+    "resize": "{{title}} süresini değiştir",
+    "now": "Şimdi",
+    "sleep": "Uyku",
+    "work": "İş",
+    "scheduled": "Planlandı: {{time}}",
+    "moved": "Taşındı: {{day}}",
+    "openDay": "Günü aç",
+    "plan": "Plan",
+    "records": "Kayıtlar",
+    "noPlan": "Bu gün için planlı bir şey yok.",
+    "addToDay": "Bu güne ekle",
+    "weekLaneEmpty": "Boş",
+    "plannerOff": "Görevleri saatlere sürüklemek için Profil → Modüller'den Planlayıcı'yı aç.",
+    "dayGrid": "{{day}} saat çizelgesi"
   },
   "insights": {
     "title": "Analiz",
@@ -167,7 +199,7 @@
     "preview": "Şunu kaydedeceğim",
     "alternatives": "Ya da",
     "notUnderstood": "Bunu henüz anlayamadım. Aşağıdaki gibi yazabilir ya da bir kısayola dokunabilirsin.",
-    "taskLater": "Tarihli görev eklemek 2. aşamada geliyor.",
+    "taskLater": "Tarihli görev eklemek için Profil → Modüller'den Görevler'i aç.",
     "actions": "Kısayollar",
     "noModules": "Modüllerini seçtiğinde kısayollar burada görünür.",
     "chooseModules": "Modülleri seç"
@@ -544,5 +576,14 @@
       "body": "Bugün ekranında günün çiçeği seni bekliyor. İlk kaydını ortadaki çiçekten, Hızlı Ekle ile yapabilirsin.",
       "finish": "Bugün'e geç"
     }
+  },
+  "colors": {
+    "lavender": "Leylak",
+    "sage": "Nane",
+    "sky": "Gök",
+    "rose": "Gül",
+    "sand": "Kayısı",
+    "sun": "Ayçiçeği",
+    "neutral": "Nötr"
   }
 }

@@ -19,20 +19,21 @@ interface WidgetCardProps {
 }
 
 /**
- * Colour-blocked widget (DESIGN_SYSTEM §7 "Modül kartı / widget"): the family fill, a title row that opens the module,
+ * Colour-blocked widget (DESIGN_SYSTEM §7 "Modül kartı / widget"): the family fill (white for the neutral planning
+ * modules, which reads on the pink background), a title row that opens the module,
  * and a body that may hold its own buttons (so the card itself is not a link — no nested interactive elements).
  */
 export function WidgetCard({ family, icon: Icon, title, to, size, children, className }: WidgetCardProps) {
   return (
     <section
       aria-label={title}
-      className={cx('flex h-full min-h-0 flex-col gap-2 overflow-hidden rounded-lg p-3.5', FAMILY[family].fillBg, className)}
+      className={cx('flex h-full min-h-0 flex-col gap-2 overflow-hidden rounded-lg p-3.5', family === 'neutral' ? 'bg-surface' : FAMILY[family].fillBg, className)}
     >
       <Link
         to={to}
         className="-m-1 flex min-h-11 items-center gap-2 rounded-md p-1 transition-opacity duration-fast active:opacity-60"
       >
-        <Bloom className="size-9" fillClass="fill-surface">
+        <Bloom className="size-9" fillClass={family === 'neutral' ? 'fill-surface-2' : 'fill-surface'}>
           <Icon aria-hidden size={ICON_SIZE.s} strokeWidth={ICON_STROKE} className={FAMILY[family].inkText} />
         </Bloom>
         <span className={cx('min-w-0 flex-1 truncate text-subhead font-semibold', FAMILY[family].inkText)}>{title}</span>

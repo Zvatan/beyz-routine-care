@@ -65,5 +65,9 @@
     "title": "Günlük su hedefin",
     "note": "Profilindeki bilgilere göre önerildi. İstediğin zaman Su ekranından değiştirebilirsin.",
     "change": "Hedefi değiştir"
+  },
+  "metrics": {
+    "ml": "İçtiğin su (ml)",
+    "goalPercent": "Su hedefinin yüzdesi"
   }
 }

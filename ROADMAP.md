@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Tarih | 18 Aralık 2026 |
-| Durum | Faz 0 ✅ (v0.1.0) · **Faz 1: geliştirme bitti, iPhone günü bekleniyor** (18 Ara) |
+| Tarih | 19 Aralık 2026 |
+| Durum | Faz 0 ✅ (v0.1.0) · Faz 1: geliştirme bitti, iPhone günü bekleniyor · **Faz 2: geliştirme bitti, iPhone kontrolü bekleniyor** (19 Ara; tasarım 2.1) |
 | Ayrıntılı görevler | [TASKS.md](TASKS.md) |
 
 ---
@@ -23,7 +23,7 @@
 | — | — | Hazırlık | Geliştirme ortamı, skill/MCP kurulumu, Vite + PWA iskeleti, planlama dokümanları | ✅ Tamamlandı |
 | 0 | v0.1.0 | Temel | Repo + otomatik yayın, tasarım token'ları, kabuk ve sekmeler, veritabanı v1, modül sistemi, i18n, kurulum kapısı, şifreli yedek iskeleti, test altyapısı, cihaz doğrulamaları | ✅ Tamamlandı (18 Ara) |
 | 1 | v0.2.0 | Günlük döngü | Onboarding, Bugün + Ritim Kadranı + widget'lar, Hızlı Ekle (doğal dil), zaman çizelgesi, check-in, su, uyku, ruh hali/enerji, kafein, uygulama içi hatırlatma motoru, temel grafikler | 🔶 Geliştirme bitti; iPhone günü bekleniyor |
-| 2 | v0.3.0 | Planlama | Görevler (+ tekrar), rutinler, alışkanlıklar (+ esnek seri, zor gün), planlayıcı (gün/hafta), takvim | ⬜ |
+| 2 | v0.3.0 | Planlama | Görevler (+ tekrar), rutinler, alışkanlıklar (+ esnek seri, zor gün), planlayıcı (gün/hafta), takvim | 🔶 Geliştirme bitti; iPhone kontrolü bekleniyor |
 | 3 | v0.4.0 | Döngü | Menstrual döngü kayıtları, tahminler ve belirsizlik, döngü takvimi, yıllık harita, faz farkındalığı | ⬜ |
 | 4 | **v0.5.0 — MVP** | Bakım ve beden | İlaç/vitamin (+ stok), kilo ve ölçüler (+ eğilim), egzersiz, sezgisel beslenme | ⬜ |
 | 5 | v0.6.0 | Yansıma ve odak | Günlük ve notlar, hedefler, Pomodoro + odak sesleri, haftalık yansıma | ⬜ |
@@ -39,7 +39,7 @@
 **Kapsam**
 - Git + GitHub reposu (`beyz-routine-care`), GitHub Actions ile otomatik test ve yayın.
 - Çekirdek bağımlılıklar (Tailwind, Dexie, Zustand, React Router, i18next, Motion, Lucide, date-fns, test araçları).
-- Tasarım token'ları (açık/koyu/sistem tema), yazı tipi yığınları, dinamik metin ölçeği, temel bileşenler.
+- Tasarım token'ları (açık/koyu/sistem tema — 2.1'de tek açık temaya indi), yazı tipi yığınları, dinamik metin ölçeği, temel bileşenler.
 - Uygulama kabuğu: 5 sekme, büyük başlık, sekme çubuğu + Hızlı Ekle düğmesi, alt panel sistemi, sayfa geçişleri.
 - Veritabanı şema v1 (tüm tablolar), zaman yardımcıları, modül kayıt defteri, i18n altyapısı.
 - PWA: manifest adları, güncelleme istemi, kurulum kapısı, kalıcı depolama, CSP.
@@ -79,8 +79,10 @@ sürükle-bırak), M19 takvim (ay/hafta/gün, katmanlar, gün ayrıntısı), kad
 sağlayıcıları, doğal dilde tarihli görevler.
 
 **Bitiş kriterleri**
-- [ ] PRD kabul maddeleri: M03, M04, M05, M06, M19, X10.
-- [ ] Tekrar kuralı uç durum testleri (ay sonu, artık yıl, tamamlandıktan sonra, döngüsel).
+- [ ] PRD kabul maddeleri: M03, M04, M05, M06, M19, X10. *(otomatik testler ve Playwright ✅: 14:00'e bırakma, gece yarısı
+  bölme, "ayın 31'i", tekrarlı görev geçmişi, bağlı rutin adımı tek kayıt + geri alma, haftada 3 kez, zor gün serisi,
+  geçmiş güne su kaydı; dokunmatik kaydırma ve sürükleme iPhone'da)*
+- [x] Tekrar kuralı uç durum testleri (ay sonu, artık yıl, tamamlandıktan sonra, döngüsel). *(14 test)*
 - [ ] Sürükle-bırak iPhone'da kaydırmayla çakışmıyor.
 
 ### Faz 3 — Döngü (v0.4.0)
